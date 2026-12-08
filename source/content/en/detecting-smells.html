@@ -1,0 +1,133 @@
+<!--meta {"lede": "Detection strategies turn smells into <b>metric rules</b> joined by AND and OR. Words like FEW, MANY and HIGH are named <b>thresholds</b>.", "read": 11, "level": 3, "source": "Lanza &amp; Marinescu, 2006 · Bigonha et al., 2019", "ghost": "AND"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Tools can scan thousands of classes for smells that people would miss.</span></li><li><span>Each rule combines size, complexity, coupling and cohesion, so one metric alone is never the verdict.</span></li><li><span>Thresholds help pick classes to review, but they can give false positives.</span></li></ul>
+</section>
+<section data-title="Smells and design flaws">
+<p>Fowler et al. (1999) identified <b>22 code bad smells</b>: “indications that there is trouble that can be solved by a refactoring”. They are widely used to find refactoring opportunities (Mens &amp; Tourwé, 2004), and many detection tools are <b>metric-based</b>.</p>
+
+  <div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>Class-level flaws</th></tr></thead><tbody><tr><td>God / Large Class</td></tr><tr><td>Data Class</td></tr><tr><td>Brain Class</td></tr><tr><td>Refused Parent Bequest</td></tr><tr><td>Tradition Breaker</td></tr></tbody></table></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Method-level flaws</th></tr></thead><tbody><tr><td>Feature Envy</td></tr><tr><td>Shotgun Surgery</td></tr><tr><td>Brain Method</td></tr><tr><td>Intensive Coupling</td></tr><tr><td>Significant Duplication</td></tr></tbody></table></div>
+  </div>
+</section>
+<section data-title="Class-level strategies">
+<div class="det"><div class="dn">God Class</div>
+    <p class="gloss">Centralizes the intelligence of the system: does too much itself, delegates only minor details to trivial classes, and uses other classes' data. Breaks “one class, one responsibility”.</p>
+    <div class="logic"><span class="cond">ATFD &gt; FEW</span><span class="op">AND</span><span class="cond">WMC ≥ VERY HIGH</span><span class="op">AND</span><span class="cond">TCC &lt; ONE THIRD</span></div>
+    <p class="gloss">Uses more than a few attributes of other classes · very high functional complexity · low cohesion.</p></div>
+
+  <div class="det"><div class="dn">Large Class (related strategy)</div>
+    <div class="logic"><span class="cond">LCOM ≥ Bad</span><span class="op">AND</span><span class="cond">WMC ≥ Bad</span><span class="op">AND</span><span class="cond">NOF ≥ Bad</span><span class="op">AND</span><span class="cond">NOM ≥ Bad</span></div>
+    <p class="gloss">Size, complexity and lack of cohesion together. NOF = number of fields, NOM = number of methods.</p></div>
+
+  <div class="det"><div class="dn">Data Class</div>
+    <p class="gloss">Data holder without complex functionality, yet other classes rely on it strongly. Data and behaviour are not kept together, and others can see and change its data → fragile design.</p>
+    <div class="logic"><span class="cond">WOC &lt; ONE THIRD</span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">NOPA + NOAM &gt; FEW</span><span class="op">AND</span><span class="cond">WMC &lt; HIGH</span></span><span class="op or">OR</span><span class="grp"><span class="cond">NOPA + NOAM &gt; MANY</span><span class="op">AND</span><span class="cond">WMC &lt; VERY HIGH</span></span></span></div>
+    <p class="gloss">Interface reveals data rather than services · reveals many attributes and is not complex. Related strategy: <b>NSC ≤ Good AND DIT ≤ Good AND NOF &gt; Regular</b> (few subclasses, shallow, many fields).</p></div>
+
+  <div class="det"><div class="dn">Brain Class</div>
+    <p class="gloss">A complex class that accumulates too much intelligence, usually in several Brain Methods.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">Brain Methods &gt; 1</span><span class="op">AND</span><span class="cond">LOC ≥ VERY HIGH</span></span><span class="op or">OR</span><span class="grp"><span class="cond">Brain Methods = 1</span><span class="op">AND</span><span class="cond">LOC ≥ 2 × VERY HIGH</span><span class="op">AND</span><span class="cond">WMC ≥ 2 × VERY HIGH</span></span></span><span class="op">AND</span><span class="cond">WMC ≥ VERY HIGH</span><span class="op">AND</span><span class="cond">TCC &lt; HALF</span></div>
+    <p class="gloss">(more than one Brain Method and very large, OR only one but extremely large and complex) AND very complex and non-cohesive.</p></div>
+
+  <div class="det"><div class="dn">Refused Parent Bequest</div>
+    <p class="gloss">The child does not use its parent's bequest. Using it means: calling a protected method of the parent, accessing a protected attribute, or overriding/specializing a parent method.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">NProtM &gt; FEW</span><span class="op">AND</span><span class="cond">BUR &lt; A THIRD</span></span><span class="op or">OR</span><span class="cond">BOvR &lt; A THIRD</span></span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">AMW &gt; AVERAGE</span><span class="op or">OR</span><span class="cond">WMC &gt; AVERAGE</span></span><span class="op">AND</span><span class="cond">NOM &gt; AVERAGE</span></span></div>
+    <p class="gloss">Child ignores the bequest (parent offers protected members but the child uses little, or rarely overrides) AND the child is not too small and simple.</p></div>
+
+  <div class="det"><div class="dn">Tradition Breaker</div>
+    <p class="gloss">A child should not add a large set of services unrelated to its base class. More intelligence is fine; adding only brand-new services that hardly use the inherited ones is not.</p>
+    <div class="logic"><span class="grp"><span class="cond">NAS ≥ AVERAGE NOM</span><span class="op">AND</span><span class="cond">PNAS ≥ TWO THIRDS</span></span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">AMW &gt; AVERAGE</span><span class="op or">OR</span><span class="cond">WMC ≥ VERY HIGH</span></span><span class="op">AND</span><span class="cond">NOM ≥ HIGH</span></span><span class="op">AND</span><span class="grp"><span class="cond">parent AMW &gt; AVERAGE</span><span class="op">AND</span><span class="cond">parent NOM &gt; HIGH / 2</span><span class="op">AND</span><span class="cond">parent WMC ≥ VERY HIGH / 2</span></span></div>
+    <p class="gloss">Excessive increase of the child's interface AND the child has substantial size and complexity AND the parent is neither small nor dumb.</p></div>
+</section>
+<section data-title="Method-level strategies">
+<div class="det"><div class="dn">Feature Envy</div>
+    <p class="gloss">A method more interested in other classes' data than its own (directly or through accessors). It is probably misplaced: keep data and the operations on it together to limit ripple effects.</p>
+    <div class="logic"><span class="cond">ATFD &gt; FEW</span><span class="op">AND</span><span class="cond">LAA &lt; ONE THIRD</span><span class="op">AND</span><span class="cond">FDP ≤ FEW</span></div>
+    <p class="gloss">Uses more than a few foreign attributes · far more foreign than own attributes · those attributes come from very few classes.</p></div>
+
+  <div class="det"><div class="dn">Shotgun Surgery</div>
+    <p class="gloss">Strong <b>afferent (incoming)</b> coupling: one method is called by many methods in many classes, so changing it ripples everywhere.</p>
+    <div class="logic"><span class="cond">CM &gt; Short Memory Cap</span><span class="op">AND</span><span class="cond">CC &gt; MANY</span></div>
+    <p class="gloss">Called by too many methods · incoming calls from many classes. (Here CC = Changing Classes, not cyclomatic complexity.)</p></div>
+
+  <div class="det"><div class="dn">Brain Method</div>
+    <p class="gloss">Centralizes the functionality of a class, as a God Class does for a whole subsystem or system.</p>
+    <div class="logic"><span class="cond">LOC &gt; HIGH(class) / 2</span><span class="op">AND</span><span class="cond">CYCLO ≥ HIGH</span><span class="op">AND</span><span class="cond">MAXNESTING ≥ SEVERAL</span><span class="op">AND</span><span class="cond">NOAV &gt; MANY</span></div>
+    <p class="gloss">Excessively large · many branches · deep nesting · many variables. Related Long Method strategy: <b>MLOC ≥ Bad AND VG ≥ Bad AND NBD ≥ Bad</b> (method LOC, McCabe, nested block depth).</p></div>
+
+  <div class="det"><div class="dn">Intensive Coupling</div>
+    <p class="gloss">An operation intensively coupled with methods from a handful of classes.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">CINT &gt; Short Memory Cap</span><span class="op">AND</span><span class="cond">CDISP &lt; HALF</span></span><span class="op or">OR</span><span class="grp"><span class="cond">CINT &gt; FEW</span><span class="op">AND</span><span class="cond">CDISP &lt; A QUARTER</span></span></span><span class="op">AND</span><span class="cond">MAXNESTING &gt; SHALLOW</span></div>
+    <p class="gloss">Calls too many methods from few unrelated classes AND has more than shallow nesting.</p></div>
+
+  <div class="det"><div class="dn">Significant Duplication</div>
+    <p class="gloss">Duplication harms the uniqueness of entities: if only class X should implement a feature, bugs are easy to find; duplicates break that assumption.</p>
+    <div class="logic"><span class="cond">SEC &gt; AVERAGE(LOC / operation)</span><span class="op or">OR</span><span class="grp"><span class="cond">SDC ≥ 2 × (FEW + 1) + 1</span><span class="op">AND</span><span class="cond">SEC &gt; FEW</span><span class="op">AND</span><span class="cond">LB ≤ FEW</span></span></div>
+    <p class="gloss">A significant standalone exact clone, OR a duplication chain: at least two relevant exact clones, each longer than a few lines, separated by only a few lines. SEC = size of exact clone, SDC = size of duplication chain, LB = line bias (distance between clones).</p></div>
+</section>
+<section data-title="Try it" class="no-print">
+<div class="lab" data-widget="smells"></div><p class="mono">Type metric values and thresholds. Each condition lights up when it is true.</p>
+</section>
+<section data-title="Evaluating a strategy">
+<div class="f-card">
+    <div class="name">Evaluating a detection strategy</div>
+    <div class="formula"><math display="block"><mtext>Recall</mtext><mo>=</mo><mfrac><mtext>reference instances detected</mtext><mtext>all reference instances</mtext></mfrac><mspace width="1.4em"/><mtext>Precision</mtext><mo>=</mo><mfrac><mtext>reported instances confirmed</mtext><mtext>all reported instances</mtext></mfrac></math></div>
+    <p>Example (Large Class in Apache Maven): recall = 70%, precision = 37%. Thresholds help pick classes for review but can give <b>false positives</b>.</p>
+  </div>
+</section>
+<section data-title="Metric definitions">
+<div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>Definition</th></tr></thead><tbody>
+    <tr><td><b>AMW</b> average method weight</td><td>average static complexity (CYCLO) of all methods in a class</td></tr>
+    <tr><td><b>ATFD</b> access to foreign data</td><td>attributes of unrelated classes accessed directly or through accessors</td></tr>
+    <tr><td><b>BOvR</b> base class overriding ratio</td><td>methods that override base-class methods ÷ total methods of the class</td></tr>
+    <tr><td><b>BUR</b> base class usage ratio</td><td>inheritance-specific members used ÷ inheritance-specific members of the base class</td></tr>
+    <tr><td><b>CC</b> changing classes</td><td>classes in which the methods calling the measured method are defined</td></tr>
+    <tr><td><b>CDISP</b> coupling dispersion</td><td>classes defining the operations called ÷ CINT</td></tr>
+    <tr><td><b>CINT</b> coupling intensity</td><td>distinct operations called by the measured operation</td></tr>
+    <tr><td><b>CM</b> changing methods</td><td>distinct methods that call the measured method</td></tr>
+    <tr><td><b>CYCLO</b></td><td>McCabe's cyclomatic number: linearly independent paths through an operation</td></tr>
+    <tr><td><b>FDP</b> foreign data providers</td><td>classes in which the attributes counted by ATFD are defined</td></tr>
+    <tr><td><b>HIT</b> height of inheritance tree</td><td>maximum path length from a class to its deepest subclass</td></tr>
+    <tr><td><b>LAA</b> locality of attribute accesses</td><td>attributes of the method's own class ÷ all variables accessed (incl. through accessors)</td></tr>
+    <tr><td><b>LOC</b></td><td>lines of an operation, <b>including</b> blank lines and comments</td></tr>
+    <tr><td><b>MAXNESTING</b></td><td>maximum nesting level of control structures in an operation</td></tr>
+    <tr><td><b>NAS</b> number of added services</td><td>public methods not overridden or specialized from ancestors</td></tr>
+    <tr><td><b>NOAM</b></td><td>number of accessor (getter and setter) methods</td></tr>
+    <tr><td><b>NOAV</b></td><td>variables accessed directly: parameters, locals, instance and global variables</td></tr>
+    <tr><td><b>NOM</b> · <b>NOPA</b></td><td>number of methods · number of public attributes</td></tr>
+    <tr><td><b>NProtM</b></td><td>protected methods and attributes of a class</td></tr>
+    <tr><td><b>PNAS</b></td><td>NAS ÷ total public methods</td></tr>
+    <tr><td><b>TCC</b></td><td>relative number of method pairs accessing at least one common attribute</td></tr>
+    <tr><td><b>WMC</b> weighted method count</td><td>sum of CYCLO of all methods</td></tr>
+    <tr><td><b>WOC</b> weight of a class</td><td>“functional” public methods ÷ total public members</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q53</span><span class="tag">God Class</span>
+    <p>Assume FEW = 3, VERY HIGH (WMC) = 47, ONE THIRD = 0.33. Class P: ATFD = 8, WMC = 52, TCC = 0.25. Class Q: ATFD = 8, WMC = 52, TCC = 0.50. Which is a God Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>P: 8 &gt; 3, 52 ≥ 47, 0.25 &lt; 0.33 → all true → <b>God Class</b>. Q: TCC 0.50 is not &lt; 0.33 → not a God Class (it is cohesive). All three conditions are joined by AND.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q54</span><span class="tag">Feature Envy</span>
+    <p>A method reads 2 attributes of its own class and 9 attributes from 2 other classes. FEW = 3, ONE THIRD = 0.33. Compute ATFD, LAA, FDP. Is it Feature Envy? Which refactoring fixes it?</p>
+    <details><summary>Answer</summary><div class="ans"><p>ATFD = 9 &gt; 3 ✓ · LAA = 2 / (2 + 9) = 0.18 &lt; 0.33 ✓ · FDP = 2 ≤ 3 ✓ → <b>Feature Envy</b>. Fix: Move Method to the class whose data it uses most.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q55</span><span class="tag">Data Class</span>
+    <p>WOC = 0.2, NOPA = 4, NOAM = 6, WMC = 10. Assume FEW = 3, HIGH (WMC) = 31. Is it a Data Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>WOC 0.2 &lt; 0.33 ✓ AND (NOPA + NOAM = 10 &gt; 3 ✓ AND WMC 10 &lt; 31 ✓) → <b>Data Class</b>. One branch of the OR is enough.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q56</span><span class="tag">recall · precision</span>
+    <p>A system has 20 real Large Classes. A tool reports 30 classes, and 12 of them are real Large Classes. Compute recall and precision.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Recall = 12 / 20 = 60% · Precision = 12 / 30 = 40%. 18 reports are false positives.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q57</span><span class="tag">quick fire</span>
+    <p>(a) Shotgun Surgery is about which coupling direction, and which two metrics? (b) What does CC mean in Shotgun Surgery? (c) Name the three ways a child “uses the parent's bequest”. (d) Which smell uses NAS and PNAS? (e) Brain Method uses which four metrics?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Afferent (incoming): CM and CC · (b) Changing Classes · (c) calls a protected parent method, accesses a protected parent attribute, overrides or specializes a parent method · (d) Tradition Breaker · (e) LOC, CYCLO, MAXNESTING, NOAV.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A God Class needs ATFD &gt; FEW, WMC ≥ VERY HIGH and…", "o": ["TCC &lt; ONE THIRD", "LAA &lt; ONE THIRD", "NOPA &gt; MANY"], "a": 0, "w": "Low cohesion (TCC) completes the rule."}, {"q": "Shotgun surgery is about which coupling direction?", "o": ["Efferent (outgoing)", "Afferent (incoming)", "Neither"], "a": 1, "w": "It measures how many methods and classes call the method (CM, CC)."}, {"q": "A tool reports 10 classes; 4 are real. There are 8 real ones. Precision?", "o": ["40%", "50%", "80%"], "a": 0, "w": "Precision = 4 / 10. Recall would be 4 / 8 = 50%."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>M. Lanza and R. Marinescu, <i>Object-Oriented Metrics in Practice</i>, Springer, 2006.</li><li>M. Bigonha et al., “The usefulness of software metric thresholds for detection of bad smells and fault prediction”, IST, 2019.</li><li>T. Mens and T. Tourwé, IEEE TSE, 2004.</li></ul>
+</section>

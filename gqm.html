@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classifying measures and GQM · Software Metrics: a study guide</title>
+<meta name="description" content="Every measure belongs to a process, product or resource , and is internal or external . GQM derives the metrics you need from your goals, through questions.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html" aria-current="page">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">GQM</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations</span></div><h1>Classifying measures and GQM</h1><p class="lede">Every measure belongs to a <b>process, product or resource</b>, and is <b>internal or external</b>. <b>GQM</b> derives the metrics you need from your goals, through questions.</p><div class="meta"><span class="mono">≈ 8 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Basili · CMMI</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Classifying a measure tells you when it can be collected: internal ones early, external ones late.</span></li><li><span><dfn data-g="g-gqm">GQM</dfn> stops you from collecting data nobody uses: a metric that answers no question is dropped.</span></li><li><span>Process maturity limits what you can measure; <dfn data-g="g-cmmi">CMMI</dfn> levels show what is realistic.</span></li></ul>
+</section><section class="blk reveal" id="process-product-resource"><div class="sh"><span class="mono">02</span><h2>Process, product, resource</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Entity class</th><th>What it is</th><th>Internal examples</th><th>External examples</th></tr></thead><tbody>
+    <tr><td><b>Process</b></td><td>software-related activities (time-ordered)</td><td>duration, effort, number of incidents</td><td>cost-effectiveness, inspection effectiveness</td></tr>
+    <tr><td><b>Product</b></td><td>any artifact or document from a process</td><td>size (LOC), <dfn data-g="g-cyclomatic-complexity">cyclomatic complexity</dfn>, coupling</td><td>reliability, usability, failures seen by users, DB search time</td></tr>
+    <tr><td><b>Resource</b></td><td>input needed by a process: personnel, material (tools), methods</td><td>team size, price</td><td>productivity, tool usability</td></tr>
+  </tbody></table></div>
+
+  <div class="f-card">
+    <div class="name">Internal vs external</div>
+    <p><b>Internal</b>: measured from the entity itself, without its behaviour (no execution needed). <b>External</b>: measured only through how it relates to its <b>environment</b> (behaviour matters).</p>
+    <p>External attributes are harder and measured <b>late</b> (reliability only after development). So we use internal ones to <b>predict</b> external ones (e.g. find error-prone modules at design time).</p>
+  </div>
+
+  <p><b>Goals of measurement research:</b> find relationships between internal and external attributes; find new ways to measure attributes of interest directly.</p>
+
+  <div class="two">
+    <div>
+      <h4>Process measurement</h4>
+      <p>Only 3 process attributes are directly measurable: <b>duration</b>, <b>effort</b>, <b>number of incidents</b> of a type. External process attributes are built from these.</p>
+      <ul>
+        <li>AT&amp;T inspections: cost = avg effort per <dfn data-g="g-kloc">KLOC</dfn> reviewed; effectiveness = avg faults detected per KLOC.</li>
+        <li>Testing: track errors, duration and cost per sub-process (unit, integration, system, acceptance).</li>
+        <li>AI-assisted code review: direct = stage duration, effort per PR, model comments per PR; derived = defects per 1000 changed lines, comment precision (acted on / produced), cost per defect incl. inference.</li>
+      </ul>
+      <p class="view">Samples: development (elapsed time: days; milestones: dates; effort: staff-hours) · test (volume: tests scheduled; progress: tests executed / passed).</p>
+    </div>
+    <div>
+      <h4>Product &amp; resource measurement</h4>
+      <p>Product = any artifact, not only deliverables. External product attributes need environment (reliability depends on machine and usage mode). Others: usability, integrity, efficiency, testability, reusability, portability, interoperability.</p>
+      <p class="view">Product samples: system size (modules, DFD bubbles, <dfn data-g="g-fp">function points</dfn>, physical SLOC, memory), defect density (defects/KLOC, defects/FP), module length (physical SLOC, logical statements).</p>
+      <p>Resources measured for <b>magnitude</b> (how many staff?), <b>cost</b> (tool price?), <b>quality</b> (designer experience?).</p>
+      <p class="view">Resource samples: staff (team size, years of domain / programming experience), time (start/due dates, elapsed days).</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="goal-question-metric"><div class="sh"><span class="mono">03</span><h2>Goal–Question–Metric</h2></div>
+<div class="flow">
+    <div><b>Goal</b>: list the major goals of the project</div>
+    <div><b>Question</b>: derive questions that tell if each goal is met</div>
+    <div><b>Metric</b>: decide what to measure to answer each question</div>
+  </div>
+
+  <div class="gqm">
+    <div class="goal">Goal: analyze the unit test process to understand the impact of adding tests to project K (project manager’s view)</div>
+    <div class="qs">
+      <div class="qcol"><b>Q1 What is our test time now?</b><ul><li>M1 tests run per week</li><li>M2 time for each test (pass)</li></ul></div>
+      <div class="qcol"><b>Q2 How effective are we at finding defects?</b><ul><li>M1 tests run per week</li><li>M2 time for each test (pass)</li><li>M4 defects found in unit test</li></ul></div>
+      <div class="qcol"><b>Q3 What happened when we last added tests?</b><ul><li>M1 tests run per week</li><li>M3 tests that find a defect and stop</li><li>M5 defects found in integration that unit test should have found</li><li>M6 number of tests added</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tip"><p>One metric can answer <b>several</b> questions: M1 is used by Q1, Q2 and Q3. The tree is a many-to-many mapping, not a strict hierarchy.</p></div>
+
+  <p class="view">Other example GQM trees: coding standard (who uses it? productivity? quality?), inspection process (plan / monitor &amp; control / improve), reliability (“decide when software can ship”), maintainability, LLM-generated unit tests (coverage, mutation score, review effort, flaky rate).</p>
+
+  <div class="f-card">
+    <div class="name">Goal template (fill the 5 slots)</div>
+    <div class="formula text" style="line-height:1.9">Analyze <b>&lt;object of study&gt;</b><br>for the purpose of <b>&lt;purpose&gt;</b><br>with respect to their <b>&lt;quality focus&gt;</b><br>from the point of view of the <b>&lt;perspective&gt;</b><br>in the context of <b>&lt;context&gt;</b></div>
+    <p>Example: Analyze <b>code clone refactoring</b> · for the purpose of <b>improving software quality</b> · with respect to <b>CC and <dfn data-g="g-loc">LOC</dfn></b> · from the view of the <b>developer</b> · in the context of <b>three open-source projects</b>.</p>
+    <p class="view">Object = product, process, model, metric, theory · Purpose = evaluate, predict, motivate… · Quality focus = effectiveness, cost, reliability… · Perspective = developer, manager, customer, researcher · Context = subjects (people) + objects (artifacts).</p>
+    <p class="view">Alternative template: <b>Purpose</b> (to evaluate the maintenance process in order to improve it) · <b>Perspective</b> (examine the cost from the manager’s view) · <b>Environment</b> (process, people, problem factors, methods, tools, constraints).</p>
+  </div>
+
+  <div class="tip">Every metric traces back to a question and every question to the goal. <b>A metric that answers no question is dropped.</b></div>
+</section><section class="blk reveal" id="cmmi-maturity-levels"><div class="sh"><span class="mono">04</span><h2>CMMI maturity levels</h2></div>
+<div class="lvl">
+    <div><b>1 Initial</b>ad hoc; success depends on people’s heroics</div>
+    <div><b>2 Managed</b>planned; skilled people, resources, stakeholders; monitored, controlled, reviewed</div>
+    <div><b>3 Defined</b>processes well characterized, described in standards, procedures, tools, methods</div>
+    <div><b>4 Quant. managed</b>quantitative objectives for quality and process performance used to manage projects</div>
+    <div><b>5 Optimizing</b>continually improves processes from quantitative understanding</div>
+  </div>
+
+  <p><b>Level 2 (CMMI-DEV 1.3): 15 goals in 7 process areas</b> → configuration management · measurement and analysis · project monitoring and control · project planning · process and quality assurance · requirements management · supplier agreement management.</p>
+
+  <p class="view">Configuration management goals: identify configuration items · establish a <dfn data-g="g-cm">CM</dfn> system · create/release baselines · track change requests · control changes · establish CM records · perform audits.</p>
+</section><section class="blk reveal deep" id="gqm-and-maturity"><div class="sh"><span class="mono">05</span><h2>GQM and maturity</h2></div>
+<p>High-level goals: improve productivity, improve quality, reduce risk. Productivity subgoals (resources): staff skills, managerial skills, host technology; (products): find problems early, right technology, reuse.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Question: “Are the requirements maintainable?”</th><th>What you can measure</th></tr></thead><tbody>
+    <tr><td>Level 1</td><td>Count requirements and changes to them (baseline)</td></tr>
+    <tr><td>Level 2</td><td>+ type of each requirement and changes per type</td></tr>
+    <tr><td>Level 3</td><td>+ traceability of each requirement to design, code, tests, and effect of changes</td></tr>
+  </tbody></table></div>
+
+  <p>Same goals and questions, but <b>the more mature the process, the richer the measurements</b>.</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q8</span><span class="tag">classify</span>
+    <p>Process, product or resource? Internal or external? (a) LOC of a module · (b) system reliability · (c) duration of testing · (d) programmer productivity · (e) team size · (f) number of tests executed · (g) usability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) product, internal · (b) product, external · (c) process, internal · (d) resource, external · (e) resource, internal · (f) process, internal · (g) product, external</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q9</span><span class="tag">goal template</span>
+    <p>“Analyze the code review process for the purpose of improving it with respect to defect detection from the point of view of the project manager in the context of a 10-developer web team.” Label each part.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Object = code review process · Purpose = improving · Quality focus = defect detection · Perspective = project manager · Context = 10-developer web team</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q10</span><span class="tag">CMMI</span>
+    <p>Which level? (a) quantitative objectives for quality guide project management · (b) success depends on heroics · (c) processes described in standards and procedures · (d) continual improvement from quantitative understanding · (e) projects planned, monitored and reviewed. How many process areas are in Level 2?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 4 · (b) 1 · (c) 3 · (d) 5 · (e) 2. Level 2 has <b>7 process areas, 15 goals</b>.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q11</span><span class="tag">maturity vs metrics</span>
+    <p>Question: “Is the set of requirements maintainable?” What do you measure at Level 1, 2 and 3?</p>
+    <details><summary>Answer</summary><div class="ans"><p>L1: number of requirements and changes (baseline). L2: + type of each requirement and changes per type. L3: + traceability to design, code, tests and the effect of each change.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "System reliability is…", "o": ["an internal product attribute", "an external product attribute", "a resource attribute"], "a": 1, "w": "It depends on how the product behaves in its environment."}, {"q": "Which three process attributes are directly measurable?", "o": ["duration, effort, number of incidents", "cost, quality, risk", "size, complexity, coupling"], "a": 0, "w": "Everything else about a process is built from these three."}, {"q": "At which CMMI level do quantitative objectives guide project management?", "o": ["Level 2 Managed", "Level 3 Defined", "Level 4 Quantitatively managed"], "a": 2, "w": "Level 4 manages projects using quantitative quality and performance objectives."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>
+<ul><li>V. Basili, G. Caldiera and H. D. Rombach, “The Goal Question Metric Approach”, 1994.</li><li>CMMI Product Team, <i>CMMI for Development</i>, v1.3, SEI, 2010.</li><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 3.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="scales.html"><span class="mono">← Previous</span><b>Scales and meaningfulness</b></a><a class="nx" href="empirical-studies.html"><span class="mono">Next →</span><b>Empirical studies</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#process-product-resource">Process, product, resource</a><a href="#goal-question-metric">Goal–Question–Metric</a><a href="#cmmi-maturity-levels">CMMI maturity levels</a><a href="#gqm-and-maturity" class=deep>GQM and maturity</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

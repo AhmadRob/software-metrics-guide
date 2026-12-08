@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class stability · Software Metrics: a study guide</title>
+<meta name="description" content="Class stability measures how much of a class stays the same from one version to the next, across eight class properties . Each property scores 0 to 1.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html" aria-current="page">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">CSM</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>Class stability</h1><p class="lede">Class stability measures how much of a class <b>stays the same</b> from one version to the next, across <b>eight class properties</b>. Each property scores 0 to 1.</p><div class="meta"><span class="mono">≈ 8 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Alshayeb, Naji, Elish &amp; Al-Ghamdi, 2011</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Stable classes need less maintenance effort: the empirical study found a falling trend.</span></li><li><span>Older stability measures looked at one thing only (<dfn data-g="g-loc">LOC</dfn>, interface or method count).</span></li><li><span><dfn data-g="g-csm">CSM</dfn> checks eight properties, so it catches changes the older measures miss.</span></li></ul>
+</section><section class="blk reveal deep" id="earlier-class-stability-measures"><div class="sh"><span class="mono">02</span><h2>Earlier class-stability measures</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>A class is stable when…</th></tr></thead><tbody>
+    <tr><td><b><dfn data-g="g-cii">CII</dfn></b>, Class Implementation Instability (Li et al.)</td><td>Measures evolutionary change in the implementation: the percentage of LOC in design N that is affected by changes in design N+1</td></tr>
+    <tr><td><b>Grosser</b></td><td>its <b>interface</b> stays unchanged between versions</td></tr>
+    <tr><td><b>Daniel et al.</b></td><td>its <b><dfn data-g="g-nom">NOM</dfn></b> (number of methods) stays the same; one method added or removed means it changed</td></tr>
+  </tbody></table></div>
+</section><section class="blk reveal" id="the-eight-properties-and-four-change-types"><div class="sh"><span class="mono">03</span><h2>The eight properties and four change types</h2></div>
+<div class="two">
+    <div>
+      <h4>The 8 stability factors (class properties)</h4>
+      <div class="flow">
+        <div>Class access-level</div><div>Class interface name</div><div>Inherited class name</div><div>Class variable</div>
+        <div>Class variable access-level</div><div>Method signature</div><div>Method access-level</div><div>Method body</div>
+      </div>
+    </div>
+    <div>
+      <h4>4 change types (version i → i+1)</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>Addition</td><td>did not exist in i, exists in i+1</td></tr>
+        <tr><td>Deletion</td><td>existed in i, removed in i+1</td></tr>
+        <tr><td>Modification</td><td>existed in i, changed in i+1</td></tr>
+        <tr><td><b>Unchanged</b></td><td>existed in i, not changed in i+1 → <b>+1</b></td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section><section class="blk reveal" id="the-rule"><div class="sh"><span class="mono">04</span><h2>The rule</h2></div>
+<div class="f-card">
+    <div class="name">Class Stability Metric <span class="dir up">↑ stable</span></div>
+    <div class="formula"><math display="block"><msub><mtext>Stab</mtext><mtext>property</mtext></msub><mo>=</mo><mfrac><mtext>number unchanged</mtext><mtext>maximum possible change</mtext></mfrac></math></div>
+    <div class="formula"><math display="block"><msub><mtext>Stability</mtext><mtext>CLASS</mtext></msub><mo>=</mo><mfrac><mrow><msub><mtext>Stab</mtext><mtext>ClassAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Interface</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Inhr</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Var</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>VarAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Mthd</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>MthdAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Body</mtext></msub></mrow><msub><mtext>properties</mtext><mtext>CLASS</mtext></msub></mfrac></math></div>
+    <p>A property counts as <b>unchanged</b> only if it was <b>not modified and not deleted</b>. Additions in version i+1 do not change the score, because the maximum comes from version i. With all 8 properties present, divide by <b>8</b>. Range 0 (all changed) to 1 (nothing changed).</p>
+  </div>
+
+
+  <div class="tbl-wrap"><table><thead><tr><th>Property</th><th>Maximum possible change (from version i)</th><th>Unchanged when…</th></tr></thead><tbody>
+    <tr><td>Class access-level</td><td>1 (one per class)</td><td>class access-level not modified or deleted</td></tr>
+    <tr><td>Class interface name</td><td># interfaces in version i</td><td>interface name not modified or deleted</td></tr>
+    <tr><td>Inherited class name</td><td># inherited class names (always 1 in Java: no multiple inheritance)</td><td>inherited class name not modified or deleted</td></tr>
+    <tr><td>Class variable</td><td># class variables in version i</td><td>variable not modified or deleted</td></tr>
+    <tr><td>Class variable access-level</td><td># class variables in version i</td><td>variable's access-level not modified or deleted</td></tr>
+    <tr><td>Method signature</td><td># methods in version i</td><td>signature not modified or deleted</td></tr>
+    <tr><td>Method access-level</td><td># methods in version i</td><td>method access-level not modified or deleted</td></tr>
+    <tr><td>Method body</td><td># methods in version i</td><td>both the number of lines <b>and</b> the contents are the same</td></tr>
+  </tbody></table></div>
+</section><section class="blk reveal" id="worked-example-jpanel"><div class="sh"><span class="mono">05</span><h2>Worked example: JPanel</h2></div>
+<div class="ba">
+    <div><div class="lab">Version i</div><pre><span class="k">public class</span> JPanel <span class="k">extends</span> JComponent
+    <span class="k">implements</span> Accessible, <span class="hi">RootPaneContainer</span> {
+  <span class="k">private</span> String uiClassID = <span class="n">"PanelUI"</span>;
+  <span class="hi"><span class="k">private</span></span> String defaultLayout = <span class="n">"UI"</span>;
+  <span class="k">protected boolean</span> rootPaneCheckingEnabled = <span class="k">false</span>;
+  <span class="k">public</span> JPanel(LayoutManager layout, <span class="k">boolean</span> isDoubleBuffered) {
+    setLayout(layout);
+    <span class="hi">setOpaque(true);</span>
+    updateUI();
+  }
+  <span class="k">public</span> JPanel(LayoutManager layout) {
+    <span class="k">this</span>(layout, <span class="k">true</span>);
+  }
+  <span class="hi"><span class="k">public void</span> updateUI()</span> {
+    <span class="hi">setUI((PanelUI)UIManager.getUI(this));</span>
+  }
+}</pre></div>
+    <div><div class="lab">Version i+1</div><pre><span class="k">public class</span> JPanel <span class="k">extends</span> JComponent
+    <span class="k">implements</span> Accessible {
+  <span class="k">private</span> String uiClassID = <span class="n">"PanelUI"</span>;
+  <span class="hi"><span class="k">public</span></span> String defaultLayout = <span class="n">"UI"</span>;
+  <span class="k">protected boolean</span> rootPaneCheckingEnabled = <span class="k">false</span>;
+  <span class="k">public</span> JPanel(LayoutManager layout, <span class="k">boolean</span> isDoubleBuffered) {
+    setLayout(layout);
+    <span class="hi">setUIProperty("opaque", Boolean.TRUE);</span>
+    updateUI();
+  }
+  <span class="k">public</span> JPanel(LayoutManager layout) {
+    <span class="k">this</span>(layout, <span class="k">true</span>);
+  }
+  <span class="hi"><span class="k">private void</span> updateUI(<span class="k">boolean</span> UF)</span> {
+    <span class="hi">setUI((PanelUI)UIManager.getUI());</span>
+  }
+}</pre></div>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Property</th><th class="c">Max</th><th class="c">Unchanged</th><th class="c">Stability</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Class access-level</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td>still public</td></tr>
+    <tr><td>Class interface name</td><td class="c">2</td><td class="c">1</td><td class="c">0.5</td><td>RootPaneContainer deleted</td></tr>
+    <tr><td>Inherited class name</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td>still extends JComponent</td></tr>
+    <tr><td>Class variable</td><td class="c">3</td><td class="c">3</td><td class="c">1</td><td>no variable modified or deleted</td></tr>
+    <tr><td>Class variable access-level</td><td class="c">3</td><td class="c">2</td><td class="c">0.66</td><td>defaultLayout private → public</td></tr>
+    <tr><td>Method signature</td><td class="c">3</td><td class="c">2</td><td class="c">0.66</td><td>updateUI() → updateUI(boolean)</td></tr>
+    <tr><td>Method access-level</td><td class="c">3</td><td class="c">2</td><td class="c">0.66</td><td>updateUI public → private</td></tr>
+    <tr><td>Method body</td><td class="c">3</td><td class="c">1</td><td class="c">0.33</td><td>only the second constructor is unchanged</td></tr>
+  </tbody></table></div>
+
+  <p>Total = 5.81 → <b>Stability = 5.81 / 8 = 0.726</b>.</p>
+</section><section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">06</span><h2>Try it</h2></div>
+<div class="lab" data-widget="csm"></div>
+</section><section class="blk reveal" id="validation"><div class="sh"><span class="mono">07</span><h2>Validation</h2></div>
+<div class="two">
+    <div>
+      <h4>Theoretical: Kitchenham et al. properties</h4>
+      <p>For classes C1 and C2 between releases i and j: let a<sub>k</sub> be the items of property k and b<sub>k</sub> the unchanged ones, so Stability = (b<sub>1</sub>/a<sub>1</sub> + … + b<sub>8</sub>/a<sub>8</sub>) / 8.</p>
+      <ul>
+        <li><b>Distinguishability</b>: different ratio sums → Stability(C1) ≠ Stability(C2).</li>
+        <li><b><dfn data-g="g-representation-condition">Representation condition</dfn></b>: larger ratio sum → Stability(C1) &gt; Stability(C2).</li>
+        <li><b>Equivalence of units</b>: one more unchanged item adds a fixed amount: Stability(C2) = Stability(C1) + 1 / ((a<sub>1</sub> + … + a<sub>n</sub>) · 8).</li>
+        <li><b>Possible equal values</b>: same a and b → Stability(C1) = Stability(C2).</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Empirical</h4>
+      <p><b><dfn data-g="g-null-hypothesis">H0</dfn></b>: CSM is not correlated to maintenance effort (total hours spent on each class for new design, error fixing or refactoring).<br><b>H1</b>: CSM is correlated to maintenance effort.</p>
+      <p>Result: plotting maintenance effort (hours) against stability shows a falling trend: <b>more stable classes needed less maintenance effort</b>.</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">08</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p>The value 0.726 uses 2/3 written as 0.66 and 1/3 as 0.33. With exact fractions the total is 5.83 and the stability is <b>0.729</b>. Show your fractions in the exam, then round once at the end.</p></div></div>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q38</span><span class="tag">CSM</span>
+    <p>Version i: <code>public class A extends B implements I1, I2</code> with variables <code>private x</code>, <code>private y</code>, <code>protected z</code> and methods m1(), m2(), m3(), m4(). Version i+1: still public and extends B; implements I1 and a new I3 (I2 removed); x unchanged, y becomes public, z deleted, new variable w; m2 becomes m2(int) (same body); m3 changes from public to private; m4's body changes; new method m5. Compute the class stability.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Property</th><th class="c">Unchanged / max</th><th class="c">Stab</th></tr></thead><tbody>
+        <tr><td>Class access-level</td><td class="c">1/1</td><td class="c">1</td></tr>
+        <tr><td>Interface name</td><td class="c">1/2 (I2 deleted; I3 is an addition)</td><td class="c">0.5</td></tr>
+        <tr><td>Inherited class</td><td class="c">1/1</td><td class="c">1</td></tr>
+        <tr><td>Class variable</td><td class="c">2/3 (z deleted; w ignored)</td><td class="c">0.667</td></tr>
+        <tr><td>Variable access-level</td><td class="c">1/3 (y changed, z deleted)</td><td class="c">0.333</td></tr>
+        <tr><td>Method signature</td><td class="c">3/4 (m2)</td><td class="c">0.75</td></tr>
+        <tr><td>Method access-level</td><td class="c">3/4 (m3)</td><td class="c">0.75</td></tr>
+        <tr><td>Method body</td><td class="c">3/4 (m4)</td><td class="c">0.75</td></tr>
+      </tbody></table></div>
+      <p class="final">Stability = 5.75 / 8 = 0.719</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q39</span><span class="tag">quick fire</span>
+    <p>(a) Why does adding a method in version i+1 not lower stability? (b) Which property always has maximum 1 in Java, and why? (c) A method keeps its name and parameters but one line of its body changes. Which properties drop? (d) A class has a total of 3 items over all its properties. By how much does one more unchanged item raise its stability?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) The maximum possible change is counted from version i, so new items are not in the denominator. (b) Inherited class name, because Java has no multiple inheritance (class access-level is also always 1: one per class). (c) Only method body. (d) 1 / (3 · 8) = 0.042 (equivalence of units).</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q40</span><span class="tag">hypotheses</span>
+    <p>Write the hypotheses used to validate CSM empirically, and state the result.</p>
+    <details><summary>Answer</summary><div class="ans"><p><b>H0</b>: CSM is not correlated to maintenance effort. <b>H1</b>: CSM is correlated to maintenance effort. Result: more stable classes needed less maintenance effort (a falling trend), so H0 is rejected.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A class had 3 methods; one method&#39;s body changed and one method was added. Method-body stability?", "o": ["2/3", "3/4", "1/3"], "a": 0, "w": "Max comes from version i (3). Additions are ignored. 2 unchanged / 3."}, {"q": "Which property always has maximum 1 in Java?", "o": ["Class interface name", "Inherited class name", "Method signature"], "a": 1, "w": "Java has no multiple inheritance (class access-level is also one per class)."}, {"q": "A method body counts as unchanged when…", "o": ["its line count is the same", "its line count and contents are the same", "its signature is the same"], "a": 1, "w": "Both the number of lines and the contents must match."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>M. Alshayeb, M. Naji, M. Elish and J. Al-Ghamdi, “Towards measuring object-oriented class stability”, IET Software, 2011.</li><li>B. Kitchenham, S. L. Pfleeger and N. Fenton, IEEE TSE, 1995.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="package-metrics.html"><span class="mono">← Previous</span><b>Package metrics</b></a><a class="nx" href="quality-models.html"><span class="mono">Next →</span><b>Quality models and ISO 25010</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#earlier-class-stability-measures" class=deep>Earlier class-stability measures</a><a href="#the-eight-properties-and-four-change-types">The eight properties and four change types</a><a href="#the-rule">The rule</a><a href="#worked-example-jpanel">Worked example: JPanel</a><a href="#try-it">Try it</a><a href="#validation">Validation</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

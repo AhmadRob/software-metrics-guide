@@ -1,0 +1,211 @@
+<!--meta {"lede": "The catalogue: clone types, the core refactorings shown <b>before → after</b>, and which smell inside or between classes calls for which refactoring.", "read": 10, "level": 2, "source": "Fowler", "ghost": "→"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Duplicated code is believed to be the worst smell; knowing clone types helps find it.</span></li><li><span>Each smell has standard refactorings, so you rarely need to invent one.</span></li><li><span>Small, tested steps keep behaviour the same while the design improves.</span></li></ul>
+</section>
+<section data-title="Typical refactorings">
+<div class="tbl-wrap"><table><thead><tr><th>Class</th><th>Method</th><th>Attribute</th></tr></thead><tbody>
+    <tr><td>add (sub)class to hierarchy<br>rename class<br>remove class</td><td>add / rename / remove method<br>push method down / up<br>add parameter to method<br>move method to component<br>extract code in new method</td><td>add / rename / remove variable<br>push variable down<br>pull variable up<br>create accessors<br>abstract variable</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Clone types and duplicated code">
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Copies differ only in…</th></tr></thead><tbody>
+    <tr><td><b>I</b></td><td>white space, layout, comments</td></tr>
+    <tr><td><b>II</b></td><td>+ identifiers, literals, types (same structure and syntax)</td></tr>
+    <tr><td><b>III</b></td><td>+ statements changed, added or removed</td></tr>
+    <tr><td><b>IV</b></td><td>same computation, <b>different syntax</b> (e.g. for-loop vs while-loop)</td></tr>
+  </tbody></table></div>
+
+  <p class="view">Tools: CCFinder, Google CodePro Analytix, NiCad, Deckard, CloneDr, Cpdetector, Simian, SimScan, JPlag, iClones.</p>
+
+  <h4>Fixing duplicated code: where are the copies?</h4>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Copies are in…</th><th>Refactoring</th></tr></thead><tbody>
+    <tr><td>the same class</td><td>Extract Method</td></tr>
+    <tr><td>different subclasses of the same superclass</td><td>Extract Method + Pull Up Method</td></tr>
+    <tr><td>unrelated classes, instance methods</td><td>Move to a common superclass</td></tr>
+    <tr><td>unrelated classes, static methods</td><td>Move to a utility class</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="The core refactorings, before → after">
+<h4>Extract Method <span class="view">(one of the most common)</span></h4>
+
+  <p>A fragment can be grouped → make it a method whose <b>name explains its purpose</b>.</p>
+
+  <div class="ba">
+    <div><div class="lab">Before</div><pre><span class="k">void</span> printOwing(<span class="k">double</span> amount) {
+  printBanner();
+  <span class="c">//print details</span>
+<span class="hi">  WriteLine(<span class="n">"name:"</span> + _name);
+  WriteLine(<span class="n">"amount"</span> + amount);</span>
+}</pre></div>
+    <div><div class="lab">After</div><pre><span class="k">void</span> printOwing(<span class="k">double</span> amount) {
+  printBanner();
+  <span class="hi">printDetails(amount);</span>
+}
+<span class="k">void</span> printDetails(<span class="k">double</span> amount) {
+  WriteLine(<span class="n">"name:"</span> + _name);
+  WriteLine(<span class="n">"amount"</span> + amount);
+}</pre></div>
+  </div>
+
+  <div class="flow">
+    <div>Create a method named after the <b>intention</b></div><div>Copy the extracted code</div><div>Handle local variables / parameters: make them a parameter, a return value, or declare inside</div><div>Compile</div><div>Replace the fragment with a call</div><div>Compile and test</div>
+  </div>
+
+
+  <h4>Inline Method <span class="view">(opposite of Extract Method)</span></h4>
+
+  <p>The body is as clear as the name → put the body into the callers and remove the method.</p>
+
+  <div class="ba">
+    <div><div class="lab">Before</div><pre><span class="k">int</span> getRating() {
+  <span class="k">return</span> <span class="hi">moreThanFiveLateDeliveries()</span> ? <span class="n">2</span> : <span class="n">1</span>;
+}
+<span class="k">boolean</span> moreThanFiveLateDeliveries() {
+  <span class="k">return</span> numberOfLateDeliveries &gt; <span class="n">5</span>;
+}</pre></div>
+    <div><div class="lab">After</div><pre><span class="k">int</span> getRating() {
+  <span class="k">return</span> <span class="hi">numberOfLateDeliveries &gt; <span class="n">5</span></span> ? <span class="n">2</span> : <span class="n">1</span>;
+}</pre></div>
+  </div>
+
+
+  <h4>Replace Temp with Query</h4>
+
+  <p>A temp variable holds the result of an expression → extract the expression into a method, replace every use of the temp with the call. Other methods can now reuse it.</p>
+
+  <div class="ba">
+    <div><div class="lab">Before</div><pre><span class="k">double</span> calculateTotal() {
+  <span class="hi"><span class="k">double</span> basePrice = quantity * itemPrice;</span>
+  <span class="k">if</span> (basePrice &gt; <span class="n">1000</span>) <span class="k">return</span> basePrice * <span class="n">0.95</span>;
+  <span class="k">else</span> <span class="k">return</span> basePrice * <span class="n">0.98</span>;
+}</pre></div>
+    <div><div class="lab">After</div><pre><span class="k">double</span> calculateTotal() {
+  <span class="k">if</span> (<span class="hi">basePrice()</span> &gt; <span class="n">1000</span>) <span class="k">return</span> basePrice() * <span class="n">0.95</span>;
+  <span class="k">else</span> <span class="k">return</span> basePrice() * <span class="n">0.98</span>;
+}
+<span class="k">double</span> basePrice() { <span class="k">return</span> quantity * itemPrice; }</pre></div>
+  </div>
+
+  <div class="flow"><div>Find a temp assigned <b>once</b></div><div>Extract the right-hand side into a method</div><div>Replace all references to the temp</div><div>Remove the temp’s declaration and assignment</div><div>Compile and test</div></div>
+
+
+  <div class="two">
+    <div>
+      <h4>Move Method</h4>
+      <p>A method uses (or is used by) more features of <b>another</b> class than its own → create it in the class it uses most; turn the old one into a simple delegation or remove it.</p>
+      <figure><svg viewBox="0 0 300 100" role="img" aria-label="Move method from Class1 to Class2">
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="20" y="15" width="90" height="70"/><rect x="190" y="15" width="90" height="70"/><path d="M20 35h90M20 55h90M190 35h90M190 55h90" fill="none"/></g>
+        <g font-size="14" text-anchor="middle"><text x="65" y="30">Class1</text><text x="235" y="30">Class2</text></g>
+        <text x="65" y="75" text-anchor="middle" font-size="13" style="fill:var(--coral);text-decoration:line-through">aMethod()</text>
+        <text x="235" y="75" text-anchor="middle" font-size="13" style="fill:var(--green)">aMethod()</text>
+        <path d="M112 70 Q150 92 188 70" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/></svg></figure>
+    </div>
+    <div>
+      <h4>Extract Class</h4>
+      <p>One class does the work of two → create a new class and move the related fields and methods into it.</p>
+      <figure><svg viewBox="0 0 520 150" role="img" aria-label="Extract class: Person and TelephoneNumber">
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)">
+          <rect x="5" y="15" width="160" height="120"/><path d="M5 37h160M5 105h160" fill="none"/>
+          <rect x="200" y="35" width="140" height="80"/><path d="M200 57h140M200 83h140" fill="none"/>
+          <rect x="370" y="25" width="145" height="100"/><path d="M370 47h145M370 95h145" fill="none"/></g>
+        <g font-size="12"><text x="85" y="31" text-anchor="middle" font-weight="700">Person</text><text x="12" y="56">name</text><text x="12" y="74">officeAreaCode</text><text x="12" y="92">officeNumber</text><text x="12" y="124">getTelephoneNumber()</text>
+        <text x="270" y="51" text-anchor="middle" font-weight="700">Person</text><text x="207" y="75">name</text><text x="207" y="104">getTelephoneNumber()</text>
+        <text x="442" y="41" text-anchor="middle" font-weight="700">TelephoneNumber</text><text x="377" y="66">officeAreaCode</text><text x="377" y="84">officeNumber</text><text x="377" y="114">getTelephoneNumber()</text></g>
+        <path d="M340 75 H366" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr)"/><path d="M168 75 H196" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+        <text x="182" y="145" text-anchor="middle" font-size="11" style="fill:var(--blue)">before → after</text></svg></figure>
+    </div>
+  </div>
+</section>
+<section data-title="Smells within classes">
+<div class="tbl-wrap"><table><thead><tr><th>Smell</th><th>Meaning</th><th>Refactorings</th></tr></thead><tbody>
+    <tr><td><b>Comments</b></td><td>Should explain “why”, not “what”; can get verbose</td><td>Extract Method, Rename Method, Introduce Assertion</td></tr>
+    <tr><td><b>Long Method</b></td><td>The longer, the harder to see what it does</td><td>Extract Method, Replace Temp with Query, Introduce Parameter Object, Preserve Whole Object, Replace Method with Method Object</td></tr>
+    <tr><td><b>Long Parameter List</b></td><td>Pass enough for the method to reach what it needs</td><td>Replace Parameter with Method, Preserve Whole Object, Introduce Parameter Object</td></tr>
+    <tr><td><b>Duplicated Code</b></td><td>Same code in several places</td><td>Extract Method, Pull Up Field, Form Template Method, Substitute Algorithm</td></tr>
+    <tr><td><b>Large Class</b></td><td>Too many instance variables; duplicated code follows</td><td>Extract Class, Extract Subclass</td></tr>
+    <tr><td><b>Type Embedded in Name</b></td><td>Redundant naming: prefer <code>schedule.add(course)</code> to <code>addCourse(course)</code></td><td>Rename Method</td></tr>
+    <tr><td><b>Uncommunicative Name</b></td><td>Name does not show intent</td><td>Rename Method</td></tr>
+    <tr><td><b>Inconsistent Names</b></td><td>Names not used consistently</td><td>Rename Method</td></tr>
+    <tr><td><b>Dead Code</b></td><td>Not used anywhere (maybe only in tests)</td><td>Delete the code</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Smells between classes">
+<div class="tbl-wrap"><table><thead><tr><th>Smell</th><th>Meaning</th><th>Refactorings</th></tr></thead><tbody>
+    <tr><td><b>Primitive Obsession</b></td><td>Primitives used where small objects fit (money = amount + currency, date range)</td><td>Replace Data Value with Object; Replace Type Code with Class / Subclasses / State-Strategy; Extract Class (field groups); Introduce Parameter Object (in param lists); Replace Array with Object</td></tr>
+    <tr><td><b>Data Class</b></td><td>Fields + getters/setters only (DTO)</td><td>Move behaviour in with Move Method</td></tr>
+    <tr><td><b>Data Clumps</b></td><td>Data items always found together</td><td>Extract Class, then Introduce Parameter Object or Preserve Whole Object</td></tr>
+    <tr><td><b>Refused Bequest</b></td><td>Subclass doesn’t want everything it inherits (LSP: any subclass should be usable as its parent)</td><td>Usually fine. New sibling + Push Down Method/Field. Worst case (reuses behaviour but rejects the interface): Replace Inheritance with Delegation</td></tr>
+    <tr><td><b>Inappropriate Intimacy</b></td><td>Two classes too entangled</td><td>Move Method, Move Field, Change Bidirectional to Unidirectional Association, Extract Class, Hide Delegate, Replace Inheritance with Delegation</td></tr>
+    <tr><td><b>Lazy Class</b></td><td>Not doing enough</td><td>Collapse Hierarchy, Inline Class</td></tr>
+    <tr><td><b>Feature Envy</b></td><td>Method more interested in another class</td><td>Move Method (maybe Extract Method first)</td></tr>
+    <tr><td><b>Message Chains</b></td><td>a.getB().getC().getD()… any middle change breaks the client</td><td>Hide Delegate, or Extract Method + Move Method down the chain</td></tr>
+    <tr><td><b>Middle Man</b></td><td>Class delegates almost everything</td><td>Remove Middle Man; Inline Method (if only a few); Replace Delegation with Inheritance</td></tr>
+    <tr><td><b>Divergent Change</b></td><td>One class changed in different ways for different reasons</td><td>Extract Class (group what changes for one cause)</td></tr>
+    <tr><td><b>Shotgun Surgery</b></td><td>One change → many small changes in many classes</td><td>Move Method, Move Field (into one class); Inline Class</td></tr>
+    <tr><td><b>Parallel Inheritance Hierarchies</b></td><td>Special case of shotgun surgery: subclass in one hierarchy forces a subclass in another</td><td>Move Method, Move Field to merge into one hierarchy</td></tr>
+  </tbody></table></div>
+
+  <div class="tip"><b>Divergent change vs shotgun surgery:</b> divergent = <b>one class, many reasons</b> to change. Shotgun = <b>one reason, many classes</b> to change.</div>
+</section>
+<section data-title="Obstacles and model refactoring" class="deep">
+<div class="two">
+    <div>
+      <h4>Obstacles to refactoring</h4>
+      <ul>
+        <li><b>Complexity</b>: changing design and understanding code are hard</li>
+        <li><b>Possibility of introducing errors</b>: run and build tests</li>
+        <li><b>Cultural issues</b>: “We pay you to add features, not to improve code!”</li>
+        <li><b>Performance</b>: refactoring may slow execution</li>
+        <li><b>Time pressure</b>: refactoring takes time; better after delivery</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Model refactoring</h4>
+      <p>Refactoring at a higher abstraction level (UML), integrated into model-driven development.</p>
+      <p><b>Advantages:</b> eases <b>visualization</b> (easier smell detection) · higher <b>efficiency</b> (coarser granularity) · <b>language independence</b> · <b>reduces complexity</b> (code generation hides accidental complexity).</p>
+      <p><b>Class diagrams:</b> over 60% of Fowler’s refactorings are shown with them. Kinds: addition, removal, move, generalization, specialization (e.g. Lecture + Seminar → pull <code>title</code> into Course).</p>
+      <p><b>State machine diagrams:</b> group states, fold/unfold outgoing transitions, move state into/out of composite.</p>
+      <p><b>Refactoring to patterns:</b> e.g. Extract Composite (subclasses implement the same Composite → extract a superclass that does it).</p>
+    </div>
+  </div>
+
+  <p class="view"><b>Tools:</b> IntelliJ IDEA, Eclipse, NetBeans, JRefactory, jFactor, RefactorIT, Xrefactory. <b>Research:</b> refactoring detection, correction, prioritization.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q50</span><span class="tag">clone types</span>
+    <p>Original: <code>int sum=0; for(int i=0;i&lt;n;i++){ sum+=a[i]; }</code>. Classify each copy:</p>
+    <ol type="a">
+      <li><code>int sum = 0;  // total<br>for (int i = 0; i &lt; n; i++) { sum += a[i]; }</code></li>
+      <li><code>int total=0; for(int k=0;k&lt;m;k++){ total+=b[k]; }</code></li>
+      <li><code>int total=0; for(int k=0;k&lt;m;k++){ if(b[k]&gt;0) total+=b[k]; }</code></li>
+      <li><code>int sum=0, i=0; while(i&lt;n){ sum+=a[i]; i++; }</code></li>
+    </ol>
+    <details><summary>Answer</summary><div class="ans"><p>(a) <b>Type I</b> (spaces, comment) · (b) <b>Type II</b> (renamed identifiers) · (c) <b>Type III</b> (added statement) · (d) <b>Type IV</b> (same computation, different syntax: while instead of for)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q51</span><span class="tag">name the refactoring</span>
+    <div class="ba">
+      <div><div class="lab">(a) before → after</div><pre><span class="k">double</span> d = price * <span class="n">0.1</span>;
+<span class="k">return</span> price - d;
+<span class="c">// →</span>
+<span class="k">return</span> price - discount();
+<span class="k">double</span> discount(){ <span class="k">return</span> price*<span class="n">0.1</span>; }</pre></div>
+      <div><div class="lab">(b) before → after</div><pre><span class="k">boolean</span> isAdult(){ <span class="k">return</span> age &gt;= <span class="n">18</span>; }
+<span class="k">if</span> (isAdult()) ...
+<span class="c">// →</span>
+<span class="k">if</span> (age &gt;= <span class="n">18</span>) ...</pre></div>
+    </div>
+    <p>(c) Person had street, city, zip and formatAddress(); now Person has an Address field and Address holds those fields and the method.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Replace Temp with Query · (b) Inline Method · (c) Extract Class</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q52</span><span class="tag">steps &amp; rules</span>
+    <p>(a) Put Extract Method steps in order: replace fragment with call · copy the code · compile and test · create a method named after its intention · handle local variables · compile. (b) Which hat: renaming a method / writing new test cases / adding a discount feature? (c) Give the three “do not refactor” situations.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) create method → copy code → handle locals (parameter, return value, declare inside) → compile → replace fragment with call → compile and test.<br>(b) refactoring / testing / coding.<br>(c) close deadlines · prematurely published interfaces · unstable, rubbish code.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Two copies differ only in variable names and literals. Clone type?", "o": ["Type I", "Type II", "Type III"], "a": 1, "w": "Type II: identifiers, literals and types may differ."}, {"q": "Duplicated code sits in two sibling subclasses. Fix?", "o": ["Extract Method + Pull Up Method", "Move to a utility class", "Inline Class"], "a": 0, "w": "Extract it, then pull it up into the shared superclass."}, {"q": "One class keeps changing for many different reasons. Smell?", "o": ["Shotgun surgery", "Divergent change", "Lazy class"], "a": 1, "w": "Divergent change: one class, many reasons. Fix with Extract Class."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>M. Fowler, <i>Refactoring</i>, 1999 and 2018.</li><li>refactoring.guru · clone-detection tools listed above.</li></ul>
+</section>

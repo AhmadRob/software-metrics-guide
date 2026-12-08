@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMC and inheritance metrics · Software Metrics: a study guide</title>
+<meta name="description" content="The first Chidamber &amp; Kemerer metrics: WMC for how much a class does, DIT and NOC for its place in the inheritance tree, and Li&#x27;s fixes NAC, NDC, NLM, CMC .">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html" aria-current="page">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">DIT</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>WMC and inheritance metrics</h1><p class="lede">The first Chidamber &amp; Kemerer metrics: <b>WMC</b> for how much a class does, <b>DIT</b> and <b>NOC</b> for its place in the inheritance tree, and Li's fixes <b>NAC, NDC, NLM, CMC</b>.</p><div class="meta"><span class="mono">≈ 8 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Chidamber &amp; Kemerer 1994 · Li 1998</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>C&amp;K is the most popular object-oriented suite: WMC, DIT, NOC, CBO, RFC, <dfn data-g="g-lcom">LCOM</dfn>.</span></li><li><span>Inheritance gives reuse, but deep or wide trees are harder to predict and test.</span></li><li><span>Li's suite (<dfn data-g="g-nac">NAC</dfn>, NDC, NLM, CMC, CTA, CTM) fixes ambiguities in C&amp;K.</span></li></ul>
+</section><section class="blk reveal" id="wmc-weighted-methods-per-class"><div class="sh"><span class="mono">02</span><h2>WMC: weighted methods per class</h2></div>
+<div class="f-card">
+    <div class="name">WMC · Weighted Methods per Class <span class="dir down">↓ good</span></div>
+    <div class="formula"><math display="block"><mtext>WMC</mtext><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>c</mi><mi>i</mi></msub></math></div><p>c<sub>i</sub> = complexity of method M<sub>i</sub>. If every c<sub>i</sub> = 1, then <b><dfn data-g="g-wmc">WMC</dfn> = n</b> (the number of methods).</p>
+    <p class="view"><b>Viewpoints:</b> more methods and more complex methods mean more time and effort to develop and maintain · more impact on children (they inherit all methods) · large classes are application-specific, so less reuse.</p>
+  </div>
+</section><section class="blk reveal" id="inheritance-metrics-dit-and-noc"><div class="sh"><span class="mono">03</span><h2>Inheritance metrics: DIT and NOC</h2></div>
+<div class="lab" data-widget="tree"></div><p class="mono">Tap any class. Ancestors turn blue, descendants turn amber. Hollow arrows point child → parent (UML inheritance). C has two parents: A and K.</p>
+
+  <div class="two">
+    <div class="f-card">
+      <div class="name">DIT · Depth of Inheritance Tree</div>
+      <p>Depth of the class in the tree. <b>Root = 0.</b> With multiple inheritance, take the <b>maximum</b> length from the node to the root.</p>
+      <p class="view"><b>Deeper</b> → inherits more methods, harder to predict behaviour · more design complexity · but <b>more reuse</b> of inherited methods.</p>
+    </div>
+    <div class="f-card">
+      <div class="name">NOC · Number of Children</div>
+      <p>Number of <b>immediate</b> subclasses only.</p>
+      <p class="view"><b>More children</b> → more reuse · higher chance of improper abstraction of the parent (misuse of subclassing) · more influence on the design, so it needs more testing.</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="li-s-criticism-new-metrics-nac-ndc-nlm-cmc"><div class="sh"><span class="mono">04</span><h2>Li’s criticism → new metrics: NAC, NDC, NLM, CMC</h2></div>
+<div class="two">
+    <div>
+      <p><b><dfn data-g="g-dit">DIT</dfn> has two ambiguities:</b></p>
+      <ul>
+        <li>Unclear with multiple inheritance and <b>multiple roots</b>. Example: roots C and E; D extends E; B extends C and D. Path B→C has length 1, path B→D→E has length 2. Is DIT(B) 1 or 2?</li>
+        <li>DIT claims to count the classes that can affect a class. Example: one root E; C and D extend E; A extends C; B extends C and D. DIT(A) = DIT(B) = 2, yet B has 3 ancestors (C, D, E) and A has only 2 (C, E).</li>
+      </ul>
+      <p>Fix → <b>NAC</b>: total number of ancestor classes (unit: class).</p>
+    </div>
+    <div>
+      <p><b><dfn data-g="g-noc">NOC</dfn></b> counts only immediate subclasses, but a class influences <b>all</b> its subclasses.</p>
+      <p>Fix → <b><dfn data-g="g-ndc">NDC</dfn></b>: total number of descendant classes (unit: class).</p>
+      <p><b>WMC</b> mixes two independent things (method count and method complexity). Fix → <b><dfn data-g="g-nlm">NLM</dfn></b> (count, unit: method) + <b><dfn data-g="g-cmc">CMC</dfn></b> (sum of complexity, unit: same as the complexity measure, e.g. <dfn data-g="g-loc">LOC</dfn> or McCabe paths).</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">05</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p>A <b>root</b> has DIT = 0 and NAC = 0. A <b>leaf</b> has NOC = 0 and NDC = 0.</p></div><div><p>DIT(C) uses the <b>longest</b> path (C→K→J = 2), but NAC(C) counts <b>every</b> ancestor (A, K, J = 3).</p></div><div><p>NOC(J) = 1 (only K) but NDC(J) = 5 (K, C, G, H, I).</p></div></div>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q24</span><span class="tag">DIT · NOC · NAC · NDC</span>
+    <p>Compute all four metrics for every class.</p>
+    <figure><svg viewBox="0 0 330 240" role="img" aria-label="Vehicle tree">
+      <g fill="none" stroke="var(--ink)" stroke-width="1.8">
+        <path d="M120 80 V61 H270 V80"/><path d="M200 61 V44" marker-end="url(#tri)"/>
+        <path d="M45 145 V127 H201 V145"/><path d="M127 145 V127"/><path d="M120 127 V110" marker-end="url(#tri)"/>
+        <path d="M45 208 V174" marker-end="url(#tri)"/></g>
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="160" y="14" width="80" height="28"/><rect x="80" y="80" width="80" height="28"/><rect x="230" y="80" width="80" height="28"/><rect x="5" y="145" width="80" height="28"/><rect x="95" y="145" width="64" height="28"/><rect x="169" y="145" width="64" height="28"/><rect x="5" y="210" width="80" height="28"/></g>
+      <g font-size="12" text-anchor="middle"><text x="200" y="33">Vehicle</text><text x="120" y="99">Car</text><text x="270" y="99">Truck</text><text x="45" y="164">SportsCar</text><text x="127" y="164">Sedan</text><text x="201" y="164">Taxi</text><text x="45" y="229">RaceCar</text></g>
+    </svg></figure>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Class</th><th class="c">DIT</th><th class="c">NOC</th><th class="c">NAC</th><th class="c">NDC</th></tr></thead><tbody>
+      <tr><td>Vehicle</td><td class="c">0</td><td class="c">2</td><td class="c">0</td><td class="c">6</td></tr>
+      <tr><td>Car</td><td class="c">1</td><td class="c">3</td><td class="c">1</td><td class="c">4</td></tr>
+      <tr><td>Truck</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">0</td></tr>
+      <tr><td>SportsCar</td><td class="c">2</td><td class="c">1</td><td class="c">2</td><td class="c">1</td></tr>
+      <tr><td>Sedan, Taxi</td><td class="c">2</td><td class="c">0</td><td class="c">2</td><td class="c">0</td></tr>
+      <tr><td>RaceCar</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">0</td></tr></tbody></table></div>
+      <p>NDC(Vehicle) = Car, Truck, SportsCar, Sedan, Taxi, RaceCar = 6. In single inheritance, DIT = NAC always.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q25</span><span class="tag">multiple inheritance</span>
+    <p>P and Q are roots. R extends P. S extends both R and Q. Find DIT(S) and NAC(S). Which C&amp;K weakness does this show?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Paths from S to a root: S→R→P (length 2), S→Q (length 1). DIT = max = <b>2</b>. Ancestors = R, P, Q → <b>NAC = 3</b>.</p>
+      <p>DIT is ambiguous with multiple roots and misses ancestors (Q). NAC counts all classes that can affect S.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q26</span><span class="tag">WMC · NLM · CMC</span>
+    <p>A class has 4 methods with <dfn data-g="g-cyclomatic-complexity">cyclomatic complexity</dfn> 1, 3, 2, 4. Give WMC (weighted), WMC (unity weights), NLM, and CMC with units.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>WMC = 1 + 3 + 2 + 4 = <b>10</b>. With unity weights WMC = n = <b>4</b>. NLM = <b>4 methods</b>. CMC = <b>10 independent paths</b> (unit of McCabe).</p>
+      <p>Li’s point: WMC mixes these two meanings; NLM and CMC separate them.</p>
+    </div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Class C has parents A (a root) and K, and K has parent J (a root). DIT(C)?", "o": ["1", "2", "3"], "a": 1, "w": "Take the longest path to a root: C → K → J = 2."}, {"q": "For the same class C, NAC(C)?", "o": ["2", "3", "1"], "a": 1, "w": "NAC counts every ancestor: A, K and J."}, {"q": "A class has 4 methods, each with complexity 1. WMC?", "o": ["1", "4", "0"], "a": 1, "w": "With unity weights, WMC equals the number of methods."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>
+<ul><li>S. Chidamber and C. Kemerer, “A metrics suite for object oriented design”, IEEE TSE, 1994.</li><li>W. Li, “Another metric suite for object-oriented programming”, JSS, 1998.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="halstead-information-flow.html"><span class="mono">← Previous</span><b>Halstead, information flow and MI</b></a><a class="nx" href="coupling.html"><span class="mono">Next →</span><b>Coupling metrics</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#wmc-weighted-methods-per-class">WMC: weighted methods per class</a><a href="#inheritance-metrics-dit-and-noc">Inheritance metrics: DIT and NOC</a><a href="#li-s-criticism-new-metrics-nac-ndc-nlm-cmc">Li’s criticism → new metrics: NAC, NDC, NLM, CMC</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

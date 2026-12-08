@@ -1,0 +1,80 @@
+<!--meta {"lede": "Quality is too broad to measure directly, so it is broken down in a <b>model</b>: factors → criteria → metrics. Boehm and McCall are the classics; <b>ISO/IEC 25010</b> is today's standard.", "read": 9, "level": 2, "source": "Boehm · McCall · ISO/IEC 25010", "ghost": "ISO"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Defining quality through attributes the user cares about lets you set measurable targets.</span></li><li><span>A model links high-level goals (reliability, usability) to things you can actually count.</span></li><li><span>ISO/IEC 25010 gives a shared vocabulary for quality requirements and evaluations.</span></li></ul>
+</section>
+<section data-title="From quality to metrics">
+<p>Quality has been defined as fitness for purpose, conformance to specification, or degree of excellence. To measure it, define quality through specific product attributes the user cares about, so targets can be set in measurable form. Because quality is a composite of many characteristics, it is captured in a <b>model</b>.</p>
+
+  <div class="flow"><div><b>Quality factors</b>: key attributes from the user's view, too high-level to measure directly</div><div><b>Quality criteria</b>: lower-level attributes that factors decompose into</div><div><b>Quality metrics</b>: low-level, directly measurable attributes (product and process)</div></div>
+</section>
+<section data-title="Boehm and McCall">
+<div class="two">
+    <div>
+      <h4>Boehm model</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Primary use</th><th>Intermediate constructs</th></tr></thead><tbody>
+        <tr><td>General utility → <b>As-is utility</b></td><td>reliability, efficiency, human engineering</td></tr>
+        <tr><td>General utility → <b>Maintainability</b></td><td>testability, understandability, modifiability</td></tr>
+        <tr><td>General utility → <b>Portability</b></td><td>(direct)</td></tr>
+      </tbody></table></div>
+      <p class="view">Primitive constructs: device independence, completeness, accuracy, consistency, device efficiency, accessibility, communicativeness, structuredness, self-descriptiveness, conciseness, legibility, augmentability → metrics.</p>
+    </div>
+    <div>
+      <h4>McCall model: 11 factors, 23 criteria, 41 metrics</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Use</th><th>Factors</th></tr></thead><tbody>
+        <tr><td><b>Product operation</b></td><td>usability, integrity, efficiency, correctness, reliability</td></tr>
+        <tr><td><b>Product revision</b></td><td>maintainability, testability, flexibility</td></tr>
+        <tr><td><b>Product transition</b></td><td>reusability, portability, interoperability</td></tr>
+      </tbody></table></div>
+      <p class="view">Criteria include operability, training, communicativeness, I/O volume and rate, access control and audit, storage and execution efficiency, traceability, completeness, accuracy, error tolerance, consistency, simplicity, conciseness, instrumentation, expandability, generality, self-descriptiveness, modularity, machine and software-system independence, communications and data commonality.</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="f-card"><div class="name">Fixed model approach</div><p>Assume the needed quality factors are a subset of a published model. Accept its criteria, metrics <b>and</b> the relationships among them, then use the data to judge quality. Boehm and McCall are typical fixed models.</p></div>
+    <div class="f-card"><div class="name">“Define your own model” approach</div><p>Accept that quality has many attributes but not a given model. Agree with prospective users on the important attributes and a decomposition (possibly guided by a model), with specific measures and relationships, then measure against quantified targets.</p></div>
+  </div>
+
+
+  <div class="f-card">
+    <div class="name">McCall checklist example: completeness → correctness</div>
+    <p>Each criterion has a yes/no checklist over requirements (R), design (D) and implementation (I). The completeness checklist has 9 conditions: unambiguous references [R,D,I] · all data references defined, computed or obtained [R,D,I] · all defined functions used [R,D,I] · all referenced functions defined [R,D,I] · all conditions and processing defined for each decision point [R,D,I] · calling-sequence parameters agree [D,I] · all problem reports resolved [R,D,I] · design agrees with requirements [D] · code agrees with design [I]. So <b>6 apply to R, 8 to D, 8 to I</b>. Yes = 1, no = 0.</p>
+    <div class="formula"><math display="block"><mtext>completeness</mtext><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo>(</mo><mfrac><msub><mtext>yes</mtext><mi>R</mi></msub><mn>6</mn></mfrac><mo>+</mo><mfrac><msub><mtext>yes</mtext><mi>D</mi></msub><mn>8</mn></mfrac><mo>+</mo><mfrac><msub><mtext>yes</mtext><mi>I</mi></msub><mn>8</mn></mfrac><mo>)</mo></mrow><mspace width="1.4em"/><mtext>correctness</mtext><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><mn>3</mn></mfrac></math></div>
+    <p>x, y, z = completeness, traceability, consistency (correctness depends on these three). Result between 0 and 1.</p>
+  </div>
+</section>
+<section data-title="ISO/IEC 9126-1 → ISO/IEC 25010 (SQuaRE)">
+<p>A derivation of McCall (1992) became ISO/IEC 9126-1 (2003), replaced in 2011 by <b>ISO/IEC 25010</b>. Quality = “the degree to which a software product satisfies stated and implied needs when used under specified conditions.” Its <b>eight characteristics</b> are claimed to be comprehensive, each refined into subcharacteristics:</p>
+
+  <div class="iso">
+    <div><b>Functional suitability</b>completeness, correctness, appropriateness</div>
+    <div><b>Performance efficiency</b>time behaviour, resource utilisation, capacity</div>
+    <div class="new"><b>Compatibility</b>co-existence, interoperability</div>
+    <div><b>Usability</b>appropriateness recognizability, learnability, operability, user error protection, UI aesthetics, accessibility</div>
+    <div><b>Reliability</b>maturity, availability, fault tolerance, recoverability</div>
+    <div class="new"><b>Security</b>confidentiality, integrity, non-repudiation, accountability, authenticity</div>
+    <div><b>Maintainability</b>modularity, reusability, analysability, modifiability, testability</div>
+    <div><b>Portability</b>adaptability, installability, replaceability</div>
+  </div>
+
+  <p class="view">Compatibility and security are highlighted as the characteristics 25010 added as separate top-level characteristics. Many 25010 subcharacteristics and metrics come from the ISO/IEC 9126-2, -3 and -4 technical reports.</p>
+
+  <div class="flow"><div>Establish evaluation requirements (objectives, quality requirements, extent)</div><div>Specify the evaluation (measures, criteria)</div><div>Design the evaluation activities</div><div>Conduct the evaluation</div><div>Conclude: analyse, report, give feedback, store results</div></div>
+
+  <p class="view">The five stages of the evaluation process (ISO/IEC 25040:2011), which also defines stakeholder roles. Across nine quality models, <b>reliability</b> appears most often (8 of 9), then efficiency, usability and portability (7), then maintainability (6).</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q41</span><span class="tag">McCall</span>
+    <p>Completeness checklist answers: requirements 5 of 6 yes, design 6 of 8, implementation 7 of 8. Traceability = 0.9, consistency = 0.7. Compute completeness and correctness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Completeness = (5/6 + 6/8 + 7/8) / 3 = (0.833 + 0.75 + 0.875) / 3 = 0.819. Correctness = (0.819 + 0.9 + 0.7) / 3 = 0.806.</p><p class="final">0.819 · 0.806</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q42</span><span class="tag">ISO 25010</span>
+    <p>Which characteristic owns: co-existence · non-repudiation · learnability · fault tolerance · installability · analysability · capacity? Which two were added as separate characteristics? Name the three usability measures in Hornbaek's study.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Compatibility · security · usability · reliability · portability · maintainability · performance efficiency. Added: compatibility and security. Effectiveness, efficiency, satisfaction.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Which two characteristics did ISO 25010 add as separate top-level characteristics?", "o": ["Usability and reliability", "Compatibility and security", "Portability and maintainability"], "a": 1, "w": "Compatibility and security were added."}, {"q": "In McCall&#39;s model, maintainability belongs to…", "o": ["product operation", "product revision", "product transition"], "a": 1, "w": "Revision: maintainability, testability, flexibility."}, {"q": "Completeness checklist: R 6/6, D 8/8, I 4/8 yes. Completeness?", "o": ["0.833", "0.75", "0.9"], "a": 0, "w": "(1 + 1 + 0.5) / 3 = 0.833."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>B. Boehm et al., <i>Characteristics of Software Quality</i>, 1978.</li><li>J. McCall, P. Richards and G. Walters, <i>Factors in Software Quality</i>, 1977.</li><li>ISO/IEC 25010:2011 and ISO/IEC 25040:2011.</li><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 10.</li></ul>
+</section>

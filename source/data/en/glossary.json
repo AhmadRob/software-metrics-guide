@@ -1,0 +1,1362 @@
+[
+{
+"id": "g-measurement",
+"term": "Measurement",
+"full": "",
+"def": "Assigning numbers or symbols to attributes of entities in the real world, by clearly defined rules.",
+"u": "what-is-measurement.html",
+"ut": "What measurement is",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-entity",
+"term": "Entity",
+"full": "",
+"def": "An object (person, class, program) or event (journey, testing phase) in the real world that we want to describe.",
+"u": "what-is-measurement.html",
+"ut": "What measurement is",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-attribute",
+"term": "Attribute",
+"full": "",
+"def": "A property of an entity, such as size, colour, cost or complexity.",
+"u": "what-is-measurement.html",
+"ut": "What measurement is",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-direct-measure",
+"term": "Direct measure",
+"full": "",
+"def": "A measure that needs no other attribute: LOC, number of defects, elapsed time.",
+"u": "measurement-theory.html",
+"ut": "Representation and models",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-indirect-measure",
+"term": "Indirect measure",
+"full": "",
+"def": "A measure computed from other measures through a model, such as defect density = defects ÷ size.",
+"u": "measurement-theory.html",
+"ut": "Representation and models",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-representation-condition",
+"term": "Representation condition",
+"full": "",
+"def": "A measure is valid only if empirical relations hold exactly when the matching numerical relations hold, both ways.",
+"u": "measurement-theory.html",
+"ut": "Representation and models",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-empirical-relation",
+"term": "Empirical relation",
+"full": "",
+"def": "A relation among real-world entities, such as “A is taller than B”.",
+"u": "measurement-theory.html",
+"ut": "Representation and models",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-admissible-transformation",
+"term": "Admissible transformation",
+"full": "",
+"def": "A mapping from one valid measure to another that keeps the representation condition. It defines the scale type.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nominal-scale",
+"term": "Nominal scale",
+"full": "",
+"def": "Categories with no order. Any one-to-one relabelling is allowed.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-ordinal-scale",
+"term": "Ordinal scale",
+"full": "",
+"def": "Ordered categories with unequal gaps. Use the median, not the mean.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-interval-scale",
+"term": "Interval scale",
+"full": "",
+"def": "Equal differences but no true zero, like °C. M′ = aM + b.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-ratio-scale",
+"term": "Ratio scale",
+"full": "",
+"def": "Equal differences and a true zero, like LOC or time. M′ = aM.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-absolute-scale",
+"term": "Absolute scale",
+"full": "",
+"def": "Counting only. The only admissible transformation is the identity.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-meaningful-statement",
+"term": "Meaningful statement",
+"full": "",
+"def": "A statement whose truth value does not change under any admissible transformation. Meaningful is not the same as true.",
+"u": "scales.html",
+"ut": "Scales and meaningfulness",
+"aliases": [
+"meaningful"
+],
+"auto": true
+},
+{
+"id": "g-internal-attribute",
+"term": "Internal attribute",
+"full": "",
+"def": "Measured from the entity itself, without its behaviour: size, coupling.",
+"u": "gqm.html",
+"ut": "Classifying measures and GQM",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-external-attribute",
+"term": "External attribute",
+"full": "",
+"def": "Measured only through how the entity relates to its environment: reliability, usability.",
+"u": "gqm.html",
+"ut": "Classifying measures and GQM",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-gqm",
+"term": "GQM",
+"full": "Goal–Question–Metric",
+"def": "Start from goals, ask questions that show whether each goal is met, then choose metrics that answer the questions.",
+"u": "gqm.html",
+"ut": "Classifying measures and GQM",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cmmi",
+"term": "CMMI",
+"full": "Capability Maturity Model Integration",
+"def": "A five-level model of process maturity: Initial, Managed, Defined, Quantitatively managed, Optimizing.",
+"u": "gqm.html",
+"ut": "Classifying measures and GQM",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-experiment",
+"term": "Experiment",
+"full": "",
+"def": "A study with high control over variables, done “in the small”; it samples over the state variable.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-case-study",
+"term": "Case study",
+"full": "",
+"def": "A study of a typical project, “in the typical”; it samples from the state variable.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-survey",
+"term": "Survey",
+"full": "",
+"def": "A retrospective study of many projects, “in the large”, after they are finished.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-quasi-experiment",
+"term": "Quasi-experiment",
+"full": "",
+"def": "An experiment where subjects cannot be randomly assigned to treatments.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-null-hypothesis",
+"term": "Null hypothesis",
+"full": "H0",
+"def": "States that there is no relationship or no difference. It is tested first.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [
+"H0"
+],
+"auto": true
+},
+{
+"id": "g-state-variable",
+"term": "State variable",
+"full": "",
+"def": "An independent variable that characterizes the project and can affect the result, such as the language used.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-conclusion-validity",
+"term": "Conclusion validity",
+"full": "",
+"def": "Is the statistical relationship real? Threatened by wrong tests or small samples.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-construct-validity",
+"term": "Construct validity",
+"full": "",
+"def": "Do the measures really measure the concept?",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-internal-validity",
+"term": "Internal validity",
+"full": "",
+"def": "Did the treatment really cause the effect?",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-external-validity",
+"term": "External validity",
+"full": "",
+"def": "Can the results be generalized beyond the study?",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-irb",
+"term": "IRB",
+"full": "Institutional Review Board",
+"def": "The body that must approve studies with human subjects.",
+"u": "empirical-studies.html",
+"ut": "Empirical studies",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-loc",
+"term": "LOC",
+"full": "Lines of code",
+"def": "LOC = NCLOC + CLOC. Blank lines are in neither part.",
+"u": "size.html",
+"ut": "Size and lines of code",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-kloc",
+"term": "KLOC",
+"full": "Thousand lines of code",
+"def": "1,000 lines of code; used to normalize, as in defects per KLOC.",
+"u": "size.html",
+"ut": "Size and lines of code",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-ncloc",
+"term": "NCLOC",
+"full": "Non-commented lines of code",
+"def": "Lines that are neither comments nor blank. Also called ELOC.",
+"u": "size.html",
+"ut": "Size and lines of code",
+"aliases": [
+"ELOC"
+],
+"auto": true
+},
+{
+"id": "g-cloc",
+"term": "CLOC",
+"full": "Comment lines of code",
+"def": "The number of comment lines. Comment density = CLOC ÷ LOC.",
+"u": "size.html",
+"ut": "Size and lines of code",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-fp",
+"term": "FP",
+"full": "Function points",
+"def": "A size measure of functionality: FP = UFC × TCF.",
+"u": "function-points.html",
+"ut": "Function points",
+"aliases": [
+"function points"
+],
+"auto": true
+},
+{
+"id": "g-ufc",
+"term": "UFC",
+"full": "Unadjusted function count",
+"def": "The weighted sum of the five item types at three complexity levels.",
+"u": "function-points.html",
+"ut": "Function points",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-tcf",
+"term": "TCF",
+"full": "Technical complexity factor",
+"def": "0.65 + 0.01 × the sum of 14 factors rated 0 to 5. Ranges from 0.65 to 1.35.",
+"u": "function-points.html",
+"ut": "Function points",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cocomo-ii",
+"term": "COCOMO II",
+"full": "",
+"def": "A cost model that also sizes software from its specification.",
+"u": "function-points.html",
+"ut": "Function points",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-control-flow",
+"term": "Control flow",
+"full": "",
+"def": "The order in which instructions run, including loops and branches.",
+"u": "structure.html",
+"ut": "Structure",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-data-flow",
+"term": "Data flow",
+"full": "",
+"def": "The trail of a data item as the program creates and uses it.",
+"u": "structure.html",
+"ut": "Structure",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-v-g",
+"term": "V(g)",
+"full": "Cyclomatic complexity",
+"def": "e − n + 2, or binary decisions + 1. Equals the number of linearly independent paths.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [
+"V(G)"
+],
+"auto": true
+},
+{
+"id": "g-cyclomatic-complexity",
+"term": "Cyclomatic complexity",
+"full": "McCabe",
+"def": "The number of linearly independent paths through a module, and the minimum number of tests to run every statement.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cc-cyclomatic",
+"term": "CC (cyclomatic complexity)",
+"full": "",
+"def": "Short for cyclomatic complexity, V(g). Note that CC also names a cohesion metric and, in Shotgun Surgery, changing classes.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-binary-decision",
+"term": "Binary decision",
+"full": "",
+"def": "A point where the program can go one of two ways: an if, while or for condition.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [
+"binary decisions"
+],
+"auto": true
+},
+{
+"id": "g-linearly-independent-path",
+"term": "Linearly independent path",
+"full": "",
+"def": "A path through the graph that adds at least one edge not used by the other chosen paths.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [
+"linearly independent paths"
+],
+"auto": true
+},
+{
+"id": "g-control-graph",
+"term": "Control graph",
+"full": "",
+"def": "A drawing of a program: nodes are blocks of code, edges are possible jumps between them.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [
+"control flow graph"
+],
+"auto": true
+},
+{
+"id": "g-bad-fix-probability",
+"term": "Bad fix probability",
+"full": "",
+"def": "The chance of adding a new defect while fixing another one. 5% at CC 1–10, up to 60% near 100.",
+"u": "cyclomatic-complexity.html",
+"ut": "Cyclomatic complexity",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-halstead-s-metrics",
+"term": "Halstead's metrics",
+"full": "",
+"def": "Metrics that treat a program as tokens: operands (values) and operators (everything else).",
+"u": "halstead-information-flow.html",
+"ut": "Halstead, information flow and MI",
+"aliases": [
+"Halstead"
+],
+"auto": true
+},
+{
+"id": "g-operand",
+"term": "Operand",
+"full": "",
+"def": "A token with a value: a variable, constant or string.",
+"u": "halstead-information-flow.html",
+"ut": "Halstead, information flow and MI",
+"aliases": [
+"operands"
+],
+"auto": true
+},
+{
+"id": "g-operator",
+"term": "Operator",
+"full": "",
+"def": "Any token that is not an operand: commas, parentheses, arithmetic operators.",
+"u": "halstead-information-flow.html",
+"ut": "Halstead, information flow and MI",
+"aliases": [
+"operators"
+],
+"auto": true
+},
+{
+"id": "g-fan-in",
+"term": "Fan-in",
+"full": "",
+"def": "The number of flows (or classes) coming into a module.",
+"u": "halstead-information-flow.html",
+"ut": "Halstead, information flow and MI",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-fan-out",
+"term": "Fan-out",
+"full": "",
+"def": "The number of flows (or classes) going out of a module.",
+"u": "halstead-information-flow.html",
+"ut": "Halstead, information flow and MI",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-mi",
+"term": "MI",
+"full": "Maintainability Index",
+"def": "A composite of LOC, Halstead's metrics and cyclomatic complexity.",
+"u": "halstead-information-flow.html",
+"ut": "Halstead, information flow and MI",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-c-k",
+"term": "C&K",
+"full": "Chidamber and Kemerer",
+"def": "The most popular OO metric suite: WMC, DIT, NOC, CBO, RFC, LCOM.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [
+"C&amp;K"
+],
+"auto": false
+},
+{
+"id": "g-wmc",
+"term": "WMC",
+"full": "Weighted Methods per Class",
+"def": "The sum of the complexities of a class's methods. With unit weights it equals the number of methods.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-dit",
+"term": "DIT",
+"full": "Depth of Inheritance Tree",
+"def": "Distance from a class to the root. Root = 0. With multiple inheritance take the longest path.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-noc",
+"term": "NOC",
+"full": "Number of Children",
+"def": "The number of immediate subclasses.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nac",
+"term": "NAC",
+"full": "Number of Ancestor Classes",
+"def": "Li's metric: all ancestors of a class, not just the depth.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-ndc",
+"term": "NDC",
+"full": "Number of Descendant Classes",
+"def": "Li's metric: all descendants of a class, not just direct children.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nlm",
+"term": "NLM",
+"full": "Number of Local Methods",
+"def": "Li's metric: local methods accessible from outside the class. Unit: method.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cmc",
+"term": "CMC",
+"full": "Class Method Complexity",
+"def": "Li's metric: the sum of the internal complexities of all local methods.",
+"u": "wmc-inheritance.html",
+"ut": "WMC and inheritance metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cbo",
+"term": "CBO",
+"full": "Coupling Between Object classes",
+"def": "The number of other classes a class is coupled to, in both directions, each counted once.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-rfc",
+"term": "RFC",
+"full": "Response For a Class",
+"def": "|M ∪ R|: the class's own methods plus the distinct methods they call.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cta",
+"term": "CTA",
+"full": "Coupling Through Abstract data type",
+"def": "The number of classes used as attribute types in a class. Also called DAC.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [
+"DAC"
+],
+"auto": true
+},
+{
+"id": "g-ctm",
+"term": "CTM",
+"full": "Coupling Through Message passing",
+"def": "The number of different messages a class sends to other classes. Also called MPC.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [
+"MPC"
+],
+"auto": true
+},
+{
+"id": "g-cbo-u",
+"term": "CBO_U",
+"full": "",
+"def": "Classes, excluding inherited ones, used by the methods of the class.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cbo-iub",
+"term": "CBO_IUB",
+"full": "",
+"def": "Classes, excluding inherited ones, that use the class's attributes or methods.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-ocmec",
+"term": "OCMEC",
+"full": "",
+"def": "Distinct classes used as parameter types of a class's methods.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-content-coupling",
+"term": "Content coupling",
+"full": "",
+"def": "The strongest coupling: one component changes another's internal data. Always avoid.",
+"u": "coupling.html",
+"ut": "Coupling metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-lcom",
+"term": "LCOM",
+"full": "Lack of Cohesion in Methods",
+"def": "A family of metrics (LCOM1 to LCOM5) where a higher value means less cohesion.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [
+"LCOM2"
+],
+"auto": true
+},
+{
+"id": "g-lcom1",
+"term": "LCOM1",
+"full": "",
+"def": "The number of method pairs that share no attribute, |P|.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-lcom3",
+"term": "LCOM3",
+"full": "Li and Henry",
+"def": "Connected components of the graph where methods share an attribute.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-lcom4",
+"term": "LCOM4",
+"full": "Hitz and Montazeri",
+"def": "Like LCOM3, plus an edge when one method calls another.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-lcom5",
+"term": "LCOM5",
+"full": "Henderson-Sellers",
+"def": "(m − Σp(Aᵢ)/a) ÷ (m − 1). Lower is better.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-coh",
+"term": "Coh",
+"full": "Briand et al.",
+"def": "Σp(Aᵢ) ÷ (m · a): the share of the method–attribute grid that is used.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-tcc",
+"term": "TCC",
+"full": "Tight Class Cohesion",
+"def": "Directly connected method pairs ÷ all pairs. Follows calls.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-lcc",
+"term": "LCC",
+"full": "Loose Class Cohesion",
+"def": "Directly or indirectly connected pairs ÷ all pairs. Always ≥ TCC.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cc-cohesion",
+"term": "CC (class cohesion)",
+"full": "Bonja and Kidanmariam",
+"def": "Average Jaccard similarity of method attribute sets: Σ Sim ÷ pairs.",
+"u": "cohesion.html",
+"ut": "Cohesion metrics",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-ca",
+"term": "Ca",
+"full": "Afferent coupling",
+"def": "Classes outside a package that depend on classes inside it. Fan-in.",
+"u": "package-metrics.html",
+"ut": "Package metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-ce",
+"term": "Ce",
+"full": "Efferent coupling",
+"def": "Classes inside a package that depend on classes outside it. Fan-out.",
+"u": "package-metrics.html",
+"ut": "Package metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-instability",
+"term": "Instability",
+"full": "I",
+"def": "Ce ÷ (Ca + Ce). 0 = completely stable, 1 = completely unstable.",
+"u": "package-metrics.html",
+"ut": "Package metrics",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-package-cohesion",
+"term": "Package cohesion",
+"full": "",
+"def": "Actual class couplings ÷ n(n − 1), where n is the number of classes.",
+"u": "package-metrics.html",
+"ut": "Package metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-csm",
+"term": "CSM",
+"full": "Class Stability Metric",
+"def": "The average stability of eight class properties between two versions.",
+"u": "class-stability.html",
+"ut": "Class stability",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cii",
+"term": "CII",
+"full": "Class Implementation Instability",
+"def": "Li et al.: the share of a class's LOC changed between two designs.",
+"u": "class-stability.html",
+"ut": "Class stability",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-quality-model",
+"term": "Quality model",
+"full": "",
+"def": "A breakdown of quality into factors, criteria and metrics.",
+"u": "quality-models.html",
+"ut": "Quality models and ISO 25010",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-iso-iec-25010",
+"term": "ISO/IEC 25010",
+"full": "SQuaRE",
+"def": "The current quality model standard, with eight characteristics.",
+"u": "quality-models.html",
+"ut": "Quality models and ISO 25010",
+"aliases": [
+"ISO 25010"
+],
+"auto": true
+},
+{
+"id": "g-iso-iec-9126",
+"term": "ISO/IEC 9126",
+"full": "",
+"def": "The earlier quality standard, replaced by ISO/IEC 25010 in 2011.",
+"u": "quality-models.html",
+"ut": "Quality models and ISO 25010",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-defect-density",
+"term": "Defect density",
+"full": "",
+"def": "Known defects ÷ product size. Not a rate: a rate is per unit of time.",
+"u": "defects-usability-maintainability.html",
+"ut": "Defects, usability and maintainability",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-latent-defect",
+"term": "Latent defect",
+"full": "",
+"def": "A defect that exists but is not yet known.",
+"u": "defects-usability-maintainability.html",
+"ut": "Defects, usability and maintainability",
+"aliases": [
+"latent defects"
+],
+"auto": true
+},
+{
+"id": "g-usability",
+"term": "Usability",
+"full": "",
+"def": "How well specified users reach specified goals with effectiveness, efficiency and satisfaction.",
+"u": "defects-usability-maintainability.html",
+"ut": "Defects, usability and maintainability",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-maintainability",
+"term": "Maintainability",
+"full": "",
+"def": "How effectively and efficiently a product can be modified by its maintainers.",
+"u": "defects-usability-maintainability.html",
+"ut": "Defects, usability and maintainability",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-mttr",
+"term": "MTTR",
+"full": "Mean time to repair",
+"def": "The average time to implement a change and restore the system to working order.",
+"u": "defects-usability-maintainability.html",
+"ut": "Defects, usability and maintainability",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-statement-coverage",
+"term": "Statement coverage",
+"full": "",
+"def": "Statements run by at least one test ÷ all statements.",
+"u": "test-metrics.html",
+"ut": "Test metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-branch-coverage",
+"term": "Branch coverage",
+"full": "",
+"def": "Branches taken by the tests ÷ all branches.",
+"u": "test-metrics.html",
+"ut": "Test metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-code-smell",
+"term": "Code smell",
+"full": "",
+"def": "A surface sign that usually points to a deeper design problem.",
+"u": "code-smells.html",
+"ut": "Code smells and refactoring",
+"aliases": [
+"code smells"
+],
+"auto": true
+},
+{
+"id": "g-technical-debt",
+"term": "Technical debt",
+"full": "",
+"def": "The future cost of extra work caused by choosing a quick, easy solution now.",
+"u": "code-smells.html",
+"ut": "Code smells and refactoring",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-refactoring",
+"term": "Refactoring",
+"full": "",
+"def": "Changing the internal structure of code without changing its external behaviour.",
+"u": "code-smells.html",
+"ut": "Code smells and refactoring",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-clone",
+"term": "Clone",
+"full": "",
+"def": "A copy of code. Types I–IV range from layout changes only to the same computation in different syntax.",
+"u": "refactorings.html",
+"ut": "Refactoring catalogue",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-detection-strategy",
+"term": "Detection strategy",
+"full": "",
+"def": "A metric rule, joined by AND and OR, that flags a design flaw.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [
+"detection strategies"
+],
+"auto": true
+},
+{
+"id": "g-atfd",
+"term": "ATFD",
+"full": "Access To Foreign Data",
+"def": "Attributes of unrelated classes used directly or through accessors.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-laa",
+"term": "LAA",
+"full": "Locality of Attribute Accesses",
+"def": "Own-class attributes ÷ all variables accessed by a method.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-fdp",
+"term": "FDP",
+"full": "Foreign Data Providers",
+"def": "The number of classes that own the attributes counted by ATFD.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-woc",
+"term": "WOC",
+"full": "Weight Of a Class",
+"def": "Functional public methods ÷ all public members.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nopa",
+"term": "NOPA",
+"full": "Number Of Public Attributes",
+"def": "The number of public attributes of a class.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-noam",
+"term": "NOAM",
+"full": "Number Of Accessor Methods",
+"def": "The number of getter and setter methods.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-amw",
+"term": "AMW",
+"full": "Average Method Weight",
+"def": "The average cyclomatic complexity of a class's methods.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cyclo",
+"term": "CYCLO",
+"full": "",
+"def": "McCabe's cyclomatic number of one operation.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cint",
+"term": "CINT",
+"full": "Coupling Intensity",
+"def": "The number of distinct operations called by the measured operation.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cdisp",
+"term": "CDISP",
+"full": "Coupling Dispersion",
+"def": "Classes that define the called operations ÷ CINT.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cm",
+"term": "CM",
+"full": "Changing Methods",
+"def": "Distinct methods that call the measured method.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-cc-changing",
+"term": "CC (changing classes)",
+"full": "",
+"def": "In Shotgun Surgery: the classes that define the methods calling the measured method.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-nas",
+"term": "NAS",
+"full": "Number of Added Services",
+"def": "Public methods that do not override or specialize an ancestor's method.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-pnas",
+"term": "PNAS",
+"full": "Percentage of Newly Added Services",
+"def": "NAS ÷ all public methods.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-bur",
+"term": "BUR",
+"full": "Base class Usage Ratio",
+"def": "Inheritance-specific members used ÷ those offered by the base class.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-bovr",
+"term": "BOvR",
+"full": "Base class Overriding Ratio",
+"def": "Methods that override base methods ÷ all methods of the class.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nprotm",
+"term": "NProtM",
+"full": "Number of Protected Members",
+"def": "Protected methods and attributes of a class.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-noav",
+"term": "NOAV",
+"full": "Number Of Accessed Variables",
+"def": "Variables a method accesses directly: parameters, locals, instance and global variables.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-maxnesting",
+"term": "MAXNESTING",
+"full": "",
+"def": "The maximum nesting depth of control structures in an operation.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-sec",
+"term": "SEC",
+"full": "Size of Exact Clone",
+"def": "The length of an exact duplicated fragment.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-sdc",
+"term": "SDC",
+"full": "Size of Duplication Chain",
+"def": "The length of a chain of nearby clones.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-lb",
+"term": "LB",
+"full": "Line Bias",
+"def": "The distance in lines between two clones.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-hit",
+"term": "HIT",
+"full": "Height of Inheritance Tree",
+"def": "The longest path from a class down to its deepest subclass.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nof",
+"term": "NOF",
+"full": "Number Of Fields",
+"def": "The number of fields (attributes) of a class.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-nom",
+"term": "NOM",
+"full": "Number Of Methods",
+"def": "The number of methods of a class.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-recall",
+"term": "Recall",
+"full": "",
+"def": "Real instances the tool found ÷ all real instances.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-precision",
+"term": "Precision",
+"full": "",
+"def": "Real instances among those reported ÷ all reported.",
+"u": "detecting-smells.html",
+"ut": "Detecting smells with metrics",
+"aliases": [],
+"auto": false
+},
+{
+"id": "g-kitchenham-framework",
+"term": "Kitchenham framework",
+"full": "",
+"def": "Four properties a valid measure must meet: distinguishability, representation condition, equivalence of units, possible equal values.",
+"u": "validating-metrics.html",
+"ut": "Validating a metric",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-theoretical-validation",
+"term": "Theoretical validation",
+"full": "",
+"def": "Checking a metric's definition against measurement theory, before any data.",
+"u": "validating-metrics.html",
+"ut": "Validating a metric",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-empirical-validation",
+"term": "Empirical validation",
+"full": "",
+"def": "Checking a metric against real data from real projects.",
+"u": "validating-metrics.html",
+"ut": "Validating a metric",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-weyuker-s-properties",
+"term": "Weyuker's properties",
+"full": "",
+"def": "Properties proposed by Weyuker (1988) that a software complexity measure should satisfy; used in theoretical validation.",
+"u": "validating-metrics.html",
+"ut": "Validating a metric",
+"aliases": [
+"Weyuker"
+],
+"auto": true
+},
+{
+"id": "g-smm",
+"term": "SMM",
+"full": "Structured Metrics Metamodel",
+"def": "An OMG metamodel for exchanging measures and measurement information.",
+"u": "data-collection.html",
+"ut": "Data collection",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-spmdl",
+"term": "SPMDL",
+"full": "Software Product Metrics Definition Language",
+"def": "An XML-based language to define metrics precisely and reusably.",
+"u": "data-collection.html",
+"ut": "Data collection",
+"aliases": [],
+"auto": true
+},
+{
+"id": "g-llm",
+"term": "LLM",
+"full": "Large language model",
+"def": "A model that generates text and code; in measurement it can rate, estimate, suggest or be measured.",
+"u": "metrics-and-llms.html",
+"ut": "Metrics and LLMs",
+"aliases": [],
+"auto": true
+}
+]

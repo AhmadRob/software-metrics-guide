@@ -1,0 +1,117 @@
+<!--meta {"lede": "Every measure belongs to a <b>process, product or resource</b>, and is <b>internal or external</b>. <b>GQM</b> derives the metrics you need from your goals, through questions.", "read": 8, "level": 1, "source": "Basili · CMMI", "ghost": "GQM"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Classifying a measure tells you when it can be collected: internal ones early, external ones late.</span></li><li><span>GQM stops you from collecting data nobody uses: a metric that answers no question is dropped.</span></li><li><span>Process maturity limits what you can measure; CMMI levels show what is realistic.</span></li></ul>
+</section>
+<section data-title="Process, product, resource">
+<div class="tbl-wrap"><table><thead><tr><th>Entity class</th><th>What it is</th><th>Internal examples</th><th>External examples</th></tr></thead><tbody>
+    <tr><td><b>Process</b></td><td>software-related activities (time-ordered)</td><td>duration, effort, number of incidents</td><td>cost-effectiveness, inspection effectiveness</td></tr>
+    <tr><td><b>Product</b></td><td>any artifact or document from a process</td><td>size (LOC), cyclomatic complexity, coupling</td><td>reliability, usability, failures seen by users, DB search time</td></tr>
+    <tr><td><b>Resource</b></td><td>input needed by a process: personnel, material (tools), methods</td><td>team size, price</td><td>productivity, tool usability</td></tr>
+  </tbody></table></div>
+
+  <div class="f-card">
+    <div class="name">Internal vs external</div>
+    <p><b>Internal</b>: measured from the entity itself, without its behaviour (no execution needed). <b>External</b>: measured only through how it relates to its <b>environment</b> (behaviour matters).</p>
+    <p>External attributes are harder and measured <b>late</b> (reliability only after development). So we use internal ones to <b>predict</b> external ones (e.g. find error-prone modules at design time).</p>
+  </div>
+
+  <p><b>Goals of measurement research:</b> find relationships between internal and external attributes; find new ways to measure attributes of interest directly.</p>
+
+  <div class="two">
+    <div>
+      <h4>Process measurement</h4>
+      <p>Only 3 process attributes are directly measurable: <b>duration</b>, <b>effort</b>, <b>number of incidents</b> of a type. External process attributes are built from these.</p>
+      <ul>
+        <li>AT&amp;T inspections: cost = avg effort per KLOC reviewed; effectiveness = avg faults detected per KLOC.</li>
+        <li>Testing: track errors, duration and cost per sub-process (unit, integration, system, acceptance).</li>
+        <li>AI-assisted code review: direct = stage duration, effort per PR, model comments per PR; derived = defects per 1000 changed lines, comment precision (acted on / produced), cost per defect incl. inference.</li>
+      </ul>
+      <p class="view">Samples: development (elapsed time: days; milestones: dates; effort: staff-hours) · test (volume: tests scheduled; progress: tests executed / passed).</p>
+    </div>
+    <div>
+      <h4>Product &amp; resource measurement</h4>
+      <p>Product = any artifact, not only deliverables. External product attributes need environment (reliability depends on machine and usage mode). Others: usability, integrity, efficiency, testability, reusability, portability, interoperability.</p>
+      <p class="view">Product samples: system size (modules, DFD bubbles, function points, physical SLOC, memory), defect density (defects/KLOC, defects/FP), module length (physical SLOC, logical statements).</p>
+      <p>Resources measured for <b>magnitude</b> (how many staff?), <b>cost</b> (tool price?), <b>quality</b> (designer experience?).</p>
+      <p class="view">Resource samples: staff (team size, years of domain / programming experience), time (start/due dates, elapsed days).</p>
+    </div>
+  </div>
+</section>
+<section data-title="Goal–Question–Metric">
+<div class="flow">
+    <div><b>Goal</b>: list the major goals of the project</div>
+    <div><b>Question</b>: derive questions that tell if each goal is met</div>
+    <div><b>Metric</b>: decide what to measure to answer each question</div>
+  </div>
+
+  <div class="gqm">
+    <div class="goal">Goal: analyze the unit test process to understand the impact of adding tests to project K (project manager’s view)</div>
+    <div class="qs">
+      <div class="qcol"><b>Q1 What is our test time now?</b><ul><li>M1 tests run per week</li><li>M2 time for each test (pass)</li></ul></div>
+      <div class="qcol"><b>Q2 How effective are we at finding defects?</b><ul><li>M1 tests run per week</li><li>M2 time for each test (pass)</li><li>M4 defects found in unit test</li></ul></div>
+      <div class="qcol"><b>Q3 What happened when we last added tests?</b><ul><li>M1 tests run per week</li><li>M3 tests that find a defect and stop</li><li>M5 defects found in integration that unit test should have found</li><li>M6 number of tests added</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tip"><p>One metric can answer <b>several</b> questions: M1 is used by Q1, Q2 and Q3. The tree is a many-to-many mapping, not a strict hierarchy.</p></div>
+
+  <p class="view">Other example GQM trees: coding standard (who uses it? productivity? quality?), inspection process (plan / monitor &amp; control / improve), reliability (“decide when software can ship”), maintainability, LLM-generated unit tests (coverage, mutation score, review effort, flaky rate).</p>
+
+  <div class="f-card">
+    <div class="name">Goal template (fill the 5 slots)</div>
+    <div class="formula text" style="line-height:1.9">Analyze <b>&lt;object of study&gt;</b><br>for the purpose of <b>&lt;purpose&gt;</b><br>with respect to their <b>&lt;quality focus&gt;</b><br>from the point of view of the <b>&lt;perspective&gt;</b><br>in the context of <b>&lt;context&gt;</b></div>
+    <p>Example: Analyze <b>code clone refactoring</b> · for the purpose of <b>improving software quality</b> · with respect to <b>CC and LOC</b> · from the view of the <b>developer</b> · in the context of <b>three open-source projects</b>.</p>
+    <p class="view">Object = product, process, model, metric, theory · Purpose = evaluate, predict, motivate… · Quality focus = effectiveness, cost, reliability… · Perspective = developer, manager, customer, researcher · Context = subjects (people) + objects (artifacts).</p>
+    <p class="view">Alternative template: <b>Purpose</b> (to evaluate the maintenance process in order to improve it) · <b>Perspective</b> (examine the cost from the manager’s view) · <b>Environment</b> (process, people, problem factors, methods, tools, constraints).</p>
+  </div>
+
+  <div class="tip">Every metric traces back to a question and every question to the goal. <b>A metric that answers no question is dropped.</b></div>
+</section>
+<section data-title="CMMI maturity levels">
+<div class="lvl">
+    <div><b>1 Initial</b>ad hoc; success depends on people’s heroics</div>
+    <div><b>2 Managed</b>planned; skilled people, resources, stakeholders; monitored, controlled, reviewed</div>
+    <div><b>3 Defined</b>processes well characterized, described in standards, procedures, tools, methods</div>
+    <div><b>4 Quant. managed</b>quantitative objectives for quality and process performance used to manage projects</div>
+    <div><b>5 Optimizing</b>continually improves processes from quantitative understanding</div>
+  </div>
+
+  <p><b>Level 2 (CMMI-DEV 1.3): 15 goals in 7 process areas</b> → configuration management · measurement and analysis · project monitoring and control · project planning · process and quality assurance · requirements management · supplier agreement management.</p>
+
+  <p class="view">Configuration management goals: identify configuration items · establish a CM system · create/release baselines · track change requests · control changes · establish CM records · perform audits.</p>
+</section>
+<section data-title="GQM and maturity" class="deep">
+<p>High-level goals: improve productivity, improve quality, reduce risk. Productivity subgoals (resources): staff skills, managerial skills, host technology; (products): find problems early, right technology, reuse.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Question: “Are the requirements maintainable?”</th><th>What you can measure</th></tr></thead><tbody>
+    <tr><td>Level 1</td><td>Count requirements and changes to them (baseline)</td></tr>
+    <tr><td>Level 2</td><td>+ type of each requirement and changes per type</td></tr>
+    <tr><td>Level 3</td><td>+ traceability of each requirement to design, code, tests, and effect of changes</td></tr>
+  </tbody></table></div>
+
+  <p>Same goals and questions, but <b>the more mature the process, the richer the measurements</b>.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q8</span><span class="tag">classify</span>
+    <p>Process, product or resource? Internal or external? (a) LOC of a module · (b) system reliability · (c) duration of testing · (d) programmer productivity · (e) team size · (f) number of tests executed · (g) usability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) product, internal · (b) product, external · (c) process, internal · (d) resource, external · (e) resource, internal · (f) process, internal · (g) product, external</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q9</span><span class="tag">goal template</span>
+    <p>“Analyze the code review process for the purpose of improving it with respect to defect detection from the point of view of the project manager in the context of a 10-developer web team.” Label each part.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Object = code review process · Purpose = improving · Quality focus = defect detection · Perspective = project manager · Context = 10-developer web team</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q10</span><span class="tag">CMMI</span>
+    <p>Which level? (a) quantitative objectives for quality guide project management · (b) success depends on heroics · (c) processes described in standards and procedures · (d) continual improvement from quantitative understanding · (e) projects planned, monitored and reviewed. How many process areas are in Level 2?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 4 · (b) 1 · (c) 3 · (d) 5 · (e) 2. Level 2 has <b>7 process areas, 15 goals</b>.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q11</span><span class="tag">maturity vs metrics</span>
+    <p>Question: “Is the set of requirements maintainable?” What do you measure at Level 1, 2 and 3?</p>
+    <details><summary>Answer</summary><div class="ans"><p>L1: number of requirements and changes (baseline). L2: + type of each requirement and changes per type. L3: + traceability to design, code, tests and the effect of each change.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "System reliability is…", "o": ["an internal product attribute", "an external product attribute", "a resource attribute"], "a": 1, "w": "It depends on how the product behaves in its environment."}, {"q": "Which three process attributes are directly measurable?", "o": ["duration, effort, number of incidents", "cost, quality, risk", "size, complexity, coupling"], "a": 0, "w": "Everything else about a process is built from these three."}, {"q": "At which CMMI level do quantitative objectives guide project management?", "o": ["Level 2 Managed", "Level 3 Defined", "Level 4 Quantitatively managed"], "a": 2, "w": "Level 4 manages projects using quantitative quality and performance objectives."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>V. Basili, G. Caldiera and H. D. Rombach, “The Goal Question Metric Approach”, 1994.</li><li>CMMI Product Team, <i>CMMI for Development</i>, v1.3, SEI, 2010.</li><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 3.</li></ul>
+</section>

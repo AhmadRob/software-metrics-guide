@@ -1,0 +1,57 @@
+<!--meta {"title":"Formulas","desc":"Every formula and counting rule in software metrics on one page.","wide":false,"toc":true} -->
+<div class="hero"><div class="ghost" aria-hidden="true">Σ</div><div class="crumb"><span class="mono">Formulas</span></div><h1>Every formula on one page</h1><p class="lede">The formula wall: every formula and counting rule in the guide. <b>m</b> = methods, <b>a</b> = attributes (instance variables), <b>p(Aᵢ)</b> = number of methods that use attribute Aᵢ.</p></div>
+<p><a class="chip red" href="{{SHEET}}">Download the 4-page cheat sheet ↓</a></p><section data-title="Object-oriented, package and theory formulas">
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Metric</th><th>Rule / formula</th><th>Good when</th></tr></thead>
+    <tbody>
+      <tr><td><b>WMC</b> (C&amp;K)</td><td>Σ cᵢ over local methods. All cᵢ = 1 → WMC = n (number of methods)</td><td class="no">low</td></tr>
+      <tr><td><b>DIT</b> (C&amp;K)</td><td>Depth from root (root = 0). Multiple inheritance → <b>max</b> path to root</td><td>trade-off</td></tr>
+      <tr><td><b>NOC</b> (C&amp;K)</td><td>Number of <b>immediate</b> subclasses</td><td>trade-off</td></tr>
+      <tr><td><b>CBO</b> (C&amp;K)</td><td>|set of classes this class uses ∪ classes that use it|, each counted once</td><td class="no">low</td></tr>
+      <tr><td><b>RFC</b> (C&amp;K)</td><td>|M ∪ R| = own methods + distinct methods they call</td><td class="no">low</td></tr>
+      <tr><td><b>LCOM1</b></td><td>Number of method pairs that share <b>no</b> attribute (|P|)</td><td class="no">low</td></tr>
+      <tr><td><b>LCOM / LCOM2</b> (C&amp;K)</td><td>|P| − |Q| if |P| &gt; |Q|, else 0 &nbsp;(P = pairs sharing nothing, Q = pairs sharing ≥ 1)</td><td class="no">low</td></tr>
+      <tr><td><b>LCOM3</b> (Li &amp; Henry)</td><td># connected components. Edge = 2 methods share an attribute</td><td class="no">low (1 is best)</td></tr>
+      <tr><td><b>LCOM4</b> (Hitz &amp; Montazeri)</td><td># components. Edge = share an attribute <b>or</b> one calls the other</td><td class="no">low (1 is best)</td></tr>
+      <tr><td><b>LCOM5</b> (Henderson-Sellers)</td><td>(m − Σp(Aᵢ)/a) / (m − 1)</td><td class="no">low</td></tr>
+      <tr><td><b>Coh</b> (Briand)</td><td>Σp(Aᵢ) / (m · a)</td><td class="yes">high</td></tr>
+      <tr><td><b>TCC</b> (Bieman &amp; Kang)</td><td>directly connected pairs / total pairs. Total = m(m−1)/2</td><td class="yes">high</td></tr>
+      <tr><td><b>LCC</b> (Bieman &amp; Kang)</td><td>(directly + indirectly connected pairs) / total pairs</td><td class="yes">high</td></tr>
+      <tr><td><b>CC</b> (Bonja &amp; Kidanmariam)</td><td>Σ Sim(mᵢ,mⱼ) / total pairs, Sim = |Iᵢ ∩ Iⱼ| / |Iᵢ ∪ Iⱼ|</td><td class="yes">high</td></tr>
+      <tr><td><b>NAC</b> (Li)</td><td>Number of <b>all</b> ancestor classes</td><td>—</td></tr>
+      <tr><td><b>NDC</b> (Li)</td><td>Number of <b>all</b> descendant classes</td><td>—</td></tr>
+      <tr><td><b>NLM</b> (Li)</td><td>Number of local methods accessible from outside the class (unit: method)</td><td>—</td></tr>
+      <tr><td><b>CMC</b> (Li)</td><td>Σ internal complexity of local methods (unit = complexity unit)</td><td>—</td></tr>
+      <tr><td><b>CTA</b> = DAC (Li)</td><td># classes used as types in the class's <b>attribute declarations</b></td><td class="no">low</td></tr>
+      <tr><td><b>CTM</b> = MPC (Li)</td><td># <b>different</b> messages sent to other classes (ignore objects created locally)</td><td class="no">low</td></tr>
+      <tr><td><b>Package cohesion</b></td><td>actual class couplings / n(n−1), n = classes in package. Range 0–1</td><td class="yes">high</td></tr>
+      <tr><td><b>Ca</b> (afferent, fan-in)</td><td># classes <b>outside</b> that depend on classes inside</td><td>—</td></tr>
+      <tr><td><b>Ce</b> (efferent, fan-out)</td><td># classes <b>inside</b> that depend on classes outside</td><td>—</td></tr>
+      <tr><td><b>Instability I</b></td><td>Ce / (Ca + Ce). 0 = completely stable, 1 = completely unstable</td><td>—</td></tr>
+      <tr><td><b>McCabe V(G)</b></td><td>e − n + 2 = d + 1 (d = decisions)</td><td class="no">low</td></tr>
+      <tr><td><b>Scales</b></td><td>Nominal 1-1 · Ordinal monotonic ↑ · Interval M′ = aM + b (a &gt; 0) · Ratio M′ = aM (a &gt; 0) · Absolute M′ = M</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>Direction memory hook:</b> anything named <b>“Lack of …”</b> (LCOM*) is bad when high. Coh, TCC, LCC, CC are cohesion, so high is good. Always <b>LCC ≥ TCC</b>.</div></section>
+<section data-title="Stability, complexity, size, testing and quality">
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Metric</th><th>Rule / formula</th><th>Good when</th></tr></thead>
+    <tbody>
+      <tr><td><b>Stab</b> per property</td><td>number unchanged / maximum possible change (max taken from version i; additions ignored)</td><td class="yes">high</td></tr>
+      <tr><td><b>Class stability</b> (CSM)</td><td>sum of the 8 property stabilities / 8</td><td class="yes">high (0–1)</td></tr>
+      <tr><td><b>Cyclomatic V(g)</b></td><td>e − n + 2 = bd + 1 = linearly independent paths = min. tests</td><td class="no">low (≤ 10)</td></tr>
+      <tr><td><b>LOC</b></td><td>NCLOC + CLOC (blank lines in neither). Comment density = CLOC / LOC</td><td>—</td></tr>
+      <tr><td><b>Size additivity</b></td><td>size(M1 ∪ M2) = size(M1) + size(M2) − size(M1 ∩ M2)</td><td>—</td></tr>
+      <tr><td><b>UFC</b></td><td>Σ (items × weight). Weights S/A/C: input 3/4/6 · output 4/5/7 · inquiry 3/4/6 · ext. file 7/10/15 · int. file 5/7/10</td><td>—</td></tr>
+      <tr><td><b>TCF</b></td><td>0.65 + 0.01 Σ F<sub>i</sub>, 14 factors rated 0–5 → range 0.65–1.35</td><td>—</td></tr>
+      <tr><td><b>FP</b></td><td>UFC × TCF</td><td>—</td></tr>
+      <tr><td><b>Test cases N</b></td><td>min( time × staff / time per test , budget / cost per test )</td><td>—</td></tr>
+      <tr><td><b>Coverage</b></td><td>statement S<sub>t</sub>/S<sub>p</sub> · branch n<sub>bt</sub>/n<sub>b</sub> · component · GUI (tested / total × 100%)</td><td class="yes">high</td></tr>
+      <tr><td><b>Test rates</b></td><td>pass, fail, pending = count / total test cases</td><td>—</td></tr>
+      <tr><td><b>Recall · Precision</b></td><td>true found / all true · true found / all reported</td><td class="yes">high</td></tr>
+      <tr><td><b>McCall completeness</b></td><td>(yes<sub>R</sub>/6 + yes<sub>D</sub>/8 + yes<sub>I</sub>/8) / 3; correctness = (completeness + traceability + consistency) / 3</td><td class="yes">high</td></tr>
+      <tr><td><b>Defect density</b></td><td>known defects / product size (not a rate: a rate is per unit of time)</td><td class="no">low</td></tr>
+      <tr><td><b>Structure: disjoint modules</b></td><td>complexity = <b>sum</b> · length = <b>max</b> · coupling = sum · cohesion ≤ max</td><td>—</td></tr>
+    </tbody>
+  </table></div></section>
+<section data-title="Where each formula is explained"><div class="toolbar"><a class="chip" href="{{BASE}}what-is-measurement.html">What measurement is</a><a class="chip" href="{{BASE}}measurement-theory.html">Representation and models</a><a class="chip" href="{{BASE}}scales.html">Scales and meaningfulness</a><a class="chip" href="{{BASE}}gqm.html">Classifying measures and GQM</a><a class="chip" href="{{BASE}}empirical-studies.html">Empirical studies</a><a class="chip" href="{{BASE}}size.html">Size and lines of code</a><a class="chip" href="{{BASE}}function-points.html">Function points</a><a class="chip" href="{{BASE}}structure.html">Structure</a><a class="chip" href="{{BASE}}cyclomatic-complexity.html">Cyclomatic complexity</a><a class="chip" href="{{BASE}}halstead-information-flow.html">Halstead, information flow and MI</a><a class="chip" href="{{BASE}}wmc-inheritance.html">WMC and inheritance metrics</a><a class="chip" href="{{BASE}}coupling.html">Coupling metrics</a><a class="chip" href="{{BASE}}cohesion.html">Cohesion metrics</a><a class="chip" href="{{BASE}}package-metrics.html">Package metrics</a><a class="chip" href="{{BASE}}class-stability.html">Class stability</a><a class="chip" href="{{BASE}}quality-models.html">Quality models and ISO 25010</a><a class="chip" href="{{BASE}}defects-usability-maintainability.html">Defects, usability and maintainability</a><a class="chip" href="{{BASE}}test-metrics.html">Test metrics</a><a class="chip" href="{{BASE}}code-smells.html">Code smells and refactoring</a><a class="chip" href="{{BASE}}refactorings.html">Refactoring catalogue</a><a class="chip" href="{{BASE}}detecting-smells.html">Detecting smells with metrics</a><a class="chip" href="{{BASE}}validating-metrics.html">Validating a metric</a><a class="chip" href="{{BASE}}proposing-a-metric.html">Proposing a metric</a><a class="chip" href="{{BASE}}data-collection.html">Data collection</a><a class="chip" href="{{BASE}}metrics-and-llms.html">Metrics and LLMs</a></div></section>

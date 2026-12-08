@@ -1,0 +1,482 @@
+[
+[
+"OO",
+"WMC",
+"Σ cᵢ (complexity of local methods)",
+"All cᵢ = 1 → WMC = number of methods. Lower is better."
+],
+[
+"OO",
+"DIT",
+"Depth from the root (root = 0)",
+"Multiple inheritance → take the MAX path to a root."
+],
+[
+"OO",
+"NOC",
+"Number of IMMEDIATE subclasses",
+"Grandchildren do not count (that is NDC)."
+],
+[
+"OO",
+"NAC (Li)",
+"Number of ALL ancestor classes",
+"Fixes DIT: with multiple inheritance NAC can exceed DIT."
+],
+[
+"OO",
+"NDC (Li)",
+"Number of ALL descendant classes",
+"Fixes NOC, which only counts immediate children."
+],
+[
+"OO",
+"NLM and CMC (Li)",
+"NLM = number of local methods accessible from outside the class · CMC = Σ internal complexity of local methods",
+"They split WMC’s two meanings. Units: method / complexity unit."
+],
+[
+"OO",
+"CBO",
+"|classes it uses ∪ classes that use it|",
+"Both directions, each class counted once. Calls, field access, inheritance, arguments, return types all count."
+],
+[
+"OO",
+"RFC",
+"|M ∪ R|",
+"M = own methods, R = distinct methods they call. A call to its own method adds nothing."
+],
+[
+"OO",
+"CTA (= DAC)",
+"Number of classes used as types in attribute declarations",
+"class B { A anA; } → CTA(B) = 1."
+],
+[
+"OO",
+"CTM (= MPC)",
+"Number of DIFFERENT messages sent to other classes",
+"Messages to locally created objects are excluded."
+],
+[
+"OO",
+"CBO_U · CBO_IUB · OCMEC",
+"U = classes it uses · IUB = classes that use it · OCMEC = parameter types",
+"CBO_U and CBO_IUB exclude inherited classes."
+],
+[
+"OO",
+"Coupling types: strongest → weakest",
+"Content → Common → Control → Stamp → Data → Routine call → Type use → Import → External",
+"Content: always avoid. Common = globals."
+],
+[
+"Cohesion",
+"LCOM / LCOM2 (C&K)",
+"max(|P| − |Q|, 0)",
+"P = pairs sharing NO attribute, Q = pairs sharing ≥ 1. Example class: 5 − 1 = 4."
+],
+[
+"Cohesion",
+"LCOM1",
+"|P| = pairs sharing no attribute",
+"Example class: 5."
+],
+[
+"Cohesion",
+"LCOM3 (Li & Henry)",
+"Number of components · edge = shared attribute",
+"Example class: {m1,m2},{m3},{m4} = 3."
+],
+[
+"Cohesion",
+"LCOM4 (Hitz & Montazeri)",
+"Number of components · edge = shared attribute OR call",
+"Example class: calls join all → 1."
+],
+[
+"Cohesion",
+"LCOM5 (Henderson-Sellers)",
+"(m − Σp(Aᵢ)/a) / (m − 1)",
+"Example class: (4 − 5/4) / 3 = 11/12. Lower is better."
+],
+[
+"Cohesion",
+"Coh (Briand)",
+"Σp(Aᵢ) / (m · a)",
+"Example class: 5/16. Higher is better."
+],
+[
+"Cohesion",
+"TCC (Bieman & Kang)",
+"directly connected pairs / (m(m−1)/2)",
+"Direct = share an attribute, counting attributes used by methods it calls. Example class: 4/6."
+],
+[
+"Cohesion",
+"LCC (Bieman & Kang)",
+"(direct + indirect pairs) / total pairs",
+"Indirect = linked through a chain of methods. Always LCC ≥ TCC."
+],
+[
+"Cohesion",
+"CC (Bonja & Kidanmariam)",
+"Σ Sim(mᵢ,mⱼ) / total pairs, Sim = |Iᵢ∩Iⱼ| / |Iᵢ∪Iⱼ|",
+"Raw sets, no calls. Example class: (1/2)/6 = 1/12."
+],
+[
+"Cohesion",
+"Which cohesion metrics use method calls?",
+"LCOM4, TCC, LCC",
+"LCOM2, LCOM3, LCOM5, Coh and CC use attribute access only."
+],
+[
+"Cohesion",
+"Cohesion types: best → worst",
+"Functional → Layer → Communicational → Sequential → Procedural → Temporal → Utility",
+"Good classes show communicational cohesion (same data)."
+],
+[
+"Package",
+"Package cohesion",
+"actual class couplings / n(n − 1)",
+"Range 0–1. Example: 5 classes, 6 directed couplings → 6 / (5 × 4) = 0.3."
+],
+[
+"Package",
+"Ca (afferent)",
+"Classes OUTSIDE that depend on classes INSIDE",
+"Fan-in. Afferent = Arriving."
+],
+[
+"Package",
+"Ce (efferent)",
+"Classes INSIDE that depend on classes OUTSIDE",
+"Fan-out. Efferent = Exiting."
+],
+[
+"Package",
+"Instability I",
+"Ce / (Ca + Ce)",
+"0 = completely stable, 1 = completely unstable. Example: Ca 3, Ce 1 → 1/(3+1) = 1/4. Count classes, not arrows."
+],
+[
+"Package",
+"What does “stable” mean here?",
+"The amount of work needed to make a change",
+"Not how often it changes. Many dependents → hard to change → stable."
+],
+[
+"Refactoring",
+"Refactoring (Fowler)",
+"Change the internal structure without changing external behaviour",
+"A disciplined way to clean code that minimises the chance of bugs."
+],
+[
+"Refactoring",
+"Clone types I–IV",
+"I layout/comments · II + names, literals, types · III + statements changed · IV same computation, different syntax",
+"Duplicated code is believed to be the worst smell."
+],
+[
+"Refactoring",
+"Duplicated code: where → fix",
+"Same class → Extract Method · sibling subclasses → Extract + Pull Up · unrelated instance → common superclass · unrelated static → utility class",
+""
+],
+[
+"Refactoring",
+"Feature envy · Data class",
+"Feature envy → Move Method to the class it uses · Data class → Move Method in",
+"They often appear together."
+],
+[
+"Refactoring",
+"Divergent change vs shotgun surgery",
+"Divergent: one class, many reasons → Extract Class · Shotgun: one reason, many classes → Move Method/Field, Inline Class",
+"Parallel inheritance is a special case of shotgun surgery."
+],
+[
+"Refactoring",
+"When NOT to refactor",
+"Close deadlines · prematurely published interfaces · unstable, rubbish code",
+"Refactor when adding a feature, fixing a bug, or in code review."
+],
+[
+"Refactoring",
+"Replace Temp with Query: steps",
+"Find temp assigned once → extract right-hand side → replace references → remove temp → compile and test",
+""
+],
+[
+"Refactoring",
+"Extract Method: steps",
+"Name method by intention → copy code → handle locals (param / return / declare) → compile → replace with call → compile and test",
+""
+],
+[
+"Theory",
+"Scales and admissible transformations",
+"Nominal 1-1 · Ordinal monotonic ↑ · Interval aM + b · Ratio aM · Absolute M′ = M",
+"a > 0. More restrictive transformation = richer scale."
+],
+[
+"Theory",
+"Meaningful statement",
+"Truth value does not change under admissible transformations",
+"Meaningful ≠ true. “A week has 8 days” is meaningful but false."
+],
+[
+"Theory",
+"McCabe V(G)",
+"e − n + 2 = d + 1",
+"d = number of decisions."
+],
+[
+"Theory",
+"Representation condition",
+"Empirical relation holds ⇔ numerical relation holds",
+"Taller than ⇔ M(A) > M(B). Must work both ways."
+],
+[
+"Theory",
+"GQM goal template",
+"Analyze ⟨object⟩ for the purpose of ⟨purpose⟩ with respect to ⟨quality focus⟩ from the view of ⟨perspective⟩ in the context of ⟨context⟩",
+"A metric that answers no question is dropped."
+],
+[
+"Theory",
+"CMMI levels",
+"1 Initial · 2 Managed · 3 Defined · 4 Quantitatively managed · 5 Optimizing",
+"Level 2: 7 process areas, 15 goals."
+],
+[
+"Theory",
+"Four validity threats",
+"Conclusion (statistics) · Construct (right measure) · Internal (cause) · External (generalize)",
+"Students instead of professionals → external."
+],
+[
+"Theory",
+"Experiment vs case study",
+"Experiment: high control, high replication, low replication cost · Case study: the opposite",
+"Retrospective → survey or case study. Experiment samples OVER, case study FROM."
+],
+[
+"Stability",
+"Class stability (CSM)",
+"Σ of 8 property stabilities / 8",
+"Each = unchanged / max possible change from version i. Additions ignored."
+],
+[
+"Stability",
+"8 CSM properties",
+"Class access-level · interface name · inherited class · variable · variable access-level · method signature · method access-level · method body",
+"Unchanged = not modified and not deleted."
+],
+[
+"Stability",
+"Method body unchanged when…",
+"Same number of lines AND same contents",
+"Any line change → body changed."
+],
+[
+"Stability",
+"Earlier stability views",
+"CII: % LOC changed · Grosser: interface unchanged · Daniel: NOM unchanged",
+"CSM covers 8 properties instead."
+],
+[
+"Complexity",
+"Cyclomatic complexity",
+"V(g) = e − n + 2 = bd + 1",
+"= linearly independent paths = minimum tests to run every statement."
+],
+[
+"Complexity",
+"CC risk bands",
+"1–4 simple · 5–10 stable · 11–20 moderate · 21–50 high · > 50 untestable",
+"Bad fix: 1–10 → 5% · 20–30 → 20% · > 50 → 40% · ~100 → 60%."
+],
+[
+"Complexity",
+"Halstead tokens",
+"Operands = tokens with a value (variables, constants, strings) · operators = everything else",
+"No formulas required here."
+],
+[
+"Complexity",
+"Maintainability Index",
+"Composite of LOC + Halstead + cyclomatic complexity",
+"Shows whether a change improves or reduces maintainability."
+],
+[
+"Complexity",
+"Information flow",
+"Fan-in, fan-out and length",
+"High flow → lack of cohesion → choke point, redesign or test more."
+],
+[
+"Size",
+"Valid size properties",
+"Nonnegativity · null value · additivity",
+"size(M1 ∪ M2) = M1 + M2 − M1 ∩ M2."
+],
+[
+"Size",
+"LOC and comment density",
+"LOC = NCLOC + CLOC · density = CLOC / LOC",
+"Blank lines are in neither."
+],
+[
+"Size",
+"FP weights (S/A/C)",
+"Input 3/4/6 · Output 4/5/7 · Inquiry 3/4/6 · Ext file 7/10/15 · Int file 5/7/10",
+"15 varieties = 5 types × 3 levels."
+],
+[
+"Size",
+"TCF and FP",
+"TCF = 0.65 + 0.01 ΣFᵢ · FP = UFC × TCF",
+"14 factors, 0–5 each → TCF 0.65–1.35."
+],
+[
+"Size",
+"Spelling checker FP",
+"UFC 63 (complex dictionary + 1 report) × TCF 0.93 = 59",
+"All average → UFC 58."
+],
+[
+"Size",
+"Length vs size",
+"Disjoint modules: length = max, size = sum",
+"Height is length; mass is size."
+],
+[
+"Testing",
+"Number of test cases",
+"min(time × staff / time per test, budget / cost per test)",
+"$4M ×10% / $250 = 1,600 vs 25×40×5/4 = 1,250 → 1,250."
+],
+[
+"Testing",
+"Statement vs branch coverage",
+"Sₜ / Sₚ · n_bt / n_b",
+"100% branch needs every T and F edge."
+],
+[
+"Testing",
+"Pass, fail, pending rates",
+"count / total test cases",
+"Pending = could not run or not verified."
+],
+[
+"Detection",
+"God Class",
+"ATFD > FEW AND WMC ≥ VERY HIGH AND TCC < ONE THIRD",
+"Foreign data, very complex, low cohesion."
+],
+[
+"Detection",
+"Data Class",
+"WOC < ⅓ AND ((NOPA+NOAM > FEW AND WMC < HIGH) OR (NOPA+NOAM > MANY AND WMC < VERY HIGH))",
+"Reveals data, not services."
+],
+[
+"Detection",
+"Feature Envy",
+"ATFD > FEW AND LAA < ⅓ AND FDP ≤ FEW",
+"Fix: Move Method."
+],
+[
+"Detection",
+"Shotgun Surgery",
+"CM > Short Memory Cap AND CC > MANY",
+"Afferent coupling; CC = changing classes."
+],
+[
+"Detection",
+"Brain Method",
+"LOC > HIGH/2 AND CYCLO ≥ HIGH AND MAXNESTING ≥ SEVERAL AND NOAV > MANY",
+"Long, branchy, deep, many variables."
+],
+[
+"Detection",
+"Brain Class",
+"(BM > 1 AND LOC ≥ VH) OR (BM = 1 AND LOC ≥ 2VH AND WMC ≥ 2VH), AND WMC ≥ VH AND TCC < ½",
+"BM = Brain Methods."
+],
+[
+"Detection",
+"Refused Parent Bequest",
+"((NProtM > FEW AND BUR < ⅓) OR BOvR < ⅓) AND ((AMW > AVG OR WMC > AVG) AND NOM > AVG)",
+"Ignores bequest, and is not tiny."
+],
+[
+"Detection",
+"Intensive Coupling",
+"((CINT > SMC AND CDISP < ½) OR (CINT > FEW AND CDISP < ¼)) AND MAXNESTING > SHALLOW",
+"Many calls to few classes."
+],
+[
+"Detection",
+"Recall vs precision",
+"Recall = found true / all true · Precision = found true / all reported",
+"Maven Large Class: 70% / 37%."
+],
+[
+"Quality",
+"Defect density",
+"Known defects / size",
+"Not a rate (per time). Known vs latent defects."
+],
+[
+"Quality",
+"ISO 25010: 8 characteristics",
+"Functional suitability · performance efficiency · compatibility · usability · reliability · security · maintainability · portability",
+"Compatibility and security were added."
+],
+[
+"Quality",
+"McCall uses",
+"Operation (usability, integrity, efficiency, correctness, reliability) · Revision (maintainability, testability, flexibility) · Transition (reusability, portability, interoperability)",
+"11 factors, 23 criteria, 41 metrics."
+],
+[
+"Quality",
+"Maintenance types",
+"Corrective (faults) · adaptive (environment) · perfective (clarify structure) · preventive (maintainability)",
+"MTTR = mean time to repair."
+],
+[
+"Quality",
+"Usability measures",
+"Effectiveness · efficiency · satisfaction",
+"No internal attribute clearly predicts usability."
+],
+[
+"Theory",
+"Kitchenham properties",
+"Distinguishability · representation condition · equivalence of units · possible equal values",
+"Mixed CC/LOC in WMC breaks equivalence of units."
+],
+[
+"Theory",
+"Westfall's 7 steps",
+"Objective · definitions · model · counting criteria · what is good · reporting · qualifiers",
+"To [evaluate] the [attribute] of the [entity] in order to [goal]."
+],
+[
+"Theory",
+"Good data",
+"Correct · accurate · precise · consistent · time-stamped · repeatable",
+"Raw → refined → indirect."
+],
+[
+"Theory",
+"LLM ratings",
+"Treat as ordinal: median, not mean",
+"Run several times; record model, version, date, prompt."
+]
+]

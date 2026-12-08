@@ -1,0 +1,44 @@
+<!--meta {"lede": "Large language models meet measurement in three roles: the LLM <b>measures</b>, the LLM <b>uses metrics</b>, and the LLM <b>is measured</b>. Measurement theory still applies to all three.", "read": 4, "level": 1, "source": "Measurement theory applied to LLMs", "ghost": "AI"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>LLM ratings look like numbers but behave like opinions, so scale rules matter.</span></li><li><span>Results change between runs and model versions, which threatens reliability.</span></li><li><span>Code that passes tests is not necessarily maintainable; metrics still decide that.</span></li></ul>
+</section>
+<section data-title="When should an LLM measure?">
+<div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>Measurement task</th><th>Example</th><th>Best choice</th></tr></thead><tbody>
+      <tr><td>Count with a clear formula</td><td>LOC, WMC, CBO</td><td><b>a software tool</b></td></tr>
+      <tr><td>Estimate from text</td><td>story points</td><td>an LLM with rules, then check</td></tr>
+      <tr><td>Give a rating</td><td>readability, requirement clarity</td><td>an LLM as a rater</td></tr>
+    </tbody></table></div>
+    <div class="f-card"><div class="name">Is “maintainability = 7/10” a measure?</div>
+      <p>Which class, and what does maintainability mean (entity, attribute)? If A is easier to maintain than B, is A's score always higher (representation condition)? Is 8/10 twice 4/10 (scale)? Can we average the scores (meaningfulness)?</p>
+      <p><b>Treat LLM ratings as ordinal: use the median, not the mean.</b></p></div>
+  </div>
+</section>
+<section data-title="Reliability and the measure–suggest–measure loop">
+<div class="tbl-wrap"><table><thead><tr><th>Reliability problem</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>Same prompt, different answers</td><td>run several times; report the spread</td></tr>
+    <tr><td>New model version, new results</td><td>record model, version and date</td></tr>
+    <tr><td>Small wording changes the result</td><td>use the same prompt every time</td></tr>
+    <tr><td>Model may have seen the test data</td><td>use new data</td></tr>
+  </tbody></table></div>
+
+  <p>Compare the LLM with human raters before using it. Research: good prompt examples cut story-point error by 59%; an LLM could replace one human rater in 7 of 10 labelling tasks, not all.</p>
+
+  <div class="flow"><div><b>Tool measures</b>: WMC, CBO, LCOM, DIT, CC, package metrics</div><div><b>LLM suggests</b>: finds smells, explains high values, suggests refactorings</div><div><b>Tool measures again</b>: did complexity fall? do tests still pass?</div></div>
+
+  <p>Example: LLM refactoring reduced cyclomatic complexity by 17%. <b>Measuring LLM code:</b> ChatGPT solved 65% of test problems, Copilot 46% · 47% of ChatGPT programs had quality issues · LLM tests had high coverage on small problems but low coverage on real projects. Passing tests does not mean maintainable.</p>
+
+  <p class="view">Open problems: which metrics still predict defects and effort when AI writes the code? How to measure prompts and AI agents? The tools will change; measurement theory will not.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q62</span><span class="tag">LLMs</span>
+    <p>An LLM rates one class's readability five times: 7, 9, 3, 8, 8. What do you report and why? Should an LLM compute WMC?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Treat ratings as ordinal: report the <b>median = 8</b> (sorted 3, 7, 8, 8, 9) and the spread (3 to 9), not the mean 7. Record model, version, date and the prompt. WMC has a clear formula, so use a software tool, not an LLM.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "An LLM rates readability 6, 8, 3, 7, 7. What do you report?", "o": ["Mean 6.2", "Median 7", "Maximum 8"], "a": 1, "w": "Ratings are ordinal: use the median, sorted 3, 6, 7, 7, 8."}, {"q": "Who should compute WMC?", "o": ["An LLM", "A software tool", "A human rater"], "a": 1, "w": "It has a clear formula, so a tool is exact and repeatable."}, {"q": "To reduce “the model may have seen the test data”, you…", "o": ["use new data", "run it more times", "change the prompt"], "a": 0, "w": "Fresh data avoids contamination."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Course material: Software Measurement and LLMs (SWE 539).</li></ul>
+</section>

@@ -1,0 +1,62 @@
+<!--meta {"lede": "Test metrics answer two questions: <b>how many test cases</b> can we afford, and <b>how much</b> of the program do our tests cover?", "read": 5, "level": 1, "source": "Test estimation and coverage", "ghost": "%"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Time and budget both limit testing; the smaller limit decides.</span></li><li><span>Coverage shows which statements and branches were never run, so you know what to test next.</span></li><li><span>Pass, fail and pending rates show how ready a release is.</span></li></ul>
+</section>
+<section data-title="How many test cases?">
+<div class="f-card">
+    <div class="name">Estimating the number of test cases</div>
+    <div class="formula"><math display="block"><msub><mi>N</mi><mtext>time</mtext></msub><mo>=</mo><mfrac><mrow><mtext>available time</mtext><mo>×</mo><mtext>available staff</mtext></mrow><mtext>average time to prepare one test case</mtext></mfrac></math></div>
+    <div class="formula"><math display="block"><msub><mi>N</mi><mtext>cost</mtext></msub><mo>=</mo><mfrac><mtext>available budget</mtext><mtext>average preparation cost per test case</mtext></mfrac><mspace width="1.4em"/><mi>N</mi><mo>=</mo><mtext>min</mtext><mo>(</mo><msub><mi>N</mi><mtext>time</mtext></msub><mo>,</mo><msub><mi>N</mi><mtext>cost</mtext></msub><mo>)</mo></math></div>
+    <p><b>Example:</b> budget $4M, 10% for test preparation, $250 or 4 hours per test case, 25 weeks × 40 hours, 5 staff. Cost: 4,000,000 × 0.1 / 250 = 1,600. Time: 25 × 40 × 5 / 4 = 1,250. <b>N = min = 1,250 test cases.</b></p>
+  </div><div class="lab no-print" data-widget="testcases"></div>
+</section>
+<section data-title="Coverage and rates">
+<div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>Formula (× 100%)</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><b>Statement coverage</b> CV<sub>s</sub></td><td>S<sub>t</sub> / S<sub>p</sub></td><td>statements tested by at least one test case / total statements</td></tr>
+    <tr><td><b>Branch coverage</b> CV<sub>b</sub></td><td>n<sub>bt</sub> / n<sub>b</sub></td><td>branches tested / total branches</td></tr>
+    <tr><td><b>Component coverage</b> CV<sub>cm</sub></td><td>n<sub>cmt</sub> / n<sub>cm</sub></td><td>components tested / total components</td></tr>
+    <tr><td><b>GUI coverage</b> CV<sub>GUI</sub></td><td>n<sub>GUIt</sub> / n<sub>GUI</sub></td><td>GUI elements tested (menus, buttons, selections, text fields) / total</td></tr>
+    <tr><td><b>Test pass rate</b> R<sub>tp</sub></td><td>n<sub>t pass</sub> / n<sub>t case</sub></td><td>test cases that produced the expected output</td></tr>
+    <tr><td><b>Test failure rate</b> R<sub>tf</sub></td><td>n<sub>t fail</sub> / n<sub>t case</sub></td><td>test cases that produced a different output</td></tr>
+    <tr><td><b>Test pending rate</b> R<sub>tpend</sub></td><td>n<sub>t pend</sub> / n<sub>t case</sub></td><td>test cases that could not run, or whose output could not be verified</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Worked example: coverage">
+<div class="two">
+    <figure><svg viewBox="0 0 460 320" role="img" aria-label="Flowchart of the grade program with decisions D1 and D2">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M230 40 V58" marker-end="url(#arr)"/><path d="M168 85 H142" marker-end="url(#arr)"/><path d="M230 110 V148" marker-end="url(#arr)"/><path d="M168 175 H142" marker-end="url(#arr)"/><path d="M292 175 H328" marker-end="url(#arr)"/><path d="M25 85 H12 V297 H178" marker-end="url(#arr)"/><path d="M82 190 V262 H215 V280" marker-end="url(#arr)"/><path d="M387 190 V262 H245 V280" marker-end="url(#arr)"/></g><rect x="180" y="10" width="100" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="230.0" y="29.0" text-anchor="middle" font-size="12">S1 read(score)</text><path d="M230 60.0 L292.0 85 L230 110.0 L168.0 85 Z" fill="color-mix(in srgb,var(--d-blue) 12%,var(--d-node))" stroke="var(--ink)" stroke-width="1.8"/><text x="230" y="89" text-anchor="middle" font-size="11">D1 score ≥ 90</text><rect x="25" y="70" width="115" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="82.5" y="89.0" text-anchor="middle" font-size="12">S3 grade = "A"</text><path d="M230 150.0 L292.0 175 L230 200.0 L168.0 175 Z" fill="color-mix(in srgb,var(--d-blue) 12%,var(--d-node))" stroke="var(--ink)" stroke-width="1.8"/><text x="230" y="179" text-anchor="middle" font-size="11">D2 score ≥ 50</text><rect x="25" y="160" width="115" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="82.5" y="179.0" text-anchor="middle" font-size="12">S5 grade = "Pass"</text><rect x="330" y="160" width="115" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="387.5" y="179.0" text-anchor="middle" font-size="12">S6 grade = "Fail"</text><rect x="180" y="282" width="100" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="230.0" y="301.0" text-anchor="middle" font-size="12">S7 print(grade)</text>
+  <g font-size="11" font-weight="700"><text x="148" y="78">T</text><text x="238" y="132">F</text><text x="148" y="168">T</text><text x="300" y="168">F</text></g></svg><figcaption>7 statements (S1–S7, counting the two decisions) and 4 branches (D1-T, D1-F, D2-T, D2-F).</figcaption></figure>
+    <div>
+      <p>Tests: <b>{score = 95, score = 70}</b>.</p>
+      <ul>
+        <li>95 runs S1, D1, S3, S7. 70 runs S1, D1, D2, S5, S7.</li>
+        <li>Never run: S6 (grade = "Fail"). Executed: 6 of 7 → <b>statement coverage = 6/7 = 85.7%</b>.</li>
+        <li>Branches taken: D1-True (95), D1-False and D2-True (70). Never: D2-False → <b>branch coverage = 3/4 = 75%</b>.</li>
+      </ul>
+      <div class="tip"><p>Adding a test with score &lt; 50 (e.g. 30) covers S6 and D2-False → both coverages reach 100%.</p></div>
+    </div>
+  </div>
+</section>
+<section data-title="Try it" class="no-print">
+<div class="lab" data-widget="coverage"></div><p class="mono">Add or remove test scores and watch which statements and branches they reach.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q44</span><span class="tag">number of test cases</span>
+    <p>Budget $2M, 5% for test preparation, $200 and 3 hours per test case, 20 weeks of 40 hours, 4 staff. How many test cases?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Cost: 2,000,000 × 0.05 / 200 = 500. Time: 20 × 40 × 4 / 3 = 1,066. N = min(500, 1,066).</p><p class="final">N = 500 (budget is the limit)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q45</span><span class="tag">coverage</span>
+    <p>Use the grade program (S1 read score; D1 score ≥ 90 → S3 “A”; else D2 score ≥ 50 → S5 “Pass”, else S6 “Fail”; S7 print). The only test is score = 40. Compute statement and branch coverage. What is the fewest number of extra tests that gives 100% on both?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Path: S1, D1-F, D2-F, S6, S7 → 5/7 statements = 71.4%; branches D1-F, D2-F → 2/4 = 50%. S3 and S5 are on different paths, so one test cannot reach both. You need <b>two</b> more tests (e.g. 95 and 70) for 100%.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q46</span><span class="tag">rates</span>
+    <p>400 test cases: 310 pass, 60 fail, the rest could not run. 18 of 24 components were tested. Compute the pass, failure and pending rates and component coverage.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Pass 310/400 = 77.5% · fail 60/400 = 15% · pending 30/400 = 7.5% · component coverage 18/24 = 75%.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Budget allows 800 test cases; time allows 650. How many do you plan?", "o": ["800", "650", "1,450"], "a": 1, "w": "N = min of the two limits."}, {"q": "Tests ran 6 of 8 statements and 3 of 6 branches. Branch coverage?", "o": ["75%", "50%", "62.5%"], "a": 1, "w": "3 / 6 = 50%."}, {"q": "A test case that could not run counts toward…", "o": ["the failure rate", "the pending rate", "nothing"], "a": 1, "w": "Pending = could not run, or output could not be verified."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>Software test estimation and coverage metrics (course notes, SWE 539).</li></ul>
+</section>

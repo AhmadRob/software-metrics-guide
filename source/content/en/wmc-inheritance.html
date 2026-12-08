@@ -1,0 +1,90 @@
+<!--meta {"lede": "The first Chidamber &amp; Kemerer metrics: <b>WMC</b> for how much a class does, <b>DIT</b> and <b>NOC</b> for its place in the inheritance tree, and Li's fixes <b>NAC, NDC, NLM, CMC</b>.", "read": 8, "level": 2, "source": "Chidamber &amp; Kemerer 1994 · Li 1998", "ghost": "DIT"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>C&amp;K is the most popular object-oriented suite: WMC, DIT, NOC, CBO, RFC, LCOM.</span></li><li><span>Inheritance gives reuse, but deep or wide trees are harder to predict and test.</span></li><li><span>Li's suite (NAC, NDC, NLM, CMC, CTA, CTM) fixes ambiguities in C&amp;K.</span></li></ul>
+</section>
+<section data-title="WMC: weighted methods per class">
+<div class="f-card">
+    <div class="name">WMC · Weighted Methods per Class <span class="dir down">↓ good</span></div>
+    <div class="formula"><math display="block"><mtext>WMC</mtext><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>c</mi><mi>i</mi></msub></math></div><p>c<sub>i</sub> = complexity of method M<sub>i</sub>. If every c<sub>i</sub> = 1, then <b>WMC = n</b> (the number of methods).</p>
+    <p class="view"><b>Viewpoints:</b> more methods and more complex methods mean more time and effort to develop and maintain · more impact on children (they inherit all methods) · large classes are application-specific, so less reuse.</p>
+  </div>
+</section>
+<section data-title="Inheritance metrics: DIT and NOC">
+<div class="lab" data-widget="tree"></div><p class="mono">Tap any class. Ancestors turn blue, descendants turn amber. Hollow arrows point child → parent (UML inheritance). C has two parents: A and K.</p>
+
+  <div class="two">
+    <div class="f-card">
+      <div class="name">DIT · Depth of Inheritance Tree</div>
+      <p>Depth of the class in the tree. <b>Root = 0.</b> With multiple inheritance, take the <b>maximum</b> length from the node to the root.</p>
+      <p class="view"><b>Deeper</b> → inherits more methods, harder to predict behaviour · more design complexity · but <b>more reuse</b> of inherited methods.</p>
+    </div>
+    <div class="f-card">
+      <div class="name">NOC · Number of Children</div>
+      <p>Number of <b>immediate</b> subclasses only.</p>
+      <p class="view"><b>More children</b> → more reuse · higher chance of improper abstraction of the parent (misuse of subclassing) · more influence on the design, so it needs more testing.</p>
+    </div>
+  </div>
+</section>
+<section data-title="Li’s criticism → new metrics: NAC, NDC, NLM, CMC">
+<div class="two">
+    <div>
+      <p><b>DIT has two ambiguities:</b></p>
+      <ul>
+        <li>Unclear with multiple inheritance and <b>multiple roots</b>. Example: roots C and E; D extends E; B extends C and D. Path B→C has length 1, path B→D→E has length 2. Is DIT(B) 1 or 2?</li>
+        <li>DIT claims to count the classes that can affect a class. Example: one root E; C and D extend E; A extends C; B extends C and D. DIT(A) = DIT(B) = 2, yet B has 3 ancestors (C, D, E) and A has only 2 (C, E).</li>
+      </ul>
+      <p>Fix → <b>NAC</b>: total number of ancestor classes (unit: class).</p>
+    </div>
+    <div>
+      <p><b>NOC</b> counts only immediate subclasses, but a class influences <b>all</b> its subclasses.</p>
+      <p>Fix → <b>NDC</b>: total number of descendant classes (unit: class).</p>
+      <p><b>WMC</b> mixes two independent things (method count and method complexity). Fix → <b>NLM</b> (count, unit: method) + <b>CMC</b> (sum of complexity, unit: same as the complexity measure, e.g. LOC or McCabe paths).</p>
+    </div>
+  </div>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p>A <b>root</b> has DIT = 0 and NAC = 0. A <b>leaf</b> has NOC = 0 and NDC = 0.</p></div><div><p>DIT(C) uses the <b>longest</b> path (C→K→J = 2), but NAC(C) counts <b>every</b> ancestor (A, K, J = 3).</p></div><div><p>NOC(J) = 1 (only K) but NDC(J) = 5 (K, C, G, H, I).</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q24</span><span class="tag">DIT · NOC · NAC · NDC</span>
+    <p>Compute all four metrics for every class.</p>
+    <figure><svg viewBox="0 0 330 240" role="img" aria-label="Vehicle tree">
+      <g fill="none" stroke="var(--ink)" stroke-width="1.8">
+        <path d="M120 80 V61 H270 V80"/><path d="M200 61 V44" marker-end="url(#tri)"/>
+        <path d="M45 145 V127 H201 V145"/><path d="M127 145 V127"/><path d="M120 127 V110" marker-end="url(#tri)"/>
+        <path d="M45 208 V174" marker-end="url(#tri)"/></g>
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="160" y="14" width="80" height="28"/><rect x="80" y="80" width="80" height="28"/><rect x="230" y="80" width="80" height="28"/><rect x="5" y="145" width="80" height="28"/><rect x="95" y="145" width="64" height="28"/><rect x="169" y="145" width="64" height="28"/><rect x="5" y="210" width="80" height="28"/></g>
+      <g font-size="12" text-anchor="middle"><text x="200" y="33">Vehicle</text><text x="120" y="99">Car</text><text x="270" y="99">Truck</text><text x="45" y="164">SportsCar</text><text x="127" y="164">Sedan</text><text x="201" y="164">Taxi</text><text x="45" y="229">RaceCar</text></g>
+    </svg></figure>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Class</th><th class="c">DIT</th><th class="c">NOC</th><th class="c">NAC</th><th class="c">NDC</th></tr></thead><tbody>
+      <tr><td>Vehicle</td><td class="c">0</td><td class="c">2</td><td class="c">0</td><td class="c">6</td></tr>
+      <tr><td>Car</td><td class="c">1</td><td class="c">3</td><td class="c">1</td><td class="c">4</td></tr>
+      <tr><td>Truck</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">0</td></tr>
+      <tr><td>SportsCar</td><td class="c">2</td><td class="c">1</td><td class="c">2</td><td class="c">1</td></tr>
+      <tr><td>Sedan, Taxi</td><td class="c">2</td><td class="c">0</td><td class="c">2</td><td class="c">0</td></tr>
+      <tr><td>RaceCar</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">0</td></tr></tbody></table></div>
+      <p>NDC(Vehicle) = Car, Truck, SportsCar, Sedan, Taxi, RaceCar = 6. In single inheritance, DIT = NAC always.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q25</span><span class="tag">multiple inheritance</span>
+    <p>P and Q are roots. R extends P. S extends both R and Q. Find DIT(S) and NAC(S). Which C&amp;K weakness does this show?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Paths from S to a root: S→R→P (length 2), S→Q (length 1). DIT = max = <b>2</b>. Ancestors = R, P, Q → <b>NAC = 3</b>.</p>
+      <p>DIT is ambiguous with multiple roots and misses ancestors (Q). NAC counts all classes that can affect S.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q26</span><span class="tag">WMC · NLM · CMC</span>
+    <p>A class has 4 methods with cyclomatic complexity 1, 3, 2, 4. Give WMC (weighted), WMC (unity weights), NLM, and CMC with units.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>WMC = 1 + 3 + 2 + 4 = <b>10</b>. With unity weights WMC = n = <b>4</b>. NLM = <b>4 methods</b>. CMC = <b>10 independent paths</b> (unit of McCabe).</p>
+      <p>Li’s point: WMC mixes these two meanings; NLM and CMC separate them.</p>
+    </div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Class C has parents A (a root) and K, and K has parent J (a root). DIT(C)?", "o": ["1", "2", "3"], "a": 1, "w": "Take the longest path to a root: C → K → J = 2."}, {"q": "For the same class C, NAC(C)?", "o": ["2", "3", "1"], "a": 1, "w": "NAC counts every ancestor: A, K and J."}, {"q": "A class has 4 methods, each with complexity 1. WMC?", "o": ["1", "4", "0"], "a": 1, "w": "With unity weights, WMC equals the number of methods."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>S. Chidamber and C. Kemerer, “A metrics suite for object oriented design”, IEEE TSE, 1994.</li><li>W. Li, “Another metric suite for object-oriented programming”, JSS, 1998.</li></ul>
+</section>

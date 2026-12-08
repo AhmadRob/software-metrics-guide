@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scales and meaningfulness · Software Metrics: a study guide</title>
+<meta name="description" content="The scale type decides which transformations are allowed and which statements and statistics are meaningful . Use the median on ordinal data, not the mean.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html" aria-current="page">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">aM+b</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations</span></div><h1>Scales and meaningfulness</h1><p class="lede">The <b>scale type</b> decides which transformations are allowed and which statements and statistics are <b>meaningful</b>. Use the median on ordinal data, not the mean.</p><div class="meta"><span class="mono">≈ 8 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Measurement scales</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Averaging the wrong kind of data gives answers that flip when you relabel the scale.</span></li><li><span>The scale type tells you which statistics are allowed: mode, median, mean or ratios.</span></li><li><span>Most metric mistakes in reports are scale mistakes.</span></li></ul>
+</section><section class="blk reveal" id="the-five-scale-types"><div class="sh"><span class="mono">02</span><h2>The five scale types</h2></div>
+<p><b><dfn data-g="g-admissible-transformation">Admissible transformation</dfn></b> = mapping from one acceptable measure to another. The <b>more restrictive</b> the admissible transformations, the <b>more sophisticated</b> the scale.</p>
+
+  <div class="stair">
+    <div style="min-height:110px"><b>Nominal</b>categories, no order<br><span class="tf">any 1-1 map</span><br>fault type, language</div>
+    <div style="min-height:140px"><b>Ordinal</b>ordered ranks<br><span class="tf">monotonic ↑</span><br>severity, pain faces</div>
+    <div style="min-height:170px"><b>Interval</b>equal differences<br><span class="tf">M′ = aM + b, a &gt; 0</span><br>°C/°F, calendar dates</div>
+    <div style="min-height:200px"><b>Ratio</b>true zero, ratios OK<br><span class="tf">M′ = aM, a &gt; 0</span><br><dfn data-g="g-loc">LOC</dfn>, ms, TB, W, hours, SR</div>
+    <div style="min-height:230px"><b>Absolute</b>counting only<br><span class="tf">M′ = M</span><br>no. of failures, no. of people</div>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Provides</th><th class="c">Nominal</th><th class="c">Ordinal</th><th class="c">Interval</th><th class="c">Ratio</th></tr></thead><tbody>
+    <tr><td>Order known</td><td></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Counts / frequency</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Mode</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Median</td><td></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Mean</td><td></td><td></td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Quantify difference</td><td></td><td></td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Add / subtract</td><td></td><td></td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Multiply / divide</td><td></td><td></td><td></td><td class="c yes">✓</td></tr>
+    <tr><td>True zero</td><td></td><td></td><td></td><td class="c yes">✓</td></tr>
+  </tbody></table></div>
+</section><section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">03</span><h2>Try it</h2></div>
+<div class="lab" data-widget="scales"></div><p class="mono">Pick a scale to see its admissible transformation and what is meaningful on it.</p>
+</section><section class="blk reveal" id="valid-or-invalid-transformation"><div class="sh"><span class="mono">04</span><h2>Valid or invalid transformation?</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Scale</th><th>Base M</th><th>Candidate</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Ordinal</td><td>1,2,3,4,5</td><td>1,2,3,4,10 · 0.1,1001,1002,4570,4573</td><td class="yes">valid</td><td>order kept</td></tr>
+    <tr><td>Ordinal</td><td>1,2,3,4,5</td><td>1,2,3,4,<b>4</b></td><td class="no">invalid</td><td>two classes merged</td></tr>
+    <tr><td>Ordinal</td><td>1,2,3,4,5</td><td>1,<b>3,2</b>,4,10</td><td class="no">invalid</td><td>order broken</td></tr>
+    <tr><td>Interval</td><td>1,2,3,4</td><td>2,4,6,8</td><td class="yes">valid</td><td>a = 2, b = 0</td></tr>
+    <tr><td>Interval</td><td>1,2,3,4</td><td>1,3,5,<b>8</b></td><td class="no">invalid</td><td>gaps 2,2,3 not equal</td></tr>
+    <tr><td>Interval</td><td>1,2,3,4</td><td>1.3,2.6,<b>3.8</b>,5.1</td><td class="no">invalid</td><td>gaps 1.3,1.2,1.3</td></tr>
+    <tr><td>Ratio</td><td>1,2,3,4</td><td>2,4,6,8 · 3,6,9,12</td><td class="yes">valid</td><td>M′ = aM</td></tr>
+    <tr><td>Ratio</td><td>1,2,3,4</td><td>1,2,4,8</td><td class="no">invalid</td><td>not a constant multiple</td></tr>
+  </tbody></table></div>
+
+  <div class="tip"><b>Quick test:</b> interval → the <b>gaps</b> must all scale by the same a. Ratio → every value ÷ base value gives the <b>same a</b> (and 0 stays 0).</div>
+</section><section class="blk reveal" id="meaningfulness"><div class="sh"><span class="mono">05</span><h2>Meaningfulness</h2></div>
+<div class="f-card">
+    <div class="name">Definition</div>
+    <p>A statement is <b><dfn data-g="g-meaningful-statement">meaningful</dfn></b> if its <b>truth value does not change</b> under any admissible transformation of the scale. Meaningful ≠ true.</p>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Statement</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Errors in integration testing of X were at least 100</td><td class="yes">meaningful</td><td>a count, <dfn data-g="g-absolute-scale">absolute scale</dfn></td></tr>
+    <tr><td>The cost of fixing each error is at least 100</td><td class="no">not</td><td>cost needs a unit (100 SR ≠ 100 $)</td></tr>
+    <tr><td>Semantic error takes twice as long to fix as a syntactic error</td><td class="yes">meaningful</td><td>time is ratio</td></tr>
+    <tr><td>Semantic error is twice as complex</td><td>depends</td><td>meaningful only if complexity = time to understand (ratio)</td></tr>
+    <tr><td>John is twice as tall as Fred</td><td class="yes">meaningful</td><td>height is ratio</td></tr>
+    <tr><td>Tokyo is twice as hot as London</td><td class="no">not</td><td>40 °C vs 20 °C is ×2, but 104 °F vs 68 °F is not</td></tr>
+    <tr><td>Today’s temperature difference is twice yesterday’s</td><td class="yes">meaningful</td><td>differences survive F = 9/5 C + 32</td></tr>
+    <tr><td>Failure x is twice as critical as failure y</td><td class="no">not</td><td>criticality is only ordinal</td></tr>
+    <tr><td>A week has eight days / sky is green / triangle has four sides</td><td class="yes">meaningful</td><td>but <b>false</b></td></tr>
+  </tbody></table></div>
+</section><section class="blk reveal" id="mean-vs-median-on-ordinal-data"><div class="sh"><span class="mono">06</span><h2>Mean vs median on ordinal data</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th></th><th class="c">trivial</th><th class="c">simple</th><th class="c">moderate</th><th class="c">complex</th><th class="c">incomprehensible</th></tr></thead><tbody>
+    <tr><td>M</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="c">5</td></tr>
+    <tr><td>M′</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="c">10</td></tr>
+  </tbody></table></div>
+
+  <p>X = trivial, simple, simple, moderate, incomprehensible. Y = simple, moderate×3, complex×3.</p>
+
+  <ul>
+    <li>Using M: mean X = 13/5 = <b>2.6</b>, mean Y = 23/7 ≈ <b>3.29</b> → Y looks higher.</li>
+    <li>Using M′: mean X = 18/5 = <b>3.6</b>, mean Y unchanged ≈ 3.29 → now X looks higher. <b>The mean flips</b>, so it is not meaningful.</li>
+    <li>Median X = 2, median Y = 3 under <b>both</b> M and M′ → the median is meaningful for ordinal data.</li>
+  </ul>
+
+  <div class="two">
+    <div><p><b>Central tendency:</b> mean, median, mode. <b>Dispersion:</b> max, min, standard deviation.</p></div>
+    <div><p><b>Objective</b> measure: different people get the same value. <b>Subjective</b>: depends on environment and on who measures; consensus is hard (e.g. diving judges vs running time). Subjective measures can still be useful.</p></div>
+  </div>
+
+  <p class="view">Many SE attributes are not directly measurable → use vectors of measures with rules to combine them into an <dfn data-g="g-indirect-measure">indirect measure</dfn>.</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">scale type</span>
+    <p>Classify: (a) defect type (spec/design/code) · (b) failure severity ranking · (c) start date of an activity · (d) LOC · (e) number of testers on the project · (f) temperature in °C · (g) temperature in Kelvin · (h) response time in ms · (i) programming language name.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) nominal · (b) ordinal · (c) interval · (d) ratio · (e) absolute · (f) interval · (g) ratio · (h) ratio · (i) nominal</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q5</span><span class="tag">admissible transformations</span>
+    <p>(a) Ordinal M = 1,2,3,4 (low, medium, high, critical). Valid? M1 = 2,4,6,8 · M2 = 1,5,6,100 · M3 = 1,3,3,4 · M4 = 4,3,2,1.<br>(b) Interval M = 10,20,30. Valid? N1 = 25,45,65 · N2 = 10,40,90.<br>(c) Ratio M = 2,5,10. Valid? R1 = 6,15,30 · R2 = 3,6,11.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) M1 ✓, M2 ✓ (order kept) · M3 ✗ (merges two classes) · M4 ✗ (order reversed).<br>(b) N1 ✓ (a = 2, b = 5) · N2 ✗ (gaps 30 and 50).<br>(c) R1 ✓ (a = 3) · R2 ✗ (that is M + 1; ratios change: 5/2 ≠ 6/3).</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q6</span><span class="tag">meaningful?</span>
+    <p>(a) Module A has twice the LOC of module B. (b) Bug X is twice as severe as bug Y (severity 1–5). (c) It is 50% hotter today (30 °C) than yesterday (20 °C). (d) The temperature rise this week is double last week’s. (e) A year has 13 months.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) meaningful (ratio) · (b) not (ordinal) · (c) not (interval: in °F it is 86 vs 68) · (d) meaningful (differences on interval) · (e) meaningful but false</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q7</span><span class="tag">mean vs median</span>
+    <p>Scale: trivial 1, simple 2, moderate 3, complex 4, incomprehensible 5. Team A: simple, moderate, moderate, complex, complex. Team B: trivial, trivial, simple, moderate, incomprehensible. Compute mean and median. Then recode incomprehensible = 10 and recompute. Which statistic should you report?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Original: mean A = 16/5 = 3.2, mean B = 12/5 = 2.4 · median A = 3, median B = 2.<br>Recoded: mean A = 3.2, mean B = 17/5 = <b>3.4</b> → the means flip; medians stay 3 and 2.<br>Report the <b>median</b>: the scale is ordinal, so the mean is not meaningful.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Failure severity (minor, major, critical) is on which scale?", "o": ["Nominal", "Ordinal", "Interval"], "a": 1, "w": "The categories are ordered, but the gaps are not equal."}, {"q": "Which transformation is admissible for an &lt;b&gt;interval&lt;/b&gt; scale?", "o": ["M′ = aM + b, a &gt; 0", "M′ = aM only", "any monotonic increasing map"], "a": 0, "w": "Interval keeps equal differences, so shifts and positive scaling are allowed."}, {"q": "“Tokyo is twice as hot as London” (40 °C vs 20 °C) is…", "o": ["meaningful and true", "not meaningful", "meaningful but false"], "a": 1, "w": "Temperature in °C is interval: in °F the ratio is not 2."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 2.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="measurement-theory.html"><span class="mono">← Previous</span><b>Representation and models</b></a><a class="nx" href="gqm.html"><span class="mono">Next →</span><b>Classifying measures and GQM</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#the-five-scale-types">The five scale types</a><a href="#try-it">Try it</a><a href="#valid-or-invalid-transformation">Valid or invalid transformation?</a><a href="#meaningfulness">Meaningfulness</a><a href="#mean-vs-median-on-ordinal-data">Mean vs median on ordinal data</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

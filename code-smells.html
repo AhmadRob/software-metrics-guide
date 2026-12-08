@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code smells and refactoring · Software Metrics: a study guide</title>
+<meta name="description" content="A code smell is a surface sign of a deeper design problem. Refactoring removes it by changing the internal structure without changing what the program does.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html" aria-current="page">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">{ }</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Using metrics</span></div><h1>Code smells and refactoring</h1><p class="lede">A <b>code smell</b> is a surface sign of a deeper design problem. <b>Refactoring</b> removes it by changing the internal structure without changing what the program does.</p><div class="meta"><span class="mono">≈ 8 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Fowler · refactoring.guru</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Smells lower code quality and are a sign of <dfn data-g="g-technical-debt">technical debt</dfn>.</span></li><li><span>Refactoring improves design, makes code easier to understand, and helps find bugs.</span></li><li><span>Getting the design right the first time is very hard, so refactoring is normal work.</span></li></ul>
+</section><section class="blk reveal" id="smells-technical-debt-and-refactoring"><div class="sh"><span class="mono">02</span><h2>Smells, technical debt and refactoring</h2></div>
+<div class="two">
+    <div>
+      <h4>Code smells</h4>
+      <p>Not bugs. Violations of design fundamentals that lower code quality. Fowler: “a <b>surface indication</b> that usually corresponds to a <b>deeper problem</b>.” Smells can indicate <b>technical debt</b>.</p>
+      <h4>Technical debt</h4>
+      <p>The cost of extra work caused by choosing a quick, easy solution now instead of a better one that takes longer. Example: skipping tests speeds you up now, but slows you every day until you pay the debt by writing the tests.</p>
+      <p><b>Causes:</b> business pressure · not understanding the consequences of debt · delayed refactoring (new code keeps depending on obsolete parts, so more must be reworked later).</p>
+    </div>
+    <div>
+      <h4>What is refactoring?</h4>
+      <ul>
+        <li>Kent Beck: a change that leaves <b>behaviour unchanged</b> but improves a non-functional quality (simplicity, flexibility, understandability).</li>
+        <li>Fowler: changing a system so it <b>does not alter external behaviour</b> but <b>improves internal structure</b>.</li>
+        <li>Fowler: a disciplined way to clean up code that minimises the chance of introducing bugs.</li>
+        <li>Fits agile well, but can and should be used with other processes too.</li>
+      </ul>
+    </div>
+  </div>
+</section><section class="blk reveal" id="the-common-smells"><div class="sh"><span class="mono">03</span><h2>The common smells</h2></div>
+<div class="smells">
+    <div class="smell">
+      <h4>Duplicated code</h4><p>Same or very similar code in many places. Believed to be the <b>worst</b> smell: a bug fix may not reach every copy; code is bigger than needed. Root cause: missing inheritance or delegation.</p><p class="fix">→ Extract Method</p>
+    </div>
+    <div class="smell">
+      <h4>Long method</h4><p>Too many lines. Over 20 is usually bad, under 10 usually good, no hard rule. Longer = harder to understand, change, reuse. Root cause: missing inheritance or delegation.</p><p class="fix">→ Extract Method</p>
+    </div>
+    <div class="smell">
+      <h4>Long parameter list</h4><p>Too many parameters. Pass enough so the method can get what it needs, not everything (an object is missing).</p><p class="fix">→ Introduce Parameter Object · Preserve Whole Object</p>
+    </div>
+    <div class="smell">
+      <h4>Large class</h4><p>Does too much: many attributes, many methods. Abstraction fault (more than one concern, or methods that belong elsewhere). Often comes with duplicated code.</p><p class="fix">→ Extract Class · Move Method</p>
+    </div>
+    <div class="smell">
+      <h4>Shotgun surgery</h4><p>One small change forces many small changes in many classes. Opposite of divergent change.</p><p class="fix">→ Move Method / Move Field · Inline Class</p>
+    </div>
+    <div class="smell">
+      <h4>Feature envy</h4><p>A method uses mostly another class’s data and methods. It was put in the wrong class: data and the actions on it should live together.</p><p class="fix">→ Move Method (to the class it uses most)</p>
+    </div>
+    <div class="smell">
+      <h4>Data class</h4><p>Only fields with getters and setters, nothing else. A data holder. Other classes usually have feature-envy methods that should move here.</p><p class="fix">→ Move Method (move behaviour in)</p>
+    </div>
+    <div class="smell">
+      <h4>Lazy class</h4><p>A class that does too little to justify existing.</p><p class="fix">→ Inline Class · Collapse Hierarchy</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="wear-one-hat-at-a-time"><div class="sh"><span class="mono">04</span><h2>Wear one hat at a time</h2></div>
+<div class="two">
+    
+    <div>
+      <ul>
+        <li><b>Coding</b>: add new capabilities.</li>
+        <li><b>Testing</b>: perform testing, add test cases.</li>
+        <li><b>Refactoring</b>: restructure code. Adds <b>no</b> new features, adds <b>no</b> tests (may modify some).</li>
+      </ul>
+      <div class="tip"><p>Swap hats often, but wear only <b>one</b> at a time.</p></div>
+    </div>
+  </div>
+
+
+  <div class="two">
+    <div>
+      <h4>Why refactor?</h4>
+      <ul>
+        <li>Improve design → easier to change.</li>
+        <li>Easier to understand (“write for people, not the compiler”).</li>
+        <li>Help find bugs (refactor while debugging).</li>
+        <li>Clean code.</li>
+      </ul>
+      <h4>Clean code is…</h4>
+      <ul><li>obvious to other programmers</li><li>free of duplication</li><li>passing all tests</li><li>minimal in classes and moving parts (less code = less maintenance, fewer bugs)</li></ul>
+      <p class="view">Fowler: “Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”</p>
+    </div>
+    <div>
+      <h4>Should we refactor?</h4>
+      <p>Yes. Getting the design right the first time is very hard, the original design is often inadequate, and requirements are often not understood.</p>
+      <h4>When to refactor</h4>
+      <ul><li>When <b>adding a feature</b></li><li>When <b>fixing a bug</b></li><li>During a <b>code review</b> (best in a pair with the author)</li></ul>
+      <p class="view">Ward Cunningham: “Unfinished refactoring is like going into debt.”</p>
+      <h4>When NOT to refactor</h4>
+      <ul><li>Close <b>deadlines</b></li><li>Prematurely <b>published interfaces</b></li><li><b>Unstable, rubbish</b> code</li></ul>
+    </div>
+  </div>
+</section><section class="blk reveal" id="the-refactoring-process"><div class="sh"><span class="mono">05</span><h2>The refactoring process</h2></div>
+<h4>Refactoring activities (Mens &amp; Tourwé)</h4>
+
+  <div class="flow">
+    <div>Identify where to refactor (<dfn data-g="g-code-smell">code smells</dfn>)</div>
+    <div>Decide which refactoring(s) to apply</div>
+    <div>Guarantee behaviour is preserved</div>
+    <div>Apply the refactoring(s)</div>
+    <div>Assess the effect on design quality</div>
+    <div>Keep other artifacts consistent (docs, design, tests)</div>
+  </div>
+
+  <p>Key to safe, predictable refactoring: go <b>step by step</b> and <b>run tests after each change</b>.</p>
+
+  <p><b>Creating your own refactoring:</b> consider a change → check it does not change external behaviour → break it into small steps (points where you can compile and test) → do it and note what you do → do it again and refine the notes → after 2–3 times you have a workable refactoring.</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q47</span><span class="tag">smell → refactoring</span>
+    <p>Give the main refactoring for: (a) feature envy · (b) duplicated code in two sibling subclasses · (c) duplicate static methods in unrelated classes · (d) lazy class · (e) middle man · (f) message chains · (g) data clumps · (h) divergent change · (i) type embedded in name · (j) dead code · (k) refused bequest (worst case).</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Move Method · (b) Extract Method + Pull Up Method · (c) Move to a utility class · (d) Inline Class / Collapse Hierarchy · (e) Remove Middle Man · (f) Hide Delegate · (g) Extract Class, then Introduce Parameter Object / Preserve Whole Object · (h) Extract Class · (i) Rename Method · (j) Delete it · (k) Replace Inheritance with Delegation</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q48</span><span class="tag">refactoring changes metrics</span>
+    <p>Invoice has total() (uses only Invoice data) and report(), which calls customer.getName(), customer.getPhone() and Printer.print(). Customer has 2 getters. Assume nothing else links the classes. Compute <dfn data-g="g-wmc">WMC</dfn> (unity) and CBO for Invoice, Customer, Printer <b>before</b> and <b>after</b> moving report() to Customer.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th></th><th>Before WMC / CBO</th><th>After WMC / CBO</th></tr></thead><tbody>
+      <tr><td>Invoice</td><td>2 / 2 {Customer, Printer}</td><td>1 / 0</td></tr>
+      <tr><td>Customer</td><td>2 / 1 {Invoice}</td><td>3 / 1 {Printer}</td></tr>
+      <tr><td>Printer</td><td>1 / 1 {Invoice}</td><td>1 / 1 {Customer}</td></tr></tbody></table></div>
+      <p>(Printer has print(), so WMC = 1.) report() had feature envy; Move Method put it with its data and cut Invoice’s coupling.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q49</span><span class="tag">lists</span>
+    <p>(a) Four advantages of model-based refactoring. (b) Five obstacles to refactoring. (c) The three moments to refactor.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) eases visualization · increases efficiency · language independence · reduces complexity.<br>(b) complexity · risk of introducing errors · cultural issues · performance · time pressure.<br>(c) adding a feature · fixing a bug · code review.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A method mostly uses another class&#39;s data. Which refactoring?", "o": ["Extract Class", "Move Method", "Inline Method"], "a": 1, "w": "Feature envy → Move Method to the class it uses most."}, {"q": "Which is a good moment to refactor?", "o": ["Close to a deadline", "When adding a feature", "On unstable, rubbish code"], "a": 1, "w": "Refactor when adding a feature, fixing a bug, or in code review."}, {"q": "While wearing the refactoring hat, you…", "o": ["add features", "add tests", "restructure code only"], "a": 2, "w": "Refactoring adds no features and no tests (it may modify some)."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>
+<ul><li>M. Fowler, <i>Refactoring: Improving the Design of Existing Code</i>, 1999 and 2018.</li><li>T. Mens and T. Tourwé, “A survey of software refactoring”, IEEE TSE, 2004.</li><li>refactoring.guru.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="test-metrics.html"><span class="mono">← Previous</span><b>Test metrics</b></a><a class="nx" href="refactorings.html"><span class="mono">Next →</span><b>Refactoring catalogue</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#smells-technical-debt-and-refactoring">Smells, technical debt and refactoring</a><a href="#the-common-smells">The common smells</a><a href="#wear-one-hat-at-a-time">Wear one hat at a time</a><a href="#the-refactoring-process">The refactoring process</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

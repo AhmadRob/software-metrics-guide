@@ -1,0 +1,107 @@
+<!--meta {"lede": "The <b>scale type</b> decides which transformations are allowed and which statements and statistics are <b>meaningful</b>. Use the median on ordinal data, not the mean.", "read": 8, "level": 2, "source": "Measurement scales", "ghost": "aM+b"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Averaging the wrong kind of data gives answers that flip when you relabel the scale.</span></li><li><span>The scale type tells you which statistics are allowed: mode, median, mean or ratios.</span></li><li><span>Most metric mistakes in reports are scale mistakes.</span></li></ul>
+</section>
+<section data-title="The five scale types">
+<p><b>Admissible transformation</b> = mapping from one acceptable measure to another. The <b>more restrictive</b> the admissible transformations, the <b>more sophisticated</b> the scale.</p>
+
+  <div class="stair">
+    <div style="min-height:110px"><b>Nominal</b>categories, no order<br><span class="tf">any 1-1 map</span><br>fault type, language</div>
+    <div style="min-height:140px"><b>Ordinal</b>ordered ranks<br><span class="tf">monotonic ↑</span><br>severity, pain faces</div>
+    <div style="min-height:170px"><b>Interval</b>equal differences<br><span class="tf">M′ = aM + b, a &gt; 0</span><br>°C/°F, calendar dates</div>
+    <div style="min-height:200px"><b>Ratio</b>true zero, ratios OK<br><span class="tf">M′ = aM, a &gt; 0</span><br>LOC, ms, TB, W, hours, SR</div>
+    <div style="min-height:230px"><b>Absolute</b>counting only<br><span class="tf">M′ = M</span><br>no. of failures, no. of people</div>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Provides</th><th class="c">Nominal</th><th class="c">Ordinal</th><th class="c">Interval</th><th class="c">Ratio</th></tr></thead><tbody>
+    <tr><td>Order known</td><td></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Counts / frequency</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Mode</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Median</td><td></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Mean</td><td></td><td></td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Quantify difference</td><td></td><td></td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Add / subtract</td><td></td><td></td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Multiply / divide</td><td></td><td></td><td></td><td class="c yes">✓</td></tr>
+    <tr><td>True zero</td><td></td><td></td><td></td><td class="c yes">✓</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Try it" class="no-print">
+<div class="lab" data-widget="scales"></div><p class="mono">Pick a scale to see its admissible transformation and what is meaningful on it.</p>
+</section>
+<section data-title="Valid or invalid transformation?">
+<div class="tbl-wrap"><table><thead><tr><th>Scale</th><th>Base M</th><th>Candidate</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Ordinal</td><td>1,2,3,4,5</td><td>1,2,3,4,10 · 0.1,1001,1002,4570,4573</td><td class="yes">valid</td><td>order kept</td></tr>
+    <tr><td>Ordinal</td><td>1,2,3,4,5</td><td>1,2,3,4,<b>4</b></td><td class="no">invalid</td><td>two classes merged</td></tr>
+    <tr><td>Ordinal</td><td>1,2,3,4,5</td><td>1,<b>3,2</b>,4,10</td><td class="no">invalid</td><td>order broken</td></tr>
+    <tr><td>Interval</td><td>1,2,3,4</td><td>2,4,6,8</td><td class="yes">valid</td><td>a = 2, b = 0</td></tr>
+    <tr><td>Interval</td><td>1,2,3,4</td><td>1,3,5,<b>8</b></td><td class="no">invalid</td><td>gaps 2,2,3 not equal</td></tr>
+    <tr><td>Interval</td><td>1,2,3,4</td><td>1.3,2.6,<b>3.8</b>,5.1</td><td class="no">invalid</td><td>gaps 1.3,1.2,1.3</td></tr>
+    <tr><td>Ratio</td><td>1,2,3,4</td><td>2,4,6,8 · 3,6,9,12</td><td class="yes">valid</td><td>M′ = aM</td></tr>
+    <tr><td>Ratio</td><td>1,2,3,4</td><td>1,2,4,8</td><td class="no">invalid</td><td>not a constant multiple</td></tr>
+  </tbody></table></div>
+
+  <div class="tip"><b>Quick test:</b> interval → the <b>gaps</b> must all scale by the same a. Ratio → every value ÷ base value gives the <b>same a</b> (and 0 stays 0).</div>
+</section>
+<section data-title="Meaningfulness">
+<div class="f-card">
+    <div class="name">Definition</div>
+    <p>A statement is <b>meaningful</b> if its <b>truth value does not change</b> under any admissible transformation of the scale. Meaningful ≠ true.</p>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Statement</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Errors in integration testing of X were at least 100</td><td class="yes">meaningful</td><td>a count, absolute scale</td></tr>
+    <tr><td>The cost of fixing each error is at least 100</td><td class="no">not</td><td>cost needs a unit (100 SR ≠ 100 $)</td></tr>
+    <tr><td>Semantic error takes twice as long to fix as a syntactic error</td><td class="yes">meaningful</td><td>time is ratio</td></tr>
+    <tr><td>Semantic error is twice as complex</td><td>depends</td><td>meaningful only if complexity = time to understand (ratio)</td></tr>
+    <tr><td>John is twice as tall as Fred</td><td class="yes">meaningful</td><td>height is ratio</td></tr>
+    <tr><td>Tokyo is twice as hot as London</td><td class="no">not</td><td>40 °C vs 20 °C is ×2, but 104 °F vs 68 °F is not</td></tr>
+    <tr><td>Today’s temperature difference is twice yesterday’s</td><td class="yes">meaningful</td><td>differences survive F = 9/5 C + 32</td></tr>
+    <tr><td>Failure x is twice as critical as failure y</td><td class="no">not</td><td>criticality is only ordinal</td></tr>
+    <tr><td>A week has eight days / sky is green / triangle has four sides</td><td class="yes">meaningful</td><td>but <b>false</b></td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Mean vs median on ordinal data">
+<div class="tbl-wrap"><table><thead><tr><th></th><th class="c">trivial</th><th class="c">simple</th><th class="c">moderate</th><th class="c">complex</th><th class="c">incomprehensible</th></tr></thead><tbody>
+    <tr><td>M</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="c">5</td></tr>
+    <tr><td>M′</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="c">10</td></tr>
+  </tbody></table></div>
+
+  <p>X = trivial, simple, simple, moderate, incomprehensible. Y = simple, moderate×3, complex×3.</p>
+
+  <ul>
+    <li>Using M: mean X = 13/5 = <b>2.6</b>, mean Y = 23/7 ≈ <b>3.29</b> → Y looks higher.</li>
+    <li>Using M′: mean X = 18/5 = <b>3.6</b>, mean Y unchanged ≈ 3.29 → now X looks higher. <b>The mean flips</b>, so it is not meaningful.</li>
+    <li>Median X = 2, median Y = 3 under <b>both</b> M and M′ → the median is meaningful for ordinal data.</li>
+  </ul>
+
+  <div class="two">
+    <div><p><b>Central tendency:</b> mean, median, mode. <b>Dispersion:</b> max, min, standard deviation.</p></div>
+    <div><p><b>Objective</b> measure: different people get the same value. <b>Subjective</b>: depends on environment and on who measures; consensus is hard (e.g. diving judges vs running time). Subjective measures can still be useful.</p></div>
+  </div>
+
+  <p class="view">Many SE attributes are not directly measurable → use vectors of measures with rules to combine them into an indirect measure.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q4</span><span class="tag">scale type</span>
+    <p>Classify: (a) defect type (spec/design/code) · (b) failure severity ranking · (c) start date of an activity · (d) LOC · (e) number of testers on the project · (f) temperature in °C · (g) temperature in Kelvin · (h) response time in ms · (i) programming language name.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) nominal · (b) ordinal · (c) interval · (d) ratio · (e) absolute · (f) interval · (g) ratio · (h) ratio · (i) nominal</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q5</span><span class="tag">admissible transformations</span>
+    <p>(a) Ordinal M = 1,2,3,4 (low, medium, high, critical). Valid? M1 = 2,4,6,8 · M2 = 1,5,6,100 · M3 = 1,3,3,4 · M4 = 4,3,2,1.<br>(b) Interval M = 10,20,30. Valid? N1 = 25,45,65 · N2 = 10,40,90.<br>(c) Ratio M = 2,5,10. Valid? R1 = 6,15,30 · R2 = 3,6,11.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) M1 ✓, M2 ✓ (order kept) · M3 ✗ (merges two classes) · M4 ✗ (order reversed).<br>(b) N1 ✓ (a = 2, b = 5) · N2 ✗ (gaps 30 and 50).<br>(c) R1 ✓ (a = 3) · R2 ✗ (that is M + 1; ratios change: 5/2 ≠ 6/3).</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q6</span><span class="tag">meaningful?</span>
+    <p>(a) Module A has twice the LOC of module B. (b) Bug X is twice as severe as bug Y (severity 1–5). (c) It is 50% hotter today (30 °C) than yesterday (20 °C). (d) The temperature rise this week is double last week’s. (e) A year has 13 months.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) meaningful (ratio) · (b) not (ordinal) · (c) not (interval: in °F it is 86 vs 68) · (d) meaningful (differences on interval) · (e) meaningful but false</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q7</span><span class="tag">mean vs median</span>
+    <p>Scale: trivial 1, simple 2, moderate 3, complex 4, incomprehensible 5. Team A: simple, moderate, moderate, complex, complex. Team B: trivial, trivial, simple, moderate, incomprehensible. Compute mean and median. Then recode incomprehensible = 10 and recompute. Which statistic should you report?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Original: mean A = 16/5 = 3.2, mean B = 12/5 = 2.4 · median A = 3, median B = 2.<br>Recoded: mean A = 3.2, mean B = 17/5 = <b>3.4</b> → the means flip; medians stay 3 and 2.<br>Report the <b>median</b>: the scale is ordinal, so the mean is not meaningful.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Failure severity (minor, major, critical) is on which scale?", "o": ["Nominal", "Ordinal", "Interval"], "a": 1, "w": "The categories are ordered, but the gaps are not equal."}, {"q": "Which transformation is admissible for an &lt;b&gt;interval&lt;/b&gt; scale?", "o": ["M′ = aM + b, a &gt; 0", "M′ = aM only", "any monotonic increasing map"], "a": 0, "w": "Interval keeps equal differences, so shifts and positive scaling are allowed."}, {"q": "“Tokyo is twice as hot as London” (40 °C vs 20 °C) is…", "o": ["meaningful and true", "not meaningful", "meaningful but false"], "a": 1, "w": "Temperature in °C is interval: in °F the ratio is not 2."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 2.</li></ul>
+</section>

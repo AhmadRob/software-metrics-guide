@@ -1,0 +1,58 @@
+<!--meta {"lede": "Function points measure <b>functionality</b> from the specification, before any code exists: count five item types, weight them, then adjust by fourteen technical factors.", "read": 7, "level": 2, "source": "Albrecht", "ghost": "FP"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Program size can mislead; functionality is a better size measure.</span></li><li><span>It can be estimated early from specifications and reapplied later to refine estimates.</span></li><li><span>Function points are a common base for cost and productivity: cost per FP, defects per FP.</span></li></ul>
+</section>
+<section data-title="Functional size: Albrecht's function points">
+<p>Program size can mislead; <b>functionality</b> is a better size measure, and it can be estimated early from specifications. Two popular approaches: <b>Albrecht's function points</b> and <b>COCOMO II</b>. Both measure the specification and can be reapplied later to refine estimates.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Item type</th><th>Meaning</th><th class="c">Simple</th><th class="c">Average</th><th class="c">Complex</th></tr></thead><tbody>
+    <tr><td>External inputs</td><td>user-provided items with distinct application data (file names, menu selections)</td><td class="c">3</td><td class="c">4</td><td class="c">6</td></tr>
+    <tr><td>External outputs</td><td>items given to the user (reports, messages)</td><td class="c">4</td><td class="c">5</td><td class="c">7</td></tr>
+    <tr><td>External inquiries</td><td>interactive inputs that need a response (queries)</td><td class="c">3</td><td class="c">4</td><td class="c">6</td></tr>
+    <tr><td>External files</td><td>machine-readable interfaces to other systems</td><td class="c">7</td><td class="c">10</td><td class="c">15</td></tr>
+    <tr><td>Internal files</td><td>logical master files in the system</td><td class="c">5</td><td class="c">7</td><td class="c">10</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="The rule">
+<div class="two">
+    <div class="f-card">
+      <div class="name">UFC, TCF and FP</div>
+      <div class="formula"><math display="block"><mtext>UFC</mtext><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>15</mn></munderover><mo>(</mo><msub><mtext>number of items of variety</mtext><mi>i</mi></msub><mo>×</mo><msub><mtext>weight</mtext><mi>i</mi></msub><mo>)</mo></math></div>
+      <div class="formula"><math display="block"><mtext>TCF</mtext><mo>=</mo><mn>0.65</mn><mo>+</mo><mn>0.01</mn><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>14</mn></munderover><msub><mi>F</mi><mi>i</mi></msub><mspace width="1.4em"/><mtext>FP</mtext><mo>=</mo><mtext>UFC</mtext><mo>×</mo><mtext>TCF</mtext></math></div>
+      <p>15 varieties = 5 item types × 3 complexity levels. Each item gets a <b>subjective</b> ordinal rating (simple, average, complex). Each F<sub>i</sub> is rated 0 (irrelevant) to 5 (essential), 3 = average. TCF ranges from <b>0.65</b> (all 0) to <b>1.35</b> (all 5).</p>
+    </div>
+    <div class="fac"><div class="mono">The 14 technical complexity sub-factors</div><ol><li><b>F1</b> reliable back-up and recovery</li><li><b>F2</b> data communications</li><li><b>F3</b> distributed functions</li><li><b>F4</b> performance</li><li><b>F5</b> heavily used configuration</li><li><b>F6</b> on-line data entry</li><li><b>F7</b> operational ease</li><li><b>F8</b> on-line update</li><li><b>F9</b> complex interface</li><li><b>F10</b> complex processing</li><li><b>F11</b> reusability</li><li><b>F12</b> installation ease</li><li><b>F13</b> multiple sites</li><li><b>F14</b> facilitate change</li></ol></div>
+  </div>
+</section>
+<section data-title="Worked example: a spelling checker">
+<figure><div class="fig-scroll"><svg viewBox="0 0 600 300" role="img" aria-label="Spelling checker with its five groups of function point items"><g stroke="var(--ink)" stroke-width="1.6" fill="none"><path d="M204 50 L232 124"/><path d="M396 50 L368 124"/><path d="M204 240 L232 152"/><path d="M396 240 L368 152"/><path d="M300 226 V160"/></g><rect x="8" y="14" width="196" height="54" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="31" font-size="12" font-weight="700">A · External inputs (2)</text><text x="18" y="48" font-size="11.5">document filename</text><text x="18" y="64" font-size="11.5">personal dictionary name</text><rect x="396" y="8" width="196" height="70" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="406" y="25" font-size="12" font-weight="700">B · External outputs (3)</text><text x="406" y="42" font-size="11.5">misspelled-word report</text><text x="406" y="58" font-size="11.5">words-processed message</text><text x="406" y="74" font-size="11.5">errors-so-far message</text><rect x="8" y="206" width="196" height="54" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="223" font-size="12" font-weight="700">C · External inquiries (2)</text><text x="18" y="240" font-size="11.5">words processed</text><text x="18" y="256" font-size="11.5">errors so far</text><rect x="396" y="206" width="196" height="54" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="406" y="223" font-size="12" font-weight="700">D · External files (2)</text><text x="406" y="240" font-size="11.5">document file</text><text x="406" y="256" font-size="11.5">personal dictionary</text><rect x="222" y="226" width="156" height="38" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="232" y="243" font-size="12" font-weight="700">E · Internal file (1)</text><text x="232" y="260" font-size="11.5">dictionary</text><rect x="232" y="112" width="136" height="48" rx="10" fill="var(--ink)"/><text x="300" y="141" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--inv)">Spelling checker</text></svg></div><figcaption>A = 2 inputs, B = 3 outputs, C = 2 inquiries, D = 2 external files, E = 1 internal file.</figcaption></figure>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Calculation</th><th class="c">Result</th></tr></thead><tbody>
+    <tr><td>UFC, every item average</td><td>4A + 5B + 4C + 10D + 7E = 4·2 + 5·3 + 4·2 + 10·2 + 7·1</td><td class="c"><b>58</b></td></tr>
+    <tr><td>UFC, dictionary and misspelled-word report complex</td><td>4·2 + (5·2 + 7·1) + 4·2 + 10·2 + 10·1</td><td class="c"><b>63</b></td></tr>
+    <tr><td>TCF</td><td>F3, F5, F9, F11, F12, F13 = 0; F1, F2, F6, F7, F8, F14 = 3; F4, F10 = 5 → ΣF = 18 + 10 = 28 → 0.65 + 0.28</td><td class="c"><b>0.93</b></td></tr>
+    <tr><td>FP</td><td>63 × 0.93 = 58.59</td><td class="c"><b>59</b></td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Try it" class="no-print">
+<div class="lab" data-widget="fp"></div><p class="mono">Change the counts or open the factors. The presets reproduce the worked example and practice Q17.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p>Only the items named as complex change weight: the report is <b>one of the three outputs</b>, so outputs = 5·2 + 7·1, not 7·3. The dictionary is the <b>internal</b> file (7 → 10).</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q17</span><span class="tag">function points</span>
+    <p>A system has 4 average inputs, 6 outputs (2 complex, 4 average), 3 simple inquiries, 1 average external file and 2 average internal files. All 14 technical factors are 3, except performance = 5 and multiple sites = 0. Compute UFC, TCF and FP.</p>
+    <details><summary>Answer</summary><div class="ans"><p>UFC = 4·4 + (2·7 + 4·5) + 3·3 + 1·10 + 2·7 = 16 + 34 + 9 + 10 + 14 = 83.<br>ΣF = 12·3 + 5 + 0 = 41 → TCF = 0.65 + 0.41 = 1.06.<br>FP = 83 × 1.06 = 87.98.</p><p class="final">FP ≈ 88</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q18</span><span class="tag">quick fire</span>
+    <p>(a) The range of TCF? (b) Which ΣF gives TCF = 1? (c) TCF when every factor is average? (d) Modules M1 = 120 and M2 = 80 share 20 elements. Size of M1 ∪ M2? (e) Why can size alone not measure effort? (f) Is length of two disjoint modules the sum?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 0.65–1.35 · (b) 35 · (c) 0.65 + 0.42 = 1.07 · (d) 120 + 80 − 20 = 180 · (e) it ignores redundancy and complexity · (f) no, length is the maximum; size is the sum.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "What is the range of TCF?", "o": ["0 to 1", "0.65 to 1.35", "0.35 to 1.65"], "a": 1, "w": "0.65 + 0.01 × (0 to 70)."}, {"q": "A system has 3 average external inputs and nothing else, all factors 0. FP = ?", "o": ["12 × 0.65 = 7.8", "12", "9 × 0.65 = 5.85"], "a": 0, "w": "UFC = 3 × 4 = 12; TCF = 0.65; FP = 7.8."}, {"q": "How many varieties does UFC sum over?", "o": ["5", "14", "15"], "a": 2, "w": "5 item types × 3 complexity levels = 15."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>A. J. Albrecht, “Measuring application development productivity”, 1979.</li><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 8.</li></ul>
+</section>

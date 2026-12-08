@@ -1,0 +1,132 @@
+<!--meta {"lede": "A <b>code smell</b> is a surface sign of a deeper design problem. <b>Refactoring</b> removes it by changing the internal structure without changing what the program does.", "read": 8, "level": 1, "source": "Fowler · refactoring.guru", "ghost": "{ }"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Smells lower code quality and are a sign of technical debt.</span></li><li><span>Refactoring improves design, makes code easier to understand, and helps find bugs.</span></li><li><span>Getting the design right the first time is very hard, so refactoring is normal work.</span></li></ul>
+</section>
+<section data-title="Smells, technical debt and refactoring">
+<div class="two">
+    <div>
+      <h4>Code smells</h4>
+      <p>Not bugs. Violations of design fundamentals that lower code quality. Fowler: “a <b>surface indication</b> that usually corresponds to a <b>deeper problem</b>.” Smells can indicate <b>technical debt</b>.</p>
+      <h4>Technical debt</h4>
+      <p>The cost of extra work caused by choosing a quick, easy solution now instead of a better one that takes longer. Example: skipping tests speeds you up now, but slows you every day until you pay the debt by writing the tests.</p>
+      <p><b>Causes:</b> business pressure · not understanding the consequences of debt · delayed refactoring (new code keeps depending on obsolete parts, so more must be reworked later).</p>
+    </div>
+    <div>
+      <h4>What is refactoring?</h4>
+      <ul>
+        <li>Kent Beck: a change that leaves <b>behaviour unchanged</b> but improves a non-functional quality (simplicity, flexibility, understandability).</li>
+        <li>Fowler: changing a system so it <b>does not alter external behaviour</b> but <b>improves internal structure</b>.</li>
+        <li>Fowler: a disciplined way to clean up code that minimises the chance of introducing bugs.</li>
+        <li>Fits agile well, but can and should be used with other processes too.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section data-title="The common smells">
+<div class="smells">
+    <div class="smell">
+      <h4>Duplicated code</h4><p>Same or very similar code in many places. Believed to be the <b>worst</b> smell: a bug fix may not reach every copy; code is bigger than needed. Root cause: missing inheritance or delegation.</p><p class="fix">→ Extract Method</p>
+    </div>
+    <div class="smell">
+      <h4>Long method</h4><p>Too many lines. Over 20 is usually bad, under 10 usually good, no hard rule. Longer = harder to understand, change, reuse. Root cause: missing inheritance or delegation.</p><p class="fix">→ Extract Method</p>
+    </div>
+    <div class="smell">
+      <h4>Long parameter list</h4><p>Too many parameters. Pass enough so the method can get what it needs, not everything (an object is missing).</p><p class="fix">→ Introduce Parameter Object · Preserve Whole Object</p>
+    </div>
+    <div class="smell">
+      <h4>Large class</h4><p>Does too much: many attributes, many methods. Abstraction fault (more than one concern, or methods that belong elsewhere). Often comes with duplicated code.</p><p class="fix">→ Extract Class · Move Method</p>
+    </div>
+    <div class="smell">
+      <h4>Shotgun surgery</h4><p>One small change forces many small changes in many classes. Opposite of divergent change.</p><p class="fix">→ Move Method / Move Field · Inline Class</p>
+    </div>
+    <div class="smell">
+      <h4>Feature envy</h4><p>A method uses mostly another class’s data and methods. It was put in the wrong class: data and the actions on it should live together.</p><p class="fix">→ Move Method (to the class it uses most)</p>
+    </div>
+    <div class="smell">
+      <h4>Data class</h4><p>Only fields with getters and setters, nothing else. A data holder. Other classes usually have feature-envy methods that should move here.</p><p class="fix">→ Move Method (move behaviour in)</p>
+    </div>
+    <div class="smell">
+      <h4>Lazy class</h4><p>A class that does too little to justify existing.</p><p class="fix">→ Inline Class · Collapse Hierarchy</p>
+    </div>
+  </div>
+</section>
+<section data-title="Wear one hat at a time">
+<div class="two">
+    
+    <div>
+      <ul>
+        <li><b>Coding</b>: add new capabilities.</li>
+        <li><b>Testing</b>: perform testing, add test cases.</li>
+        <li><b>Refactoring</b>: restructure code. Adds <b>no</b> new features, adds <b>no</b> tests (may modify some).</li>
+      </ul>
+      <div class="tip"><p>Swap hats often, but wear only <b>one</b> at a time.</p></div>
+    </div>
+  </div>
+
+
+  <div class="two">
+    <div>
+      <h4>Why refactor?</h4>
+      <ul>
+        <li>Improve design → easier to change.</li>
+        <li>Easier to understand (“write for people, not the compiler”).</li>
+        <li>Help find bugs (refactor while debugging).</li>
+        <li>Clean code.</li>
+      </ul>
+      <h4>Clean code is…</h4>
+      <ul><li>obvious to other programmers</li><li>free of duplication</li><li>passing all tests</li><li>minimal in classes and moving parts (less code = less maintenance, fewer bugs)</li></ul>
+      <p class="view">Fowler: “Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”</p>
+    </div>
+    <div>
+      <h4>Should we refactor?</h4>
+      <p>Yes. Getting the design right the first time is very hard, the original design is often inadequate, and requirements are often not understood.</p>
+      <h4>When to refactor</h4>
+      <ul><li>When <b>adding a feature</b></li><li>When <b>fixing a bug</b></li><li>During a <b>code review</b> (best in a pair with the author)</li></ul>
+      <p class="view">Ward Cunningham: “Unfinished refactoring is like going into debt.”</p>
+      <h4>When NOT to refactor</h4>
+      <ul><li>Close <b>deadlines</b></li><li>Prematurely <b>published interfaces</b></li><li><b>Unstable, rubbish</b> code</li></ul>
+    </div>
+  </div>
+</section>
+<section data-title="The refactoring process">
+<h4>Refactoring activities (Mens &amp; Tourwé)</h4>
+
+  <div class="flow">
+    <div>Identify where to refactor (code smells)</div>
+    <div>Decide which refactoring(s) to apply</div>
+    <div>Guarantee behaviour is preserved</div>
+    <div>Apply the refactoring(s)</div>
+    <div>Assess the effect on design quality</div>
+    <div>Keep other artifacts consistent (docs, design, tests)</div>
+  </div>
+
+  <p>Key to safe, predictable refactoring: go <b>step by step</b> and <b>run tests after each change</b>.</p>
+
+  <p><b>Creating your own refactoring:</b> consider a change → check it does not change external behaviour → break it into small steps (points where you can compile and test) → do it and note what you do → do it again and refine the notes → after 2–3 times you have a workable refactoring.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q47</span><span class="tag">smell → refactoring</span>
+    <p>Give the main refactoring for: (a) feature envy · (b) duplicated code in two sibling subclasses · (c) duplicate static methods in unrelated classes · (d) lazy class · (e) middle man · (f) message chains · (g) data clumps · (h) divergent change · (i) type embedded in name · (j) dead code · (k) refused bequest (worst case).</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Move Method · (b) Extract Method + Pull Up Method · (c) Move to a utility class · (d) Inline Class / Collapse Hierarchy · (e) Remove Middle Man · (f) Hide Delegate · (g) Extract Class, then Introduce Parameter Object / Preserve Whole Object · (h) Extract Class · (i) Rename Method · (j) Delete it · (k) Replace Inheritance with Delegation</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q48</span><span class="tag">refactoring changes metrics</span>
+    <p>Invoice has total() (uses only Invoice data) and report(), which calls customer.getName(), customer.getPhone() and Printer.print(). Customer has 2 getters. Assume nothing else links the classes. Compute WMC (unity) and CBO for Invoice, Customer, Printer <b>before</b> and <b>after</b> moving report() to Customer.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th></th><th>Before WMC / CBO</th><th>After WMC / CBO</th></tr></thead><tbody>
+      <tr><td>Invoice</td><td>2 / 2 {Customer, Printer}</td><td>1 / 0</td></tr>
+      <tr><td>Customer</td><td>2 / 1 {Invoice}</td><td>3 / 1 {Printer}</td></tr>
+      <tr><td>Printer</td><td>1 / 1 {Invoice}</td><td>1 / 1 {Customer}</td></tr></tbody></table></div>
+      <p>(Printer has print(), so WMC = 1.) report() had feature envy; Move Method put it with its data and cut Invoice’s coupling.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q49</span><span class="tag">lists</span>
+    <p>(a) Four advantages of model-based refactoring. (b) Five obstacles to refactoring. (c) The three moments to refactor.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) eases visualization · increases efficiency · language independence · reduces complexity.<br>(b) complexity · risk of introducing errors · cultural issues · performance · time pressure.<br>(c) adding a feature · fixing a bug · code review.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A method mostly uses another class&#39;s data. Which refactoring?", "o": ["Extract Class", "Move Method", "Inline Method"], "a": 1, "w": "Feature envy → Move Method to the class it uses most."}, {"q": "Which is a good moment to refactor?", "o": ["Close to a deadline", "When adding a feature", "On unstable, rubbish code"], "a": 1, "w": "Refactor when adding a feature, fixing a bug, or in code review."}, {"q": "While wearing the refactoring hat, you…", "o": ["add features", "add tests", "restructure code only"], "a": 2, "w": "Refactoring adds no features and no tests (it may modify some)."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>M. Fowler, <i>Refactoring: Improving the Design of Existing Code</i>, 1999 and 2018.</li><li>T. Mens and T. Tourwé, “A survey of software refactoring”, IEEE TSE, 2004.</li><li>refactoring.guru.</li></ul>
+</section>

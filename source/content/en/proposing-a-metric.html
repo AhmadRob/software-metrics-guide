@@ -1,0 +1,41 @@
+<!--meta {"lede": "Designing a new metric follows <b>seven steps</b>, from a one-line objective to how the result is reported. Li's object-oriented metrics show each step in action.", "read": 5, "level": 2, "source": "Westfall · Li, 1998", "ghost": "7"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>A metric without a clear objective, entity and counting rule gets applied differently by every person.</span></li><li><span>Writing the counting criteria first prevents ambiguous metrics like the original DIT.</span></li><li><span>Measuring changes behaviour, so the human side matters as much as the formula.</span></li></ul>
+</section>
+<section data-title="Seven steps to design a metric (Westfall)">
+<div class="flow">
+    <div><b>Objective</b>: To [understand / evaluate / control / predict] the [attribute] of the [entity] in order to [goal]</div>
+    <div><b>Define entity and attribute</b>, and what the unit means, so everyone applies them the same way</div>
+    <div><b>Model</b>: how the value is obtained; primitives measured directly, complex metrics combine them; keep it practical</div>
+    <div><b>Counting criteria</b> per primitive: inclusion and exclusion rules, timing, repeated observations</div>
+    <div><b>Decide what is good</b>: direction, baseline or target, from customer needs and own data</div>
+    <div><b>Reporting</b>: format (table, trend, comparison), timing, delivery, audience, control value</div>
+    <div><b>Qualifiers</b>: extra views (product, release, package, class type)</div>
+  </div>
+</section>
+<section data-title="Li's metrics, step by step">
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>How Li's OO metrics illustrate it</th></tr></thead><tbody>
+    <tr><td>Objective</td><td>DIT uses path length although its rationale is about the ancestors that may influence a class → <b>NAC</b>. “To evaluate inheritance exposure of a class in order to understand potential influence from its ancestors.”</td></tr>
+    <tr><td>Definitions</td><td>The entity is a class. NAC counts all ancestors, NDC all descendants (NOC only direct children). Unit of both: class.</td></tr>
+    <tr><td>Model</td><td>WMC means two things → <b>NLM</b> (local interface size) and <b>CMC</b> (sum of complexities of all local methods, including those not visible outside).</td></tr>
+    <tr><td>Counting</td><td>NAC counts every distinct reachable ancestor, including indirect ones · <b>NLM counts local methods accessible from outside the class</b> · CTA counts distinct classes used as attribute types · CTM counts distinct outgoing messages, excluding messages to locally created objects.</td></tr>
+    <tr><td>What is good</td><td>Li gave no normal values or targets. Published norms can mislead when counting rules differ.</td></tr>
+    <tr><td>Reporting · qualifiers</td><td>e.g. a monthly NAC distribution per release · views by product, release, package, class type.</td></tr>
+    <tr><td>Validation</td><td>Li found ambiguities in existing metrics, documented definition, unit, rationale and instrumentation for each new metric, and used Kitchenham et al.'s framework.</td></tr>
+  </tbody></table></div>
+</section>
+<section data-title="Human factors">
+<div class="tip"><p><b>Human factors:</b> measuring changes behaviour. Measure products and processes, not individual productivity. Never use a metric as punishment, or ignore its evidence. Balance cost, quality and schedule with several measures. Give the team regular feedback and involve them in defining and interpreting.</p></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q60</span><span class="tag">propose a metric</span>
+    <p>Write Westfall's objective statement for NAC, and the hypotheses to validate NAC against fault-proneness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>To <b>evaluate</b> the <b>inheritance exposure</b> of a <b>class</b> in order to <b>understand potential influence from its ancestors</b>.<br><b>H0</b>: NAC is not correlated with the number of faults in a class. <b>H1</b>: NAC is correlated with the number of faults in a class.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Westfall&#39;s objective template starts with…", "o": ["To [evaluate] the [attribute] of the [entity] in order to [goal]", "Analyze [object] for the purpose of…", "H0: there is no relationship"], "a": 0, "w": "That is the objective step; the GQM template is different."}, {"q": "Which step defines inclusion and exclusion rules?", "o": ["Model", "Counting criteria", "Reporting"], "a": 1, "w": "Counting criteria say exactly what is counted."}, {"q": "A good use of a metric is to…", "o": ["rank individual developers", "punish late teams", "give the team regular feedback"], "a": 2, "w": "Measure products and processes, not people; never punish."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>L. Westfall, “12 steps to useful software metrics”, The Westfall Team, 2005.</li><li>W. Li, “Another metric suite for object-oriented programming”, JSS, 1998.</li></ul>
+</section>

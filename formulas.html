@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulas · Software Metrics: a study guide</title>
+<meta name="description" content="Every formula and counting rule in software metrics on one page.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html" aria-current=page>Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html" aria-current="page">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col">
+<div class="hero"><div class="ghost" aria-hidden="true">Σ</div><div class="crumb"><span class="mono">Formulas</span></div><h1>Every formula on one page</h1><p class="lede">The formula wall: every formula and counting rule in the guide. <b>m</b> = methods, <b>a</b> = attributes (instance variables), <b>p(Aᵢ)</b> = number of methods that use attribute Aᵢ.</p></div>
+<p><a class="chip red" href="Software-Metrics-Cheat-Sheet.pdf">Download the 4-page cheat sheet ↓</a></p><section class="blk reveal" id="object-oriented-package-and-theory-formulas"><div class="sh"><h2>Object-oriented, package and theory formulas</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Metric</th><th>Rule / formula</th><th>Good when</th></tr></thead>
+    <tbody>
+      <tr><td><b>WMC</b> (C&amp;K)</td><td>Σ cᵢ over local methods. All cᵢ = 1 → WMC = n (number of methods)</td><td class="no">low</td></tr>
+      <tr><td><b>DIT</b> (C&amp;K)</td><td>Depth from root (root = 0). Multiple inheritance → <b>max</b> path to root</td><td>trade-off</td></tr>
+      <tr><td><b>NOC</b> (C&amp;K)</td><td>Number of <b>immediate</b> subclasses</td><td>trade-off</td></tr>
+      <tr><td><b>CBO</b> (C&amp;K)</td><td>|set of classes this class uses ∪ classes that use it|, each counted once</td><td class="no">low</td></tr>
+      <tr><td><b>RFC</b> (C&amp;K)</td><td>|M ∪ R| = own methods + distinct methods they call</td><td class="no">low</td></tr>
+      <tr><td><b>LCOM1</b></td><td>Number of method pairs that share <b>no</b> attribute (|P|)</td><td class="no">low</td></tr>
+      <tr><td><b>LCOM / LCOM2</b> (C&amp;K)</td><td>|P| − |Q| if |P| &gt; |Q|, else 0 &nbsp;(P = pairs sharing nothing, Q = pairs sharing ≥ 1)</td><td class="no">low</td></tr>
+      <tr><td><b>LCOM3</b> (Li &amp; Henry)</td><td># connected components. Edge = 2 methods share an attribute</td><td class="no">low (1 is best)</td></tr>
+      <tr><td><b>LCOM4</b> (Hitz &amp; Montazeri)</td><td># components. Edge = share an attribute <b>or</b> one calls the other</td><td class="no">low (1 is best)</td></tr>
+      <tr><td><b>LCOM5</b> (Henderson-Sellers)</td><td>(m − Σp(Aᵢ)/a) / (m − 1)</td><td class="no">low</td></tr>
+      <tr><td><b>Coh</b> (Briand)</td><td>Σp(Aᵢ) / (m · a)</td><td class="yes">high</td></tr>
+      <tr><td><b>TCC</b> (Bieman &amp; Kang)</td><td>directly connected pairs / total pairs. Total = m(m−1)/2</td><td class="yes">high</td></tr>
+      <tr><td><b>LCC</b> (Bieman &amp; Kang)</td><td>(directly + indirectly connected pairs) / total pairs</td><td class="yes">high</td></tr>
+      <tr><td><b>CC</b> (Bonja &amp; Kidanmariam)</td><td>Σ Sim(mᵢ,mⱼ) / total pairs, Sim = |Iᵢ ∩ Iⱼ| / |Iᵢ ∪ Iⱼ|</td><td class="yes">high</td></tr>
+      <tr><td><b>NAC</b> (Li)</td><td>Number of <b>all</b> ancestor classes</td><td>—</td></tr>
+      <tr><td><b>NDC</b> (Li)</td><td>Number of <b>all</b> descendant classes</td><td>—</td></tr>
+      <tr><td><b>NLM</b> (Li)</td><td>Number of local methods accessible from outside the class (unit: method)</td><td>—</td></tr>
+      <tr><td><b>CMC</b> (Li)</td><td>Σ internal complexity of local methods (unit = complexity unit)</td><td>—</td></tr>
+      <tr><td><b>CTA</b> = DAC (Li)</td><td># classes used as types in the class's <b>attribute declarations</b></td><td class="no">low</td></tr>
+      <tr><td><b>CTM</b> = MPC (Li)</td><td># <b>different</b> messages sent to other classes (ignore objects created locally)</td><td class="no">low</td></tr>
+      <tr><td><b>Package cohesion</b></td><td>actual class couplings / n(n−1), n = classes in package. Range 0–1</td><td class="yes">high</td></tr>
+      <tr><td><b>Ca</b> (afferent, fan-in)</td><td># classes <b>outside</b> that depend on classes inside</td><td>—</td></tr>
+      <tr><td><b>Ce</b> (efferent, fan-out)</td><td># classes <b>inside</b> that depend on classes outside</td><td>—</td></tr>
+      <tr><td><b>Instability I</b></td><td>Ce / (Ca + Ce). 0 = completely stable, 1 = completely unstable</td><td>—</td></tr>
+      <tr><td><b>McCabe V(G)</b></td><td>e − n + 2 = d + 1 (d = decisions)</td><td class="no">low</td></tr>
+      <tr><td><b>Scales</b></td><td>Nominal 1-1 · Ordinal monotonic ↑ · Interval M′ = aM + b (a &gt; 0) · Ratio M′ = aM (a &gt; 0) · Absolute M′ = M</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>Direction memory hook:</b> anything named <b>“Lack of …”</b> (LCOM*) is bad when high. Coh, TCC, LCC, CC are cohesion, so high is good. Always <b>LCC ≥ TCC</b>.</div></section><section class="blk reveal" id="stability-complexity-size-testing-and-quality"><div class="sh"><h2>Stability, complexity, size, testing and quality</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Metric</th><th>Rule / formula</th><th>Good when</th></tr></thead>
+    <tbody>
+      <tr><td><b>Stab</b> per property</td><td>number unchanged / maximum possible change (max taken from version i; additions ignored)</td><td class="yes">high</td></tr>
+      <tr><td><b>Class stability</b> (CSM)</td><td>sum of the 8 property stabilities / 8</td><td class="yes">high (0–1)</td></tr>
+      <tr><td><b>Cyclomatic V(g)</b></td><td>e − n + 2 = bd + 1 = linearly independent paths = min. tests</td><td class="no">low (≤ 10)</td></tr>
+      <tr><td><b>LOC</b></td><td>NCLOC + CLOC (blank lines in neither). Comment density = CLOC / LOC</td><td>—</td></tr>
+      <tr><td><b>Size additivity</b></td><td>size(M1 ∪ M2) = size(M1) + size(M2) − size(M1 ∩ M2)</td><td>—</td></tr>
+      <tr><td><b>UFC</b></td><td>Σ (items × weight). Weights S/A/C: input 3/4/6 · output 4/5/7 · inquiry 3/4/6 · ext. file 7/10/15 · int. file 5/7/10</td><td>—</td></tr>
+      <tr><td><b>TCF</b></td><td>0.65 + 0.01 Σ F<sub>i</sub>, 14 factors rated 0–5 → range 0.65–1.35</td><td>—</td></tr>
+      <tr><td><b>FP</b></td><td>UFC × TCF</td><td>—</td></tr>
+      <tr><td><b>Test cases N</b></td><td>min( time × staff / time per test , budget / cost per test )</td><td>—</td></tr>
+      <tr><td><b>Coverage</b></td><td>statement S<sub>t</sub>/S<sub>p</sub> · branch n<sub>bt</sub>/n<sub>b</sub> · component · GUI (tested / total × 100%)</td><td class="yes">high</td></tr>
+      <tr><td><b>Test rates</b></td><td>pass, fail, pending = count / total test cases</td><td>—</td></tr>
+      <tr><td><b>Recall · Precision</b></td><td>true found / all true · true found / all reported</td><td class="yes">high</td></tr>
+      <tr><td><b>McCall completeness</b></td><td>(yes<sub>R</sub>/6 + yes<sub>D</sub>/8 + yes<sub>I</sub>/8) / 3; correctness = (completeness + traceability + consistency) / 3</td><td class="yes">high</td></tr>
+      <tr><td><b>Defect density</b></td><td>known defects / product size (not a rate: a rate is per unit of time)</td><td class="no">low</td></tr>
+      <tr><td><b>Structure: disjoint modules</b></td><td>complexity = <b>sum</b> · length = <b>max</b> · coupling = sum · cohesion ≤ max</td><td>—</td></tr>
+    </tbody>
+  </table></div></section><section class="blk reveal" id="where-each-formula-is-explained"><div class="sh"><h2>Where each formula is explained</h2></div><div class="toolbar"><a class="chip" href="what-is-measurement.html">What measurement is</a><a class="chip" href="measurement-theory.html">Representation and models</a><a class="chip" href="scales.html">Scales and meaningfulness</a><a class="chip" href="gqm.html">Classifying measures and GQM</a><a class="chip" href="empirical-studies.html">Empirical studies</a><a class="chip" href="size.html">Size and lines of code</a><a class="chip" href="function-points.html">Function points</a><a class="chip" href="structure.html">Structure</a><a class="chip" href="cyclomatic-complexity.html">Cyclomatic complexity</a><a class="chip" href="halstead-information-flow.html">Halstead, information flow and MI</a><a class="chip" href="wmc-inheritance.html">WMC and inheritance metrics</a><a class="chip" href="coupling.html">Coupling metrics</a><a class="chip" href="cohesion.html">Cohesion metrics</a><a class="chip" href="package-metrics.html">Package metrics</a><a class="chip" href="class-stability.html">Class stability</a><a class="chip" href="quality-models.html">Quality models and ISO 25010</a><a class="chip" href="defects-usability-maintainability.html">Defects, usability and maintainability</a><a class="chip" href="test-metrics.html">Test metrics</a><a class="chip" href="code-smells.html">Code smells and refactoring</a><a class="chip" href="refactorings.html">Refactoring catalogue</a><a class="chip" href="detecting-smells.html">Detecting smells with metrics</a><a class="chip" href="validating-metrics.html">Validating a metric</a><a class="chip" href="proposing-a-metric.html">Proposing a metric</a><a class="chip" href="data-collection.html">Data collection</a><a class="chip" href="metrics-and-llms.html">Metrics and LLMs</a></div></section><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#object-oriented-package-and-theory-formulas">Object-oriented, package and theory formulas</a><a href="#stability-complexity-size-testing-and-quality">Stability, complexity, size, testing and quality</a><a href="#where-each-formula-is-explained">Where each formula is explained</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

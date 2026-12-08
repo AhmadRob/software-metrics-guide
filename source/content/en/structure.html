@@ -1,0 +1,35 @@
+<!--meta {"lede": "Structure is how the parts of a product connect: its <b>control flow</b> and its <b>data flow</b>. Any measure of complexity, length, coupling or cohesion must obey a few basic properties.", "read": 5, "level": 2, "source": "Internal product attributes", "ghost": "⊕"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>A large module is assumed to take longer to build, but experience shows structure also drives effort.</span></li><li><span>Structure explains why it is hard to turn a design into code, or to test a product.</span></li><li><span>Early structural measures help predict external attributes later.</span></li></ul>
+</section>
+<section data-title="Control flow and data flow">
+<p>Structure is linked to quality. The structure of requirements, design and code explains why it can be hard to convert one product into another (design → code), to test a product, and to predict external attributes from early internal measures. A large module is assumed to take longer to specify, design, code and test, but experience shows that is not always true: <b>structure</b> also drives development and maintenance effort.</p>
+
+  <div class="two">
+    <div class="f-card"><div class="name">Control flow structure</div><p>The order in which instructions run: the iterative and looping nature of programs. It shows that one instruction may run many times, while <b>size counts it only once</b>.</p></div>
+    <div class="f-card"><div class="name">Data flow structure</div><p>Follows the trail of a data item as the program creates or handles it. Transactions on data are often more complex than the instructions that implement them; data flow measures show how data behaves as it interacts with the program.</p></div>
+  </div>
+</section>
+<section data-title="Properties every structural measure must satisfy">
+<div class="tbl-wrap"><table><thead><tr><th>Property</th><th>Complexity</th><th>Length</th><th>Coupling</th><th>Cohesion</th></tr></thead><tbody>
+    <tr><td>Nonnegativity</td><td>never negative</td><td>never negative</td><td>never negative</td><td>normalized between <b>0 and 1</b></td></tr>
+    <tr><td>Null value</td><td>no links → 0</td><td>no links → 0</td><td>no links to outside elements → 0</td><td>no links between elements → 0</td></tr>
+    <tr><td>Adding links</td><td>symmetry: does not depend on how links are represented</td><td>between <b>connected</b> elements: does not increase · between <b>non-connected</b> elements: does not decrease</td><td>monotonicity: adding inter-module links does not decrease coupling</td><td>monotonicity: adding links inside a module does not decrease cohesion</td></tr>
+    <tr><td>Combining modules</td><td>module monotonicity: system ≥ sum of any two modules with no relationships in common</td><td>—</td><td>merging: new coupling ≤ sum of the two</td><td>merging unrelated modules: new cohesion ≤ the greater of the two</td></tr>
+    <tr><td>Disjoint modules</td><td>system = <b>sum</b> of the modules</td><td>system = <b>maximum</b> of the modules</td><td>merging disjoint, unlinked modules: coupling = <b>sum</b></td><td>—</td></tr>
+  </tbody></table></div>
+
+  <div class="tip"><p><b>Length vs size:</b> length of disjoint modules is the <b>maximum</b>, not the sum. Height is a length attribute of a person; mass is a size attribute. Examples of length: maximum depth of a tree, maximum nesting depth of a program.</p></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q19</span><span class="tag">structure properties</span>
+    <p>(a) Disjoint modules with complexity 7 and 5: system complexity? (b) Their lengths are 7 and 5: system length? (c) Merging modules with coupling 4 and 6: what can you say? (d) Merging unrelated modules with cohesion 0.6 and 0.4? (e) Which property says cohesion must be in [0, 1]?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 12 (sum) · (b) 7 (max) · (c) new coupling ≤ 10 (= 10 if disjoint and unlinked) · (d) ≤ 0.6 · (e) nonnegativity and normalization.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Two disjoint modules have length 7 and 5. System length?", "o": ["12", "7", "5"], "a": 1, "w": "Length of disjoint modules is the maximum."}, {"q": "Two disjoint modules have complexity 7 and 5. System complexity?", "o": ["12", "7", "35"], "a": 0, "w": "Complexity of disjoint modules is the sum."}, {"q": "Cohesion values must be…", "o": ["any non-negative number", "between 0 and 1", "an integer"], "a": 1, "w": "Cohesion is normalized between 0 and 1."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 9.</li><li>L. Briand, S. Morasca and V. Basili, IEEE TSE, 1996.</li></ul>
+</section>

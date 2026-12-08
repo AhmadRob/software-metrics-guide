@@ -1,0 +1,379 @@
+<!--meta {"title":"Practice","desc":"Every worked problem in the guide with full answers, plus a random mixed quiz.","numbered":false,"toc":true} -->
+<div class="hero"><div class="crumb"><span class="mono">Practice</span></div><h1>Practice</h1><p class="lede">Every worked problem in the guide, in order, with full answers. Try each one first, then open the answer. Or take a random mixed quiz.</p></div>
+<section data-title="Test me: a random mixed quiz" id="test-me"><div class="lab" data-widget="testme"></div></section>
+<section data-title="Foundations" data-kind="practice"><p class="mono">Part 1</p>
+<h3><a href="{{BASE}}what-is-measurement.html">What measurement is</a></h3><div class="q"><span class="qn">Q1</span><span class="tag">entity or attribute</span>
+    <p>Class · size · complexity · car · number of wheels · testing phase · elapsed time.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Entity · attribute · attribute · entity · attribute · entity (event) · attribute</p></div></details>
+  </div>
+<h3><a href="{{BASE}}measurement-theory.html">Representation and models</a></h3><div class="q"><span class="qn">Q2</span><span class="tag">representation condition</span>
+    <p>Empirical facts: A is much taller than C; B is not much taller than C; A is not much taller than B. Rule: much taller ⇔ M(x) &gt; M(y) + 15. Check mapping 1: A 80, B 70, C 60. Mapping 2: A 80, B 70, C 50.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Mapping 1: 80 &gt; 75 ✓ · 70 &gt; 75 false ✓ · 80 &gt; 85 false ✓ → <b>valid</b>.<br>Mapping 2: B vs C: 70 &gt; 65 is true, but B is <b>not</b> much taller than C → <b>violates</b> the condition.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q3</span><span class="tag">McCabe · direct/indirect</span>
+<pre><span class="k">if</span> (a) { ... }
+<span class="k">while</span> (b) {
+  <span class="k">if</span> (c) { ... }
+}</pre>
+    <p>(a) V(G) of this code? (b) A flow graph has 11 edges and 9 nodes; V(G)? (c) Direct or indirect: test effectiveness ratio, number of defects found, system spoilage, months worked, requirements stability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) d = 3 → V(G) = <b>4</b>. (b) 11 − 9 + 2 = <b>4</b>. (c) indirect · direct · indirect · direct · indirect.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}scales.html">Scales and meaningfulness</a></h3><div class="q"><span class="qn">Q4</span><span class="tag">scale type</span>
+    <p>Classify: (a) defect type (spec/design/code) · (b) failure severity ranking · (c) start date of an activity · (d) LOC · (e) number of testers on the project · (f) temperature in °C · (g) temperature in Kelvin · (h) response time in ms · (i) programming language name.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) nominal · (b) ordinal · (c) interval · (d) ratio · (e) absolute · (f) interval · (g) ratio · (h) ratio · (i) nominal</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q5</span><span class="tag">admissible transformations</span>
+    <p>(a) Ordinal M = 1,2,3,4 (low, medium, high, critical). Valid? M1 = 2,4,6,8 · M2 = 1,5,6,100 · M3 = 1,3,3,4 · M4 = 4,3,2,1.<br>(b) Interval M = 10,20,30. Valid? N1 = 25,45,65 · N2 = 10,40,90.<br>(c) Ratio M = 2,5,10. Valid? R1 = 6,15,30 · R2 = 3,6,11.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) M1 ✓, M2 ✓ (order kept) · M3 ✗ (merges two classes) · M4 ✗ (order reversed).<br>(b) N1 ✓ (a = 2, b = 5) · N2 ✗ (gaps 30 and 50).<br>(c) R1 ✓ (a = 3) · R2 ✗ (that is M + 1; ratios change: 5/2 ≠ 6/3).</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q6</span><span class="tag">meaningful?</span>
+    <p>(a) Module A has twice the LOC of module B. (b) Bug X is twice as severe as bug Y (severity 1–5). (c) It is 50% hotter today (30 °C) than yesterday (20 °C). (d) The temperature rise this week is double last week’s. (e) A year has 13 months.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) meaningful (ratio) · (b) not (ordinal) · (c) not (interval: in °F it is 86 vs 68) · (d) meaningful (differences on interval) · (e) meaningful but false</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q7</span><span class="tag">mean vs median</span>
+    <p>Scale: trivial 1, simple 2, moderate 3, complex 4, incomprehensible 5. Team A: simple, moderate, moderate, complex, complex. Team B: trivial, trivial, simple, moderate, incomprehensible. Compute mean and median. Then recode incomprehensible = 10 and recompute. Which statistic should you report?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Original: mean A = 16/5 = 3.2, mean B = 12/5 = 2.4 · median A = 3, median B = 2.<br>Recoded: mean A = 3.2, mean B = 17/5 = <b>3.4</b> → the means flip; medians stay 3 and 2.<br>Report the <b>median</b>: the scale is ordinal, so the mean is not meaningful.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}gqm.html">Classifying measures and GQM</a></h3><div class="q"><span class="qn">Q8</span><span class="tag">classify</span>
+    <p>Process, product or resource? Internal or external? (a) LOC of a module · (b) system reliability · (c) duration of testing · (d) programmer productivity · (e) team size · (f) number of tests executed · (g) usability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) product, internal · (b) product, external · (c) process, internal · (d) resource, external · (e) resource, internal · (f) process, internal · (g) product, external</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q9</span><span class="tag">goal template</span>
+    <p>“Analyze the code review process for the purpose of improving it with respect to defect detection from the point of view of the project manager in the context of a 10-developer web team.” Label each part.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Object = code review process · Purpose = improving · Quality focus = defect detection · Perspective = project manager · Context = 10-developer web team</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q10</span><span class="tag">CMMI</span>
+    <p>Which level? (a) quantitative objectives for quality guide project management · (b) success depends on heroics · (c) processes described in standards and procedures · (d) continual improvement from quantitative understanding · (e) projects planned, monitored and reviewed. How many process areas are in Level 2?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 4 · (b) 1 · (c) 3 · (d) 5 · (e) 2. Level 2 has <b>7 process areas, 15 goals</b>.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q11</span><span class="tag">maturity vs metrics</span>
+    <p>Question: “Is the set of requirements maintainable?” What do you measure at Level 1, 2 and 3?</p>
+    <details><summary>Answer</summary><div class="ans"><p>L1: number of requirements and changes (baseline). L2: + type of each requirement and changes per type. L3: + traceability to design, code, tests and the effect of each change.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}empirical-studies.html">Empirical studies</a></h3><div class="q"><span class="qn">Q12</span><span class="tag">pick the study type</span>
+    <p>(a) Your company finished its first agile project last year; you want to compare it with older projects. (b) You can control all variables and repeat the task cheaply with student groups. (c) A safety-critical system where manipulating variables is risky. (d) You cannot build the same project twice in different languages. (e) Study how experience affects productivity (cannot assign experience).</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) survey (or case study): retrospective · (b) controlled experiment · (c) case study · (d) case study (no replication) · (e) quasi-experiment</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q13</span><span class="tag">validity</span>
+    <p>Which threat? (a) 8 participants and the wrong statistical test · (b) quality measured as faults/KLOC, taken at different times for each group · (c) all subjects are undergraduate students · (d) participants were tested 3 times the same way, so improvement may come from practice.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) conclusion · (b) construct · (c) external · (d) internal</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q14</span><span class="tag">hypotheses</span>
+    <p>Make this testable and write H0, HA1, HA2: “Pair programming produces better code than solo programming.”</p>
+    <details><summary>Answer</summary><div class="ans"><p>Testable: pair-programmed code has fewer defects per KLOC than solo code.<br><b>H0</b>: no difference in defects/KLOC between pair and solo code.<br><b>HA1</b>: pair code has fewer defects/KLOC. <b>HA2</b>: solo code has fewer defects/KLOC.<br>Reject H0 only with strong evidence (e.g. p &lt; 0.05). Defects/KLOC is a surrogate for quality.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q15</span><span class="tag">quick fire</span>
+    <p>(a) Sample over or from the state variable in a case study? (b) Which study is “research in the large”? (c) Exploratory or explanatory: “Which of two testing methods finds more faults?” (d) NASA: when did Ada productivity beat FORTRAN? (e) What does an IRB check?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) from (pick the typical value) · (b) survey · (c) explanatory (quantitative) · (d) on the third use of Ada · (e) privacy protections for human subjects and that the study is likely to have impact</p></div></details>
+  </div></section>
+<section data-title="Measuring code and design" data-kind="practice"><p class="mono">Part 2</p>
+<h3><a href="{{BASE}}size.html">Size and lines of code</a></h3><div class="q"><span class="qn">Q16</span><span class="tag">LOC</span>
+    <p>A file has 400 physical lines: 60 blank and 90 comment lines. Compute NCLOC, CLOC, LOC and comment density.</p>
+    <details><summary>Answer</summary><div class="ans"><p>NCLOC = 400 − 60 − 90 = 250 · CLOC = 90 · LOC = NCLOC + CLOC = 340 · density = 90 / 340 = 0.265.</p><p class="final">26.5% comments</p><div class="trap"><p>Blank lines are in neither NCLOC nor CLOC, so LOC = 340, not 400.</p></div></div></details>
+  </div>
+<h3><a href="{{BASE}}function-points.html">Function points</a></h3><div class="q"><span class="qn">Q17</span><span class="tag">function points</span>
+    <p>A system has 4 average inputs, 6 outputs (2 complex, 4 average), 3 simple inquiries, 1 average external file and 2 average internal files. All 14 technical factors are 3, except performance = 5 and multiple sites = 0. Compute UFC, TCF and FP.</p>
+    <details><summary>Answer</summary><div class="ans"><p>UFC = 4·4 + (2·7 + 4·5) + 3·3 + 1·10 + 2·7 = 16 + 34 + 9 + 10 + 14 = 83.<br>ΣF = 12·3 + 5 + 0 = 41 → TCF = 0.65 + 0.41 = 1.06.<br>FP = 83 × 1.06 = 87.98.</p><p class="final">FP ≈ 88</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q18</span><span class="tag">quick fire</span>
+    <p>(a) The range of TCF? (b) Which ΣF gives TCF = 1? (c) TCF when every factor is average? (d) Modules M1 = 120 and M2 = 80 share 20 elements. Size of M1 ∪ M2? (e) Why can size alone not measure effort? (f) Is length of two disjoint modules the sum?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 0.65–1.35 · (b) 35 · (c) 0.65 + 0.42 = 1.07 · (d) 120 + 80 − 20 = 180 · (e) it ignores redundancy and complexity · (f) no, length is the maximum; size is the sum.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}structure.html">Structure</a></h3><div class="q"><span class="qn">Q19</span><span class="tag">structure properties</span>
+    <p>(a) Disjoint modules with complexity 7 and 5: system complexity? (b) Their lengths are 7 and 5: system length? (c) Merging modules with coupling 4 and 6: what can you say? (d) Merging unrelated modules with cohesion 0.6 and 0.4? (e) Which property says cohesion must be in [0, 1]?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 12 (sum) · (b) 7 (max) · (c) new coupling ≤ 10 (= 10 if disjoint and unlinked) · (d) ≤ 0.6 · (e) nonnegativity and normalization.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}cyclomatic-complexity.html">Cyclomatic complexity</a></h3><div class="q"><span class="qn">Q20</span><span class="tag">V(g) from a graph</span>
+    <p>Compute the cyclomatic complexity of this control graph in two ways.</p>
+    <figure><svg viewBox="0 0 210 285" role="img" aria-label="Practice flow graph with nodes 1 to 8" style="max-width:230px;display:block;margin:0 auto">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M100.0 33.0 L100.0 50.0" marker-end="url(#arr)"/><path d="M92.2 69.8 L68.5 93.5" marker-end="url(#arr)"/><path d="M107.8 69.8 L131.5 93.5" marker-end="url(#arr)"/><path d="M67.8 109.8 L91.5 133.5" marker-end="url(#arr)"/><path d="M132.2 109.8 L108.5 133.5" marker-end="url(#arr)"/><path d="M100.0 153.0 L100.0 170.0" marker-end="url(#arr)"/><path d="M100.0 193.0 L100.0 210.0" marker-end="url(#arr)"/><path d="M100.0 233.0 L100.0 250.0" marker-end="url(#arr)"/><path d="M111 182 H185 V62 H112" marker-end="url(#arr)"/><path d="M89 222 H22 V142 H88" marker-end="url(#arr)"/></g><circle cx="100" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="26" text-anchor="middle" font-size="10">1</text><circle cx="100" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="66" text-anchor="middle" font-size="10">2</text><circle cx="60" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="60" y="106" text-anchor="middle" font-size="10">3</text><circle cx="140" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="140" y="106" text-anchor="middle" font-size="10">4</text><circle cx="100" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="146" text-anchor="middle" font-size="10">5</text><circle cx="100" cy="182" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="186" text-anchor="middle" font-size="10">6</text><circle cx="100" cy="222" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="226" text-anchor="middle" font-size="10">7</text><circle cx="100" cy="262" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="266" text-anchor="middle" font-size="10">8</text></svg></figure>
+    <details><summary>Answer</summary><div class="ans"><p>n = 8, e = 10 (1→2, 2→3, 2→4, 3→5, 4→5, 5→6, 6→2, 6→7, 7→8, 7→5). V = 10 − 8 + 2 = 4. Decision nodes: 2, 6, 7 → 3 + 1 = 4.</p><p class="final">V(g) = 4</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q21</span><span class="tag">V(g) from code</span>
+<pre><span class="k">int</span> f(<span class="k">int</span> a[], <span class="k">int</span> n) {
+  <span class="k">int</span> s = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    <span class="k">if</span> (a[i] &gt; <span class="n">0</span>) s += a[i];
+    <span class="k">else if</span> (a[i] == <span class="n">-1</span>) <span class="k">break</span>;
+  }
+  <span class="k">while</span> (s &gt; <span class="n">1000</span>) s /= <span class="n">2</span>;
+  <span class="k">return</span> s;
+}</pre>
+    <p>Compute V(f), give its risk band and its bad fix probability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Binary decisions: for, if, else if, while = 4 → V = 5. Band 5–10: well-structured and stable, low risk. Bad fix probability (1–10): 5%.</p><p class="final">V(f) = 5</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q22</span><span class="tag">risk bands</span>
+    <p>Give the type, risk and (where listed) bad fix probability for CC = 3, 15, 25, 60.</p>
+    <details><summary>Answer</summary><div class="ans"><p>3: simple, low, 5% · 15: more complex, moderate · 25: complex, high risk, 20% (20–30 band) · 60: error-prone, untestable, very high risk, 40% (&gt; 50).</p></div></details>
+  </div>
+<h3><a href="{{BASE}}halstead-information-flow.html">Halstead, information flow and MI</a></h3><div class="q"><span class="qn">Q23</span><span class="tag">quick fire</span>
+    <p>(a) Split <code>x = y + 5;</code> into Halstead operands and operators. (b) What three things make up the Maintainability Index? (c) Name two signs of a procedure with high information flow. (d) How do defects grow with size?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Operands: x, y, 5. Operators: =, +, ; (b) LOC, Halstead's metrics, cyclomatic complexity. (c) Any two: more than one function, a choke point, excessive functional complexity, needs redesign or extensive testing (lack of cohesion). (d) Roughly linearly.</p></div></details>
+  </div></section>
+<section data-title="Object-oriented metrics" data-kind="practice"><p class="mono">Part 3</p>
+<h3><a href="{{BASE}}wmc-inheritance.html">WMC and inheritance metrics</a></h3><div class="q"><span class="qn">Q24</span><span class="tag">DIT · NOC · NAC · NDC</span>
+    <p>Compute all four metrics for every class.</p>
+    <figure><svg viewBox="0 0 330 240" role="img" aria-label="Vehicle tree">
+      <g fill="none" stroke="var(--ink)" stroke-width="1.8">
+        <path d="M120 80 V61 H270 V80"/><path d="M200 61 V44" marker-end="url(#tri)"/>
+        <path d="M45 145 V127 H201 V145"/><path d="M127 145 V127"/><path d="M120 127 V110" marker-end="url(#tri)"/>
+        <path d="M45 208 V174" marker-end="url(#tri)"/></g>
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="160" y="14" width="80" height="28"/><rect x="80" y="80" width="80" height="28"/><rect x="230" y="80" width="80" height="28"/><rect x="5" y="145" width="80" height="28"/><rect x="95" y="145" width="64" height="28"/><rect x="169" y="145" width="64" height="28"/><rect x="5" y="210" width="80" height="28"/></g>
+      <g font-size="12" text-anchor="middle"><text x="200" y="33">Vehicle</text><text x="120" y="99">Car</text><text x="270" y="99">Truck</text><text x="45" y="164">SportsCar</text><text x="127" y="164">Sedan</text><text x="201" y="164">Taxi</text><text x="45" y="229">RaceCar</text></g>
+    </svg></figure>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Class</th><th class="c">DIT</th><th class="c">NOC</th><th class="c">NAC</th><th class="c">NDC</th></tr></thead><tbody>
+      <tr><td>Vehicle</td><td class="c">0</td><td class="c">2</td><td class="c">0</td><td class="c">6</td></tr>
+      <tr><td>Car</td><td class="c">1</td><td class="c">3</td><td class="c">1</td><td class="c">4</td></tr>
+      <tr><td>Truck</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">0</td></tr>
+      <tr><td>SportsCar</td><td class="c">2</td><td class="c">1</td><td class="c">2</td><td class="c">1</td></tr>
+      <tr><td>Sedan, Taxi</td><td class="c">2</td><td class="c">0</td><td class="c">2</td><td class="c">0</td></tr>
+      <tr><td>RaceCar</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">0</td></tr></tbody></table></div>
+      <p>NDC(Vehicle) = Car, Truck, SportsCar, Sedan, Taxi, RaceCar = 6. In single inheritance, DIT = NAC always.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q25</span><span class="tag">multiple inheritance</span>
+    <p>P and Q are roots. R extends P. S extends both R and Q. Find DIT(S) and NAC(S). Which C&amp;K weakness does this show?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Paths from S to a root: S→R→P (length 2), S→Q (length 1). DIT = max = <b>2</b>. Ancestors = R, P, Q → <b>NAC = 3</b>.</p>
+      <p>DIT is ambiguous with multiple roots and misses ancestors (Q). NAC counts all classes that can affect S.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q26</span><span class="tag">WMC · NLM · CMC</span>
+    <p>A class has 4 methods with cyclomatic complexity 1, 3, 2, 4. Give WMC (weighted), WMC (unity weights), NLM, and CMC with units.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>WMC = 1 + 3 + 2 + 4 = <b>10</b>. With unity weights WMC = n = <b>4</b>. NLM = <b>4 methods</b>. CMC = <b>10 independent paths</b> (unit of McCabe).</p>
+      <p>Li’s point: WMC mixes these two meanings; NLM and CMC separate them.</p>
+    </div></details>
+  </div>
+<h3><a href="{{BASE}}coupling.html">Coupling metrics</a></h3><div class="q"><span class="qn">Q27</span><span class="tag">RFC</span>
+    <p>Class Shop has <code>checkout()</code>, <code>addItem()</code>, <code>total()</code>, <code>print()</code>.<br>
+    checkout() calls Cart.clear(), Payment.pay(), Shop.total() · addItem() calls Cart.add() · total() calls Cart.sum(), Tax.rate(), Cart.sum() · print() calls nothing. Find RFC.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>M = {checkout, addItem, total, print} → 4.</p>
+      <p>R = {Cart.clear, Payment.pay, Shop.total, Cart.add, Cart.sum, Tax.rate}. Shop.total is already in M; Cart.sum is called twice but counted once.</p>
+      <p>RS = M ∪ R = 4 + {Cart.clear, Payment.pay, Cart.add, Cart.sum, Tax.rate} → <span class="final">RFC = 9</span></p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q28</span><span class="tag">CBO</span>
+    <p>A calls B.m(). B reads C.x. C extends D. E calls A.f() and C.g(). B also calls A.h(). Find CBO of A, B, C, D, E.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Class</th><th>Coupled set</th><th class="c">CBO</th></tr></thead><tbody>
+      <tr><td>A</td><td>{B, E}</td><td class="c">2</td></tr><tr><td>B</td><td>{A, C}</td><td class="c">2</td></tr>
+      <tr><td>C</td><td>{B, D, E}</td><td class="c">3</td></tr><tr><td>D</td><td>{C}</td><td class="c">1</td></tr><tr><td>E</td><td>{A, C}</td><td class="c">2</td></tr></tbody></table></div>
+      <p>A↔B goes both ways but B counts once for A. Inheritance (C–D) counts as coupling.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q29</span><span class="tag">CTA · CTM</span>
+<pre><span class="k">class</span> Order {
+  Customer c;  Address a;  <span class="k">int</span> qty;
+  <span class="k">void</span> send() {
+    c.notify();  a.format();
+    Logger l = <span class="k">new</span> Logger();  l.log();
+    c.notify();
+  }
+}</pre>
+    <p>Find CTA(Order) and CTM(Order).</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>CTA: classes used as attribute types = Customer, Address (int is not a class) → <b>CTA = 2</b>.</p>
+      <p>CTM: different messages to other classes = c.notify(), a.format(). l.log() is excluded (Logger is a <b>local</b> object). notify() counts once → <b>CTM = 2</b>.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q30</span><span class="tag">ordering</span>
+    <p>(a) Order from strongest to weakest coupling: data, content, stamp, control, common. (b) Order from best to worst cohesion: temporal, communicational, functional, procedural, sequential.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) content → common → control → stamp → data.<br>(b) functional → communicational → sequential → procedural → temporal.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}cohesion.html">Cohesion metrics</a></h3><div class="q"><span class="qn">Q31</span><span class="tag">the full cohesion family</span>
+    <p>m1 uses {a1, a2}, m2 uses {a2, a3}, m3 uses {a4}, m4 uses {a4}, m5 uses {a5}. m3 calls m5.<br>Find LCOM1, LCOM2, LCOM3, LCOM4, LCOM5, Coh, TCC, LCC, CC.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>m = 5, a = 5, total pairs = 5·4/2 = 10.</p>
+      <ul>
+        <li>Sharing pairs Q = (m1,m2) via a2, (m3,m4) via a4 → |Q| = 2. |P| = 10 − 2 = 8. <b>LCOM1 = 8</b>, <b>LCOM2 = 8 − 2 = 6</b>.</li>
+        <li>LCOM3 components: {m1,m2}, {m3,m4}, {m5} → <b>3</b>.</li>
+        <li>LCOM4 adds the call m3–m5: {m1,m2}, {m3,m4,m5} → <b>2</b>.</li>
+        <li>p(a1)=1, p(a2)=2, p(a3)=1, p(a4)=2, p(a5)=1 → Σ = 7.<br><b>LCOM5</b> = (5 − 7/5) / (5 − 1) = 3.6 / 4 = <b>0.9</b>. <b>Coh</b> = 7 / 25 = <b>0.28</b>.</li>
+        <li>TCC: m3 calls m5 so m3 → {a4, a5}. Direct pairs: (m1,m2), (m3,m4), (m3,m5) → <b>TCC = 3/10</b>.</li>
+        <li>LCC: m4 and m5 are linked through m3 → add (m4,m5) → <b>LCC = 4/10</b>.</li>
+        <li>CC (raw sets): Sim(m1,m2) = 1/3, Sim(m3,m4) = 1/1, all others 0 → Σ = 4/3 → <b>CC = (4/3)/10 = 2/15 ≈ 0.133</b>.</li>
+      </ul>
+      <p>Check with the calculator (“Practice Q31” button).</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q32</span><span class="tag">LCOM2 weakness</span>
+    <p>Class X: m1{a}, m2{a}, m3{b}. Class Y: m1{a,b}, m2{b,c}, m3{c,a}. Compute LCOM2 for both. What does this show?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>X: Q = {(m1,m2)} = 1, P = 2 → LCOM2 = <b>1</b>.</p>
+      <p>Y: every pair shares something → Q = 3, P = 0 → max(0 − 3, 0) = <b>0</b>.</p>
+      <p>Change X to m1{a}, m2{a,b}, m3{b}: Q = 2, P = 1 → max(−1, 0) = <b>0</b> as well. So classes with different cohesion all get 0. LCOM2 does not discriminate well.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q33</span><span class="tag">match the metric</span>
+    <p>Name the metric: (a) counts all descendants · (b) graph components with call edges · (c) classes used as attribute types · (d) number of different messages sent out · (e) Σ similarity ÷ pairs · (f) immediate subclasses · (g) classes using this class’s attributes or methods, excluding inherited.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) NDC · (b) LCOM4 · (c) CTA / DAC · (d) CTM / MPC · (e) CC · (f) NOC · (g) CBO_IUB</p></div></details>
+  </div>
+<h3><a href="{{BASE}}package-metrics.html">Package metrics</a></h3><div class="q"><span class="qn">Q34</span><span class="tag">package cohesion</span>
+    <p>A package has 4 classes and 5 directed class couplings among them. Compute cohesion.</p>
+    <details><summary>Answer</summary><div class="ans"><p>5 / (4 × 3) = 5/12 ≈ <b>0.42</b></p></div></details>
+  </div>
+<div class="q"><span class="qn">Q35</span><span class="tag">instability from a diagram</span>
+    <figure><svg viewBox="0 0 360 222" role="img" aria-label="Packages P1 with x and y, P2 with z, P3 with w">
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--blue-soft)"><path d="M10 6h40v24h110v70H10z"/><path d="M230 6h40v24h80v70H230z"/><path d="M100 130h40v22h120v62H100z"/></g>
+      <g font-size="12" font-weight="700" text-anchor="middle"><text x="30" y="23">P1</text><text x="250" y="23">P2</text><text x="120" y="146">P3</text></g>
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="25" y="52" width="40" height="30"/><rect x="100" y="52" width="40" height="30"/><rect x="270" y="52" width="40" height="30"/><rect x="160" y="168" width="40" height="30"/></g>
+      <g font-size="15" text-anchor="middle"><text x="45" y="72">x</text><text x="120" y="72">y</text><text x="290" y="72">z</text><text x="180" y="188">w</text></g>
+      <g stroke="var(--ink)" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+        <path d="M45 52 V42 H290 V50"/><path d="M140 67 H268"/><path d="M120 82 V118 H180 V166"/><path d="M160 183 H45 V84"/></g>
+    </svg></figure>
+    <p>Arrows mean “depends on”: x→z, y→z, y→w, w→x. Find Ca, Ce, I for P1, P2, P3. Which package is most stable?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Package</th><th>Ca (outside classes pointing in)</th><th>Ce (inside classes pointing out)</th><th class="c">I</th></tr></thead><tbody>
+      <tr><td>P1</td><td>w → 1</td><td>x, y → 2</td><td class="c">2/3</td></tr>
+      <tr><td>P2</td><td>x, y → 2</td><td>0</td><td class="c">0</td></tr>
+      <tr><td>P3</td><td>y → 1</td><td>w → 1</td><td class="c">1/2</td></tr></tbody></table></div>
+      <p>y has two outgoing arrows but adds only <b>1</b> to Ce(P1). Most stable: <b>P2</b> (I = 0).</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q36</span><span class="tag">instability numbers</span>
+    <p>Core: 6 outside classes depend on it; 2 of its classes depend on outside classes. UI: nobody depends on it; 5 of its classes use outside classes. Compute I for both. Which one is harder to change?</p>
+    <details><summary>Answer</summary><div class="ans"><p>I(Core) = 2 / (6 + 2) = <b>0.25</b>. I(UI) = 5 / (0 + 5) = <b>1</b>.<br>Core is harder to change (more stable): changing it means reconciling 6 dependents.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q37</span><span class="tag">concept</span>
+    <p>True or false: (a) A package that changes often has high stability. (b) Ca is fan-out. (c) I = 1 means completely stable. (d) Package cohesion of 1 means every class couples to every other class.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) <b>False</b>: stability is about the work needed to change, not change frequency. (b) <b>False</b>: Ca is fan-in, Ce is fan-out. (c) <b>False</b>: I = 1 is completely unstable. (d) <b>True</b>: actual = maximum n(n−1).</p></div></details>
+  </div>
+<h3><a href="{{BASE}}class-stability.html">Class stability</a></h3><div class="q"><span class="qn">Q38</span><span class="tag">CSM</span>
+    <p>Version i: <code>public class A extends B implements I1, I2</code> with variables <code>private x</code>, <code>private y</code>, <code>protected z</code> and methods m1(), m2(), m3(), m4(). Version i+1: still public and extends B; implements I1 and a new I3 (I2 removed); x unchanged, y becomes public, z deleted, new variable w; m2 becomes m2(int) (same body); m3 changes from public to private; m4's body changes; new method m5. Compute the class stability.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Property</th><th class="c">Unchanged / max</th><th class="c">Stab</th></tr></thead><tbody>
+        <tr><td>Class access-level</td><td class="c">1/1</td><td class="c">1</td></tr>
+        <tr><td>Interface name</td><td class="c">1/2 (I2 deleted; I3 is an addition)</td><td class="c">0.5</td></tr>
+        <tr><td>Inherited class</td><td class="c">1/1</td><td class="c">1</td></tr>
+        <tr><td>Class variable</td><td class="c">2/3 (z deleted; w ignored)</td><td class="c">0.667</td></tr>
+        <tr><td>Variable access-level</td><td class="c">1/3 (y changed, z deleted)</td><td class="c">0.333</td></tr>
+        <tr><td>Method signature</td><td class="c">3/4 (m2)</td><td class="c">0.75</td></tr>
+        <tr><td>Method access-level</td><td class="c">3/4 (m3)</td><td class="c">0.75</td></tr>
+        <tr><td>Method body</td><td class="c">3/4 (m4)</td><td class="c">0.75</td></tr>
+      </tbody></table></div>
+      <p class="final">Stability = 5.75 / 8 = 0.719</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q39</span><span class="tag">quick fire</span>
+    <p>(a) Why does adding a method in version i+1 not lower stability? (b) Which property always has maximum 1 in Java, and why? (c) A method keeps its name and parameters but one line of its body changes. Which properties drop? (d) A class has a total of 3 items over all its properties. By how much does one more unchanged item raise its stability?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) The maximum possible change is counted from version i, so new items are not in the denominator. (b) Inherited class name, because Java has no multiple inheritance (class access-level is also always 1: one per class). (c) Only method body. (d) 1 / (3 · 8) = 0.042 (equivalence of units).</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q40</span><span class="tag">hypotheses</span>
+    <p>Write the hypotheses used to validate CSM empirically, and state the result.</p>
+    <details><summary>Answer</summary><div class="ans"><p><b>H0</b>: CSM is not correlated to maintenance effort. <b>H1</b>: CSM is correlated to maintenance effort. Result: more stable classes needed less maintenance effort (a falling trend), so H0 is rejected.</p></div></details>
+  </div></section>
+<section data-title="Quality" data-kind="practice"><p class="mono">Part 4</p>
+<h3><a href="{{BASE}}quality-models.html">Quality models and ISO 25010</a></h3><div class="q"><span class="qn">Q41</span><span class="tag">McCall</span>
+    <p>Completeness checklist answers: requirements 5 of 6 yes, design 6 of 8, implementation 7 of 8. Traceability = 0.9, consistency = 0.7. Compute completeness and correctness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Completeness = (5/6 + 6/8 + 7/8) / 3 = (0.833 + 0.75 + 0.875) / 3 = 0.819. Correctness = (0.819 + 0.9 + 0.7) / 3 = 0.806.</p><p class="final">0.819 · 0.806</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q42</span><span class="tag">ISO 25010</span>
+    <p>Which characteristic owns: co-existence · non-repudiation · learnability · fault tolerance · installability · analysability · capacity? Which two were added as separate characteristics? Name the three usability measures in Hornbaek's study.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Compatibility · security · usability · reliability · portability · maintainability · performance efficiency. Added: compatibility and security. Effectiveness, efficiency, satisfaction.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}defects-usability-maintainability.html">Defects, usability and maintainability</a></h3><div class="q"><span class="qn">Q43</span><span class="tag">defects · maintenance</span>
+    <p>(a) 45 known defects in 30 KLOC: defect density? Why is it not a defect rate? (b) Classify: port to a new OS · fix a crash · restructure code to make it clearer · change code to make future changes easier.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 1.5 defects/KLOC. A rate is per unit of time, not size. (b) adaptive · corrective · perfective · preventive.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}test-metrics.html">Test metrics</a></h3><div class="q"><span class="qn">Q44</span><span class="tag">number of test cases</span>
+    <p>Budget $2M, 5% for test preparation, $200 and 3 hours per test case, 20 weeks of 40 hours, 4 staff. How many test cases?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Cost: 2,000,000 × 0.05 / 200 = 500. Time: 20 × 40 × 4 / 3 = 1,066. N = min(500, 1,066).</p><p class="final">N = 500 (budget is the limit)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q45</span><span class="tag">coverage</span>
+    <p>Use the grade program (S1 read score; D1 score ≥ 90 → S3 “A”; else D2 score ≥ 50 → S5 “Pass”, else S6 “Fail”; S7 print). The only test is score = 40. Compute statement and branch coverage. What is the fewest number of extra tests that gives 100% on both?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Path: S1, D1-F, D2-F, S6, S7 → 5/7 statements = 71.4%; branches D1-F, D2-F → 2/4 = 50%. S3 and S5 are on different paths, so one test cannot reach both. You need <b>two</b> more tests (e.g. 95 and 70) for 100%.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q46</span><span class="tag">rates</span>
+    <p>400 test cases: 310 pass, 60 fail, the rest could not run. 18 of 24 components were tested. Compute the pass, failure and pending rates and component coverage.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Pass 310/400 = 77.5% · fail 60/400 = 15% · pending 30/400 = 7.5% · component coverage 18/24 = 75%.</p></div></details>
+  </div></section>
+<section data-title="Using metrics" data-kind="practice"><p class="mono">Part 5</p>
+<h3><a href="{{BASE}}code-smells.html">Code smells and refactoring</a></h3><div class="q"><span class="qn">Q47</span><span class="tag">smell → refactoring</span>
+    <p>Give the main refactoring for: (a) feature envy · (b) duplicated code in two sibling subclasses · (c) duplicate static methods in unrelated classes · (d) lazy class · (e) middle man · (f) message chains · (g) data clumps · (h) divergent change · (i) type embedded in name · (j) dead code · (k) refused bequest (worst case).</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Move Method · (b) Extract Method + Pull Up Method · (c) Move to a utility class · (d) Inline Class / Collapse Hierarchy · (e) Remove Middle Man · (f) Hide Delegate · (g) Extract Class, then Introduce Parameter Object / Preserve Whole Object · (h) Extract Class · (i) Rename Method · (j) Delete it · (k) Replace Inheritance with Delegation</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q48</span><span class="tag">refactoring changes metrics</span>
+    <p>Invoice has total() (uses only Invoice data) and report(), which calls customer.getName(), customer.getPhone() and Printer.print(). Customer has 2 getters. Assume nothing else links the classes. Compute WMC (unity) and CBO for Invoice, Customer, Printer <b>before</b> and <b>after</b> moving report() to Customer.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th></th><th>Before WMC / CBO</th><th>After WMC / CBO</th></tr></thead><tbody>
+      <tr><td>Invoice</td><td>2 / 2 {Customer, Printer}</td><td>1 / 0</td></tr>
+      <tr><td>Customer</td><td>2 / 1 {Invoice}</td><td>3 / 1 {Printer}</td></tr>
+      <tr><td>Printer</td><td>1 / 1 {Invoice}</td><td>1 / 1 {Customer}</td></tr></tbody></table></div>
+      <p>(Printer has print(), so WMC = 1.) report() had feature envy; Move Method put it with its data and cut Invoice’s coupling.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q49</span><span class="tag">lists</span>
+    <p>(a) Four advantages of model-based refactoring. (b) Five obstacles to refactoring. (c) The three moments to refactor.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) eases visualization · increases efficiency · language independence · reduces complexity.<br>(b) complexity · risk of introducing errors · cultural issues · performance · time pressure.<br>(c) adding a feature · fixing a bug · code review.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}refactorings.html">Refactoring catalogue</a></h3><div class="q"><span class="qn">Q50</span><span class="tag">clone types</span>
+    <p>Original: <code>int sum=0; for(int i=0;i&lt;n;i++){ sum+=a[i]; }</code>. Classify each copy:</p>
+    <ol type="a">
+      <li><code>int sum = 0;  // total<br>for (int i = 0; i &lt; n; i++) { sum += a[i]; }</code></li>
+      <li><code>int total=0; for(int k=0;k&lt;m;k++){ total+=b[k]; }</code></li>
+      <li><code>int total=0; for(int k=0;k&lt;m;k++){ if(b[k]&gt;0) total+=b[k]; }</code></li>
+      <li><code>int sum=0, i=0; while(i&lt;n){ sum+=a[i]; i++; }</code></li>
+    </ol>
+    <details><summary>Answer</summary><div class="ans"><p>(a) <b>Type I</b> (spaces, comment) · (b) <b>Type II</b> (renamed identifiers) · (c) <b>Type III</b> (added statement) · (d) <b>Type IV</b> (same computation, different syntax: while instead of for)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q51</span><span class="tag">name the refactoring</span>
+    <div class="ba">
+      <div><div class="lab">(a) before → after</div><pre><span class="k">double</span> d = price * <span class="n">0.1</span>;
+<span class="k">return</span> price - d;
+<span class="c">// →</span>
+<span class="k">return</span> price - discount();
+<span class="k">double</span> discount(){ <span class="k">return</span> price*<span class="n">0.1</span>; }</pre></div>
+      <div><div class="lab">(b) before → after</div><pre><span class="k">boolean</span> isAdult(){ <span class="k">return</span> age &gt;= <span class="n">18</span>; }
+<span class="k">if</span> (isAdult()) ...
+<span class="c">// →</span>
+<span class="k">if</span> (age &gt;= <span class="n">18</span>) ...</pre></div>
+    </div>
+    <p>(c) Person had street, city, zip and formatAddress(); now Person has an Address field and Address holds those fields and the method.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Replace Temp with Query · (b) Inline Method · (c) Extract Class</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q52</span><span class="tag">steps &amp; rules</span>
+    <p>(a) Put Extract Method steps in order: replace fragment with call · copy the code · compile and test · create a method named after its intention · handle local variables · compile. (b) Which hat: renaming a method / writing new test cases / adding a discount feature? (c) Give the three “do not refactor” situations.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) create method → copy code → handle locals (parameter, return value, declare inside) → compile → replace fragment with call → compile and test.<br>(b) refactoring / testing / coding.<br>(c) close deadlines · prematurely published interfaces · unstable, rubbish code.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}detecting-smells.html">Detecting smells with metrics</a></h3><div class="q"><span class="qn">Q53</span><span class="tag">God Class</span>
+    <p>Assume FEW = 3, VERY HIGH (WMC) = 47, ONE THIRD = 0.33. Class P: ATFD = 8, WMC = 52, TCC = 0.25. Class Q: ATFD = 8, WMC = 52, TCC = 0.50. Which is a God Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>P: 8 &gt; 3, 52 ≥ 47, 0.25 &lt; 0.33 → all true → <b>God Class</b>. Q: TCC 0.50 is not &lt; 0.33 → not a God Class (it is cohesive). All three conditions are joined by AND.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q54</span><span class="tag">Feature Envy</span>
+    <p>A method reads 2 attributes of its own class and 9 attributes from 2 other classes. FEW = 3, ONE THIRD = 0.33. Compute ATFD, LAA, FDP. Is it Feature Envy? Which refactoring fixes it?</p>
+    <details><summary>Answer</summary><div class="ans"><p>ATFD = 9 &gt; 3 ✓ · LAA = 2 / (2 + 9) = 0.18 &lt; 0.33 ✓ · FDP = 2 ≤ 3 ✓ → <b>Feature Envy</b>. Fix: Move Method to the class whose data it uses most.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q55</span><span class="tag">Data Class</span>
+    <p>WOC = 0.2, NOPA = 4, NOAM = 6, WMC = 10. Assume FEW = 3, HIGH (WMC) = 31. Is it a Data Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>WOC 0.2 &lt; 0.33 ✓ AND (NOPA + NOAM = 10 &gt; 3 ✓ AND WMC 10 &lt; 31 ✓) → <b>Data Class</b>. One branch of the OR is enough.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q56</span><span class="tag">recall · precision</span>
+    <p>A system has 20 real Large Classes. A tool reports 30 classes, and 12 of them are real Large Classes. Compute recall and precision.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Recall = 12 / 20 = 60% · Precision = 12 / 30 = 40%. 18 reports are false positives.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q57</span><span class="tag">quick fire</span>
+    <p>(a) Shotgun Surgery is about which coupling direction, and which two metrics? (b) What does CC mean in Shotgun Surgery? (c) Name the three ways a child “uses the parent's bequest”. (d) Which smell uses NAS and PNAS? (e) Brain Method uses which four metrics?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Afferent (incoming): CM and CC · (b) Changing Classes · (c) calls a protected parent method, accesses a protected parent attribute, overrides or specializes a parent method · (d) Tradition Breaker · (e) LOC, CYCLO, MAXNESTING, NOAV.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}validating-metrics.html">Validating a metric</a></h3><div class="q"><span class="qn">Q58</span><span class="tag">validation type</span>
+    <p>Theoretical or empirical? (a) Prove the metric meets Weyuker's properties. (b) Correlate the metric with defects in 10 projects. (c) Check the scale type. (d) Check that the data can be collected with a tool.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) theoretical · (b) empirical · (c) theoretical · (d) empirical (feasibility)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q59</span><span class="tag">Kitchenham</span>
+    <p>A team computes WMC using CC for some methods and LOC for others. Which Kitchenham property fails? Name the other three.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Equivalence of units fails. Others: distinguishability, representation condition, possible equal values.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}proposing-a-metric.html">Proposing a metric</a></h3><div class="q"><span class="qn">Q60</span><span class="tag">propose a metric</span>
+    <p>Write Westfall's objective statement for NAC, and the hypotheses to validate NAC against fault-proneness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>To <b>evaluate</b> the <b>inheritance exposure</b> of a <b>class</b> in order to <b>understand potential influence from its ancestors</b>.<br><b>H0</b>: NAC is not correlated with the number of faults in a class. <b>H1</b>: NAC is correlated with the number of faults in a class.</p></div></details>
+  </div>
+<h3><a href="{{BASE}}data-collection.html">Data collection</a></h3><div class="q"><span class="qn">Q61</span><span class="tag">good data</span>
+    <p>Which property is broken? (a) Effort is recorded in whole hours when minutes are needed. (b) Two testers count the same defects differently. (c) Defects are counted with a different rule than the metric defines. (d) Records have no date. (e) Weekly time sheets, effort per phase, and average effort per developer are which kind of data?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) precise · (b) consistent · (c) correct · (d) time-stamped · (e) raw · refined · indirect</p></div></details>
+  </div>
+<h3><a href="{{BASE}}metrics-and-llms.html">Metrics and LLMs</a></h3><div class="q"><span class="qn">Q62</span><span class="tag">LLMs</span>
+    <p>An LLM rates one class's readability five times: 7, 9, 3, 8, 8. What do you report and why? Should an LLM compute WMC?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Treat ratings as ordinal: report the <b>median = 8</b> (sorted 3, 7, 8, 8, 9) and the spread (3 to 9), not the mean 7. Record model, version, date and the prompt. WMC has a clear formula, so use a software tool, not an LLM.</p></div></details>
+  </div></section>

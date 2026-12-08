@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data collection · Software Metrics: a study guide</title>
+<meta name="description" content="A metrics program succeeds or fails on its data . Good data is correct, accurate, precise, consistent, time-stamped and repeatable.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html" aria-current="page">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">DB</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Using metrics</span></div><h1>Data collection</h1><p class="lede">A metrics program succeeds or fails on its <b>data</b>. Good data is correct, accurate, precise, consistent, time-stamped and repeatable.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Metrics data collection</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Bad data makes every later analysis wrong, however good the metric.</span></li><li><span>Collection that is slow or intrusive gets skipped, so keep it simple.</span></li><li><span>Most organizations collect quality, cost and duration data.</span></li></ul>
+</section><section class="blk reveal" id="what-good-data-is"><div class="sh"><span class="mono">02</span><h2>What good data is</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Good data is…</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><b>Correct</b></td><td>collected exactly by the metric's definition rules</td></tr>
+    <tr><td><b>Accurate</b></td><td>small difference from the actual value (a digital clock beats an analog one)</td></tr>
+    <tr><td><b>Precise</b></td><td>has the number of decimal places needed</td></tr>
+    <tr><td><b>Consistent</b></td><td>same from one device or person to another</td></tr>
+    <tr><td><b>Time-stamped</b></td><td>linked to an activity or time period</td></tr>
+    <tr><td><b>Repeatable</b></td><td>the collection can be repeated in other studies</td></tr>
+  </tbody></table></div>
+
+  <div class="two">
+    <div>
+      <h4>Defining data: developer effort</h4>
+      <ul><li><b>Raw</b>: weekly time sheets per staff member</li><li><b>Refined</b>: effort so far, per developer, per phase</li><li><b>Indirect</b> (analysis): average effort per staff member, effort per design component</li></ul>
+      <p>Organizations differ in goals and culture, so they use different metrics, but share problems: most collect data on <b>quality, cost and duration</b>. Quality data shows how many problems were found, how effective prevention, detection and removal are, whether the product is ready for release, and how it compares with earlier or competing versions.</p>
+    </div>
+    <div>
+      <h4>Ensuring accurate, complete data</h4>
+      <ul><li>Keep procedures simple</li><li>Avoid unnecessary recording</li><li>Train staff in why and how to record</li><li>Return results to the providers promptly, in a useful form</li><li>Validate all data at a central collection point</li></ul>
+      <p>Manual recording is biased and slow; automatic capture is desirable (sometimes essential), though sometimes manual is the only option.</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="planning-storing-and-extracting"><div class="sh"><span class="mono">03</span><h2>Planning, storing and extracting</h2></div>
+<div class="flow"><div>Decide which products to measure</div><div>Put them under configuration control</div><div>Choose attributes and how indirect measures are derived (→ which raw data, when)</div><div>Devise IDs for every entity</div><div>Set procedures for forms, analysis and reporting</div><div>Plan when to collect: process vs product data</div></div>
+
+  <p><b>Storing:</b> a DBMS organizes, stores and retrieves data with better definition, insertion, deletion, update and extraction than paper or flat files, and keeps data consistent and correct. <b>Extracting:</b> database utilities make extraction and calculation of indirect metrics simpler; analysis follows.</p>
+
+  <p class="view">Examples: a metrics database whose ER model links OO systems, classes (with parents), attributes, methods (signature, modifier, <dfn data-g="g-loc">LOC</dfn>), parameters and data types · the OOMeter tool (Java, C++ and UML parsers → abstract representation → central metrics repository → metrics such as CBO, MPC, DIT, NOC) · <b><dfn data-g="g-smm">SMM</dfn></b> (OMG Structured Metrics Metamodel): an extensible metamodel to exchange measures and measurement information · <b><dfn data-g="g-spmdl">SPMDL</dfn></b> (Software Product Metrics Definition Language): an XML-based language to define metrics precisely and reusably.</p>
+
+  <div class="tip"><p>A metrics program succeeds or fails on its data collection. Keep it simple and non-intrusive. Problem data needs a classification scheme where every problem fits <b>one</b> class and no two classes overlap.</p></div>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">04</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q61</span><span class="tag">good data</span>
+    <p>Which property is broken? (a) Effort is recorded in whole hours when minutes are needed. (b) Two testers count the same defects differently. (c) Defects are counted with a different rule than the metric defines. (d) Records have no date. (e) Weekly time sheets, effort per phase, and average effort per developer are which kind of data?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) precise · (b) consistent · (c) correct · (d) time-stamped · (e) raw · refined · indirect</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">05</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Two testers count the same defects differently. Which property is broken?", "o": ["precise", "consistent", "time-stamped"], "a": 1, "w": "Consistent: the same from one person or device to another."}, {"q": "Average effort per developer is which kind of data?", "o": ["raw", "refined", "indirect"], "a": 2, "w": "It is computed during analysis."}, {"q": "SPMDL is…", "o": ["an XML language to define metrics", "a database engine", "a test tool"], "a": 0, "w": "Software Product Metrics Definition Language."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">06</span><h2>Sources</h2></div>
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 5.</li><li>OMG, Structured Metrics Metamodel (SMM).</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="proposing-a-metric.html"><span class="mono">← Previous</span><b>Proposing a metric</b></a><a class="nx" href="metrics-and-llms.html"><span class="mono">Next →</span><b>Metrics and LLMs</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#what-good-data-is">What good data is</a><a href="#planning-storing-and-extracting">Planning, storing and extracting</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

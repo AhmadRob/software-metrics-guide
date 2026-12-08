@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size and lines of code · Software Metrics: a study guide</title>
+<meta name="description" content="Size says how much software there is. Lines of code is the oldest size measure, and it is useful only when everyone uses the same counting rules .">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html" aria-current="page">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">LOC</div><div class="crumb"><span class="mono">Part 2</span><span class="mono">Measuring code and design</span></div><h1>Size and lines of code</h1><p class="lede">Size says <b>how much</b> software there is. Lines of code is the oldest size measure, and it is useful only when everyone uses the <b>same counting rules</b>.</p><div class="meta"><span class="mono">≈ 8 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Internal product attributes</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Size is internal and measured statically, without running the system, so it is available early.</span></li><li><span>Specification size predicts design size, which predicts code size; size also drives test effort.</span></li><li><span>Size normalizes other measures: faults per <dfn data-g="g-kloc">KLOC</dfn>, cost per function point.</span></li></ul>
+</section><section class="blk reveal" id="what-size-can-and-cannot-tell"><div class="sh"><span class="mono">02</span><h2>What size can and cannot tell</h2></div>
+<p><b>Size</b> only tells how much of an entity we have. It is an <b>internal</b> attribute, measured statically without running the system. Size alone cannot show external attributes: <b>effort</b> (ignores redundancy and complexity), <b>productivity</b> (ignores true functionality and effort), <b>cost</b> (ignores complexity and reuse). Rejecting size measures for that reason misunderstands measurement: they are still very useful. Analogy: height alone predicts bumping your head on a door, but not lifting a heavy box; height plus weight shows obesity, but not running speed or intelligence.</p>
+
+  <div class="f-card">
+    <div class="name">Properties of any valid size measure (Briand, Morasco &amp; Basili)</div>
+    <div class="flow"><div><b>Nonnegativity</b>: every system has size ≥ 0</div><div><b>Null value</b>: a system with no elements has size 0</div><div><b>Additivity</b>: size(M1 ∪ M2) = size(M1) + size(M2) − size(M1 ∩ M2)</div></div>
+  </div>
+
+  <p><b>Uses of size:</b> specification size predicts design size, which predicts code size · design and code size give test effort and the effort to add features · size shows the amount of reuse · the length of early products indicates the effort for later ones.</p>
+</section><section class="blk reveal" id="lines-of-code"><div class="sh"><span class="mono">03</span><h2>Lines of code</h2></div>
+<p>Some lines differ from others: blank lines and comments help readability but take less effort than hard code. Any <dfn data-g="g-loc">LOC</dfn> rule must say how it handles <b>blank lines, comment lines, data declarations, and lines with several instructions</b>. Different rules can differ by a factor of 5 (Jones).</p>
+
+  <div class="two">
+    <div class="f-card">
+      <div class="name">NCLOC, CLOC and LOC</div>
+      <p><b><dfn data-g="g-ncloc">NCLOC</dfn></b> (non-commented lines, also called ELOC, effective lines of code) = any line that is <b>not a comment and not blank</b>, whatever it holds: headers, declarations, executable and non-executable statements (Conte et al.). HP counts non-commented source statements the same way.</p>
+      <div class="formula"><math display="block"><mtext>LOC</mtext><mo>=</mo><mtext>NCLOC</mtext><mo>+</mo><mtext>CLOC</mtext><mspace width="1.4em"/><mtext>comment density</mtext><mo>=</mo><mfrac><mtext>CLOC</mtext><mtext>LOC</mtext></mfrac></math></div>
+      <p>Comment density is an <b>indirect</b> measure. NCLOC alone is not a valid measure of <b>total</b> size; it measures uncommented size.</p>
+    </div>
+    <div>
+      <p><b>NCLOC is good for</b> comparing subsystems, components and languages, and tracking growth over time. Dropping comments loses information about storage needs and print-out pages.</p>
+      <p><b>Length depends on its use.</b> Testing → count executable statements only. Between projects: largest/smallest/average project (capability), productivity (staff), trends (is productivity improving?). Within a team: module length (maintainability), does length affect faults (reliability)?</p>
+      <p><b>Other code size measures:</b> bytes of storage for the program text · number of characters (CHAR).</p>
+    </div>
+  </div>
+
+  <h4>Example: one Ada program, six valid counts</h4>
+
+  <div class="tbl-wrap"><table><thead><tr><th class="c">Count</th><th>Counting rule</th></tr></thead><tbody>
+    <tr><td class="c">30</td><td>physical lines, including blank lines</td></tr>
+    <tr><td class="c">24</td><td>all lines except blank lines and comments</td></tr>
+    <tr><td class="c">20</td><td>all statements except comments (a multi-line statement counts once)</td></tr>
+    <tr><td class="c">17</td><td>all lines except blank lines, comments, declarations and headings</td></tr>
+    <tr><td class="c">13</td><td>all statements except blank lines, comments, declarations and headings</td></tr>
+    <tr><td class="c">6</td><td>only executable statements, not including exception conditions</td></tr>
+  </tbody></table></div>
+
+  <p>Most to least compact: 30 : 6 = 5 : 1. The issue is choosing rules so that comparisons are valid.</p>
+</section><section class="blk reveal" id="design-and-specification-size"><div class="sh"><span class="mono">04</span><h2>Design and specification size</h2></div>
+<div class="two">
+    <div>
+      <p>Count <b>design elements</b>, not lines. What you count depends on the design method, artifacts and abstraction level.</p>
+      <ul>
+        <li><b>Procedural design:</b> number of procedures and functions at the lowest level · size of their interfaces (number of arguments) · at higher levels, packages and subsystems (sized by their functions and procedures), e.g. from the APIs.</li>
+        <li><b>OO design</b> adds objects, classes, interfaces, operations, methods, associations, inheritance and design patterns: packages (sub-packages, classes, interfaces or abstract classes) · patterns (number used; classes playing roles in each) · classes (public methods, attributes) · methods (parameters, overloaded versions).</li>
+      </ul>
+    </div>
+    <div>
+      <p>Requirements mix text and diagrams, so one size measure is hard. Countable atomic elements:</p>
+      <ul>
+        <li>Use case diagrams: use cases · each use case: scenarios</li>
+        <li>Domain model (UML class diagram): classes, abstract classes, interfaces, roles</li>
+        <li>UML OCL: OCL expressions, clauses</li>
+        <li>Data-flow diagrams: processes (bubbles), external entities (boxes), data stores (lines), data flows (arcs)</li>
+        <li>Algebraic specifications: sorts, functions, operations, axioms</li>
+        <li>Z specifications: lines in type declarations or (non-conjunctive) predicates</li>
+      </ul>
+    </div>
+  </div>
+</section><section class="blk reveal" id="applications-of-size"><div class="sh"><span class="mono">05</span><h2>Applications of size</h2></div>
+<ul>
+    <li><b>Normalize other measures:</b> faults per KLOC (to compare quality of methods, classes, packages, subsystems, systems) · cost per delivered KLOC or per function point.</li>
+    <li><b>Reuse:</b> in a large telecom system, trouble reports per KLOC were lower for reused code.</li>
+    <li><b>Testing:</b> test-suite size (SLOC of test code, number of test cases), or size of the test requirements: statement/node coverage (statements, nodes, or states), branch/edge coverage (branch destinations, edges, or transitions).</li>
+  </ul>
+
+  <p class="view">OO products can be sized by classes, objects, methods, and links through associations, inheritance and use dependencies. Functional size comes from problem statements or specifications using <dfn data-g="g-fp">function points</dfn> or COCOMO II. Size can normalize other measures, e.g. defects per LOC or per function point.</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q16</span><span class="tag">LOC</span>
+    <p>A file has 400 physical lines: 60 blank and 90 comment lines. Compute NCLOC, <dfn data-g="g-cloc">CLOC</dfn>, LOC and comment density.</p>
+    <details><summary>Answer</summary><div class="ans"><p>NCLOC = 400 − 60 − 90 = 250 · CLOC = 90 · LOC = NCLOC + CLOC = 340 · density = 90 / 340 = 0.265.</p><p class="final">26.5% comments</p><div class="trap"><p>Blank lines are in neither NCLOC nor CLOC, so LOC = 340, not 400.</p></div></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A file has 200 lines: 20 blank and 30 comment lines. What is LOC?", "o": ["200", "180", "150"], "a": 1, "w": "NCLOC = 150, CLOC = 30, LOC = NCLOC + CLOC = 180. Blank lines are in neither."}, {"q": "Which is &lt;b&gt;not&lt;/b&gt; a property every valid size measure must have?", "o": ["Nonnegativity", "Additivity", "Monotonic growth with complexity"], "a": 2, "w": "The three properties are nonnegativity, null value and additivity."}, {"q": "Why can&#39;t size alone measure effort?", "o": ["It ignores redundancy and complexity", "It is an external attribute", "It cannot be counted"], "a": 0, "w": "Size ignores redundancy and complexity, so it cannot show effort on its own."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 8.</li><li>L. Briand, S. Morasca and V. Basili, “Property-based software engineering measurement”, IEEE TSE, 1996.</li><li>C. Jones, <i>Applied Software Measurement</i>.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="empirical-studies.html"><span class="mono">← Previous</span><b>Empirical studies</b></a><a class="nx" href="function-points.html"><span class="mono">Next →</span><b>Function points</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#what-size-can-and-cannot-tell">What size can and cannot tell</a><a href="#lines-of-code">Lines of code</a><a href="#design-and-specification-size">Design and specification size</a><a href="#applications-of-size">Applications of size</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!--meta {"lede": "Measurement assigns <b>numbers or symbols</b> to <b>attributes</b> of <b>entities</b> by clear rules. It makes software visible, so we can <b>understand, control and improve</b> it.", "read": 6, "level": 1, "source": "Fenton &amp; Bieman", "ghost": "M"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>You cannot control what you cannot measure (DeMarco). Without measures, a project's health is a guess.</span></li><li><span>Measures turn vague goals into targets you can check, so goals can actually be reached (Gilb).</span></li><li><span>Managers and engineers both need numbers: cost, productivity, quality, readiness for release.</span></li></ul>
+</section>
+<section data-title="The definition">
+<div class="f-card">
+    <div class="name">Definition</div>
+    <p><b>Measurement</b> = assigning numbers or symbols to <b>attributes</b> of <b>entities</b> in the real world, by <b>clearly defined rules</b>.</p>
+    <p><b>Entity</b> = an object (person, room, class, car) or an event (journey, testing phase). <b>Attribute</b> = a property of an entity (area, colour, cost, size, complexity, number of wheels).</p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h4>Direct vs indirect (calculation)</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Type</th></tr></thead><tbody>
+        <tr><td>Distance (km)</td><td>Direct</td></tr><tr><td>Speed (km/h)</td><td>Indirect</td></tr>
+        <tr><td>Productivity (LOC/h)</td><td>Indirect</td></tr><tr><td>Program size (no. classes)</td><td>Direct</td></tr>
+        <tr><td>Defect density (bugs/KLOC)</td><td>Indirect</td></tr>
+      </tbody></table></div>
+      <p class="view">Rule: a <b>division</b> of two measures (x per y) is indirect. Other indirect examples: soccer league points, an organization’s ability to produce good software.</p>
+    </div>
+    <div>
+      <h4>Key quotes</h4>
+      <ul>
+        <li>Galileo: “What is not measurable make measurable.”</li>
+        <li>Tom DeMarco: “You cannot control what you cannot measure.”</li>
+        <li><b>Gilb’s Principle of Fuzzy Targets</b>: projects without clear goals will not achieve their goals clearly (e.g. “the product will be user friendly”).</li>
+      </ul>
+      <p>Accuracy depends on the <b>instrument</b> and the <b>definition</b>. Even good instruments leave margin for error (shoes on when measuring height?). The scale must suit the purpose (height in cm, not km).</p>
+    </div>
+  </div>
+</section>
+<section data-title="Why we measure">
+<div class="flow">
+    <div><b>Understand</b>: assess what happens now; set baselines for future goals</div>
+    <div><b>Control</b>: use baselines and goals to predict, then change process/product to meet goals</div>
+    <div><b>Improve</b>: e.g. more design reviews based on measured specification quality</div>
+  </div>
+
+  <p>Every measurement must be motivated by a <b>clear goal</b>. Goals tell us how the data will be used.</p>
+
+  <div class="two">
+    <div><p><b>Managers ask:</b> cost of each process? staff productivity? code quality? will users be satisfied? how to improve?</p></div>
+    <div><p><b>Engineers ask:</b> are requirements testable? found all faults? met product/process goals? what will happen in future?</p></div>
+  </div>
+
+  <p><b>Who measures:</b> developers (requirements consistent and complete? design quality? code ready for testing?) · managers (delivery date, budget) · customers (meets requirements? enough quality?) · maintainers (what to upgrade).</p>
+
+  <p><b>Scope of software metrics:</b> quality models and measures (e.g. use → factor → criteria → metrics: product operation = usability, reliability, efficiency; product revision = reusability, maintainability, portability, testability) · reliability models (part of most quality models) · security metrics · structural and complexity metrics · capability maturity assessment · management by metrics · evaluation of methods and tools.</p>
+</section>
+<section data-title="Measurement in everyday life" class="deep">
+<p><b>Everyday life:</b> measurement is at the heart of economic, radar, medical and weather systems, and we use it daily (price, height, distance, speed). It helps us understand our world, interact with it and improve our lives.</p>
+
+  <div class="two">
+    <div class="f-card"><div class="name">Questions to think about</div>
+      <ul>
+        <li>In a room with blue walls, is “blue” a measure of the room's colour?</li>
+        <li>Is intelligence adequately measured by an IQ test score?</li>
+        <li>Why can we say “Ahmed is twice as tall as Khalid” but not “today is twice as hot as yesterday”? Height is on a <b>ratio</b> scale (true zero); temperature in °C is only <b>interval</b>, so ratios are meaningless.</li>
+      </ul></div>
+    <div class="f-card"><div class="name">Why make things measurable</div>
+      <p>Measurement makes concepts more <b>visible</b>, so more understandable and controllable. Even when it is unclear how to measure an attribute, <b>proposing</b> a measure opens a debate that leads to better understanding.</p>
+      <p>Measurement is necessary even when a project is not in trouble: how can you tell a project is healthy with no measures of its health? We must <b>control</b> projects, not just run them.</p></div>
+  </div>
+
+  <div class="tip"><p><b>Resource estimation without measures:</b> picture a boss pointing at a building on a screen: “I want its weight, to the nearest milligram, from your eyes and thumb.” Estimating without instruments or context is guessing. Software estimates need real measures.</p></div>
+
+  <p><b>Summary:</b> without measurement you cannot tell if process/product is improving · metrics set meaningful goals and a baseline · they find causes of defects · on a product they show which requirements may change, which modules are error-prone, how much testing each module needs.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Calling a ratio “direct”.</b> Anything of the form x per y (speed, productivity, defect density) is <b>indirect</b>: it is computed from other measures.</p></div><div><p><b>Measuring without a goal.</b> Every measurement must be motivated by a clear goal that says how the data will be used.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">entity or attribute</span>
+    <p>Class · size · complexity · car · number of wheels · testing phase · elapsed time.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Entity · attribute · attribute · entity · attribute · entity (event) · attribute</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Which measure is &lt;b&gt;indirect&lt;/b&gt;?", "o": ["Distance in km", "Number of classes", "Defects per KLOC"], "a": 2, "w": "A division of two measures (defects ÷ size) is indirect."}, {"q": "In “the program has 12 classes”, what is the entity?", "o": ["The program", "Size", "12"], "a": 0, "w": "The entity is the object being measured; size is the attribute; 12 is the measure."}, {"q": "What is the order of the three reasons to measure?", "o": ["Control → understand → improve", "Understand → control → improve", "Improve → understand → control"], "a": 1, "w": "First understand what happens now, then control it, then improve it."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics: A Rigorous and Practical Approach</i>, 3rd ed., CRC Press, 2014, ch. 1.</li></ul>
+</section>

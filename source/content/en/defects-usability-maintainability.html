@@ -1,0 +1,71 @@
+<!--meta {"lede": "Three external attributes in practice: <b>defect density</b> as the everyday quality measure, <b>usability</b> as experienced by users, and <b>maintainability</b> as the cost of change.", "read": 8, "level": 1, "source": "External product attributes", "ghost": "MTTR"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Defect counts are the most used quality data, and the most misread.</span></li><li><span>Usability can only be measured with people; no internal attribute clearly predicts it.</span></li><li><span>Maintenance is where most software cost goes, so its measures guide where to restructure.</span></li></ul>
+</section>
+<section data-title="Defect density">
+<div class="f-card">
+    <div class="name">Defect density, the de facto quality measure</div>
+    <div class="formula"><math display="block"><mtext>defect density</mtext><mo>=</mo><mfrac><mtext>number of known defects</mtext><mtext>product size</mtext></mfrac></math></div>
+    <p><b>Known</b> defects = found by testing, inspection and similar · <b>latent</b> defects = present but not yet known.</p>
+  </div>
+</section>
+<section data-title="Usability">
+<p><b>Usability</b> (ISO/IEC 25010): the degree to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use. Intuitively, “user-friendliness”.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>External measure (Hornbaek, 180 studies)</th><th>What it captures</th></tr></thead><tbody>
+    <tr><td><b>Effectiveness</b></td><td>whether users complete tasks correctly: counts or % of completed tasks, errors made</td></tr>
+    <tr><td><b>Efficiency</b></td><td>time to complete tasks, input rate (keyboard, mouse)</td></tr>
+    <tr><td><b>Satisfaction</b></td><td>subjective quality of interaction, via standard questionnaires</td></tr>
+  </tbody></table></div>
+
+  <p>Not in the 25010 definition: <b>accessibility</b> (use by people with visual, hearing or physical impairments) · <b>universality</b> (effect of cultural norms, e.g. layouts and naming) · <b>trustfulness</b> (how far users should trust the system).</p>
+
+  <p><b>Internal attributes</b> assumed to help (menus and graphics, informative error messages, help functions, consistent interfaces, well-structured manuals) have <b>no known explicit relationship</b> to external usability. Most internal “usability” measures are really measures of text structure (readability).</p>
+</section>
+<section data-title="Maintainability">
+<p><b>Maintainability</b> (ISO/IEC 25010): the degree of effectiveness and efficiency with which a product can be modified by the intended maintainers. It applies to specifications, designs and test plans too, not only code.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Maintenance type</th><th>Change made to…</th></tr></thead><tbody>
+    <tr><td><b>Corrective</b></td><td>fix faults</td></tr>
+    <tr><td><b>Adaptive</b></td><td>run in a different environment (computer, OS)</td></tr>
+    <tr><td><b>Perfective</b></td><td>clarify the system structure</td></tr>
+    <tr><td><b>Preventive</b></td><td>improve maintainability</td></tr>
+  </tbody></table></div>
+
+  <div class="two">
+    <div class="f-card">
+      <div class="name">External view: MTTR</div>
+      <p><b>Mean time to repair</b> = the average time the maintenance team needs to implement a change and restore the system to working order. Records needed: problem recognition time · administrative delay · maintenance tools collection · problem analysis · change specification · change time (incl. testing and review).</p>
+      <p class="view">Others: total change time ÷ number of changes · unresolved problems and time spent on them · % of changes that introduce new faults · modules modified per change.</p>
+    </div>
+    <div class="f-card">
+      <div class="name">Two approaches</div>
+      <p><b>External, direct:</b> measure the maintenance <b>process</b>; if it is effective, assume the product is maintainable.</p>
+      <p><b>Internal:</b> find internal product attributes (e.g. structure, complexity) that <b>predict</b> the process measures. A poorly structured module is not certain to be hard to maintain, but past evidence says to investigate it (restructure, improve documentation or error handling).</p>
+      <p class="view">Maintenance effort: number of repairs · total maintenance cost · lines added, removed, modified · time spent on corrective, perfective and adaptive work.</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Maintainability criterion (IEEE 1061)</th><th>Metrics</th></tr></thead><tbody>
+    <tr><td><b>Correctability</b></td><td>fault counts (closure time, isolate/fix time, fault rate) · effort</td></tr>
+    <tr><td><b>Testability</b></td><td>degree of testing (statement coverage, branch coverage, test plan completeness) · effort</td></tr>
+    <tr><td><b>Expandability</b></td><td>effort (resource prediction, effort expenditure) · change counts (change effort, size, rate)</td></tr>
+  </tbody></table></div>
+
+  <p class="view">Summary: defect-based measures are useful for baselining and monitoring, but defects found in testing may not cause failures, so high defect levels don't always mean low quality. Usability needs people; no internal attribute obviously predicts it.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p>No consensus on what a defect is: post-release failures, residual faults (all found after release), all known faults, or faults found after a fixed point (e.g. after unit testing).</p></div><div><p>It is <b>not</b> a defect <b>rate</b>: a rate counts defects per unit of <b>time</b> (operational or clock time), a good measure for reliability.</p></div><div><p>No consensus on how to measure size, so densities are only comparable with the same size definition.</p></div><div><p>It is a product measure derived from the defect-finding <b>process</b>: it may say more about how well defects are found and reported than about the product.</p></div><div><p>Even exact residual-fault counts don't predict operation: fault seriousness is unknown in advance and usage varies.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q43</span><span class="tag">defects · maintenance</span>
+    <p>(a) 45 known defects in 30 KLOC: defect density? Why is it not a defect rate? (b) Classify: port to a new OS · fix a crash · restructure code to make it clearer · change code to make future changes easier.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 1.5 defects/KLOC. A rate is per unit of time, not size. (b) adaptive · corrective · perfective · preventive.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "45 known defects in 30 KLOC. Defect density?", "o": ["1.5 per KLOC", "0.67 per KLOC", "15 per KLOC"], "a": 0, "w": "45 / 30 = 1.5."}, {"q": "Changing code so it runs on a new operating system is…", "o": ["corrective", "adaptive", "perfective"], "a": 1, "w": "Adaptive maintenance adapts to a new environment."}, {"q": "Which is &lt;b&gt;not&lt;/b&gt; one of Hornbaek&#39;s usability measures?", "o": ["Effectiveness", "Satisfaction", "Readability"], "a": 2, "w": "The three are effectiveness, efficiency and satisfaction."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 10.</li><li>K. Hornbæk, “Current practice in measuring usability”, IJHCS, 2006.</li><li>IEEE Std 1061.</li></ul>
+</section>

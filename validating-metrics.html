@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating a metric · Software Metrics: a study guide</title>
+<meta name="description" content="Validation shows that a metric really measures the attribute it claims. Theoretical validation checks the definition; empirical validation checks it against rea">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html" aria-current="page">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">✓</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Using metrics</span></div><h1>Validating a metric</h1><p class="lede"><b>Validation</b> shows that a metric really measures the attribute it claims. <b>Theoretical</b> validation checks the definition; <b>empirical</b> validation checks it against real data.</p><div class="meta"><span class="mono">≈ 6 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Kitchenham, Pfleeger &amp; Fenton, 1995</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Without validation a metric is only a number, and decisions based on it cannot be trusted.</span></li><li><span>A metric can pass every theoretical property and still be useless in practice.</span></li><li><span>Empirical results depend on the projects studied, so they must be replicated.</span></li></ul>
+</section><section class="blk reveal" id="theoretical-and-empirical-validation"><div class="sh"><span class="mono">02</span><h2>Theoretical and empirical validation</h2></div>
+<p><b>Validation</b> = showing that a metric truly measures the attribute it claims. Without it, a metric is only a number and decisions based on it can't be trusted.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Aspect</th><th>Theoretical validation</th><th>Empirical validation</th></tr></thead><tbody>
+    <tr><td>Check</td><td>analytical, from measurement theory</td><td>experimental, from real data</td></tr>
+    <tr><td>Asks</td><td>is the metric well defined? does it obey measurement rules?</td><td>does it work in practice? does it agree with real systems?</td></tr>
+    <tr><td>How</td><td>state the definition formally, then prove or disprove each property</td><td>build a tool, collect data from real projects (several languages and domains), analyse distributions, correlations, predictive power</td></tr>
+    <tr><td>When</td><td>before any data, from the definition only</td><td>after the metric and a collection tool exist</td></tr>
+    <tr><td>Typically checks</td><td><dfn data-g="g-representation-condition">representation condition</dfn> · scale type · formal properties (e.g. Weyuker's six)</td><td>feasibility (can we collect it?) · distribution (across classes, projects, languages) · <dfn data-g="g-external-validity">external validity</dfn> (correlates with defects, effort, maintainability?)</td></tr>
+    <tr><td>Forms</td><td>representational theory · property-based (axiomatic, analytical, algebraic): <dfn data-g="g-weyuker-s-properties">Weyuker</dfn>, Kitchenham, Briand</td><td>experiments · case studies · surveys</td></tr>
+    <tr><td>Limitation</td><td>passing all properties does not guarantee usefulness (Cherniavsky &amp; Smith, 1991)</td><td>results depend on the projects studied → replicate before generalizing</td></tr>
+  </tbody></table></div>
+
+  <p><b>Why theory matters:</b> a metric that fails the representation condition still produces numbers, but they don't reflect reality; the wrong scale type gives meaningless statements (e.g. averaging an <dfn data-g="g-ordinal-scale">ordinal scale</dfn>). Representational theory rests on a <b>homomorphism</b> between the empirical and numerical worlds.</p>
+</section><section class="blk reveal" id="the-kitchenham-framework"><div class="sh"><span class="mono">03</span><h2>The Kitchenham framework</h2></div>
+<div class="two">
+    <div class="f-card">
+      <div class="name">Kitchenham et al. framework</div>
+      <ul>
+        <li><b>Distinguishability</b>: the attribute lets different entities be told apart.</li>
+        <li><b>Representation condition</b>: a valid measure obeys it.</li>
+        <li><b>Equivalence of units</b>: each unit contributing to the measure is equivalent.</li>
+        <li><b>Possible equal values</b>: different entities can have the same value (within measurement error).</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="name">Applied to WMC</div>
+      <ul>
+        <li>Distinguishability: <b>satisfied</b> (different method counts or complexities give different values).</li>
+        <li>Representation: <b>conditionally satisfied</b> (depends on the method-complexity measure, e.g. CC, being valid).</li>
+        <li>Equivalence of units: <b>satisfied if one measure is used</b> for every method (all CC or all <dfn data-g="g-loc">LOC</dfn>); not if mixed.</li>
+        <li>Possible equal values: <b>satisfied</b> (<dfn data-g="g-wmc">WMC</dfn>(A) = WMC(B) = 10 with different designs).</li>
+      </ul>
+    </div>
+  </div>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">04</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q58</span><span class="tag">validation type</span>
+    <p>Theoretical or empirical? (a) Prove the metric meets Weyuker's properties. (b) Correlate the metric with defects in 10 projects. (c) Check the scale type. (d) Check that the data can be collected with a tool.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) theoretical · (b) empirical · (c) theoretical · (d) empirical (feasibility)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q59</span><span class="tag">Kitchenham</span>
+    <p>A team computes WMC using CC for some methods and LOC for others. Which Kitchenham property fails? Name the other three.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Equivalence of units fails. Others: distinguishability, representation condition, possible equal values.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">05</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Correlating a metric with defects in ten projects is…", "o": ["theoretical validation", "empirical validation", "not validation"], "a": 1, "w": "It uses real data."}, {"q": "WMC computed with CC for some methods and LOC for others breaks…", "o": ["distinguishability", "equivalence of units", "possible equal values"], "a": 1, "w": "Every unit must contribute the same way."}, {"q": "Representational theory rests on…", "o": ["a homomorphism between the empirical and numerical worlds", "a regression model", "expert opinion"], "a": 0, "w": "The mapping must preserve the relations."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">06</span><h2>Sources</h2></div>
+<ul><li>B. Kitchenham, S. L. Pfleeger and N. Fenton, “Towards a framework for software measurement validation”, IEEE TSE, 1995.</li><li>E. Weyuker, “Evaluating software complexity measures”, IEEE TSE, 1988.</li><li>J. Cherniavsky and C. Smith, IEEE TSE, 1991.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="detecting-smells.html"><span class="mono">← Previous</span><b>Detecting smells with metrics</b></a><a class="nx" href="proposing-a-metric.html"><span class="mono">Next →</span><b>Proposing a metric</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#theoretical-and-empirical-validation">Theoretical and empirical validation</a><a href="#the-kitchenham-framework">The Kitchenham framework</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

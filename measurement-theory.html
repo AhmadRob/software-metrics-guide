@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation and models · Software Metrics: a study guide</title>
+<meta name="description" content="A measure is valid only if the numbers behave like the real world . This is the representation condition , and it is the test every metric must pass.">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html" aria-current="page">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">M(A)</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations</span></div><h1>Representation and models</h1><p class="lede">A measure is valid only if the numbers <b>behave like the real world</b>. This is the <b>representation condition</b>, and it is the test every metric must pass.</p><div class="meta"><span class="mono">≈ 7 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Representational theory</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>A number that breaks the <dfn data-g="g-representation-condition">representation condition</dfn> still looks precise, but it can lead to wrong decisions.</span></li><li><span>The richer the real-world relations you want to keep, the fewer valid measures exist.</span></li><li><span>Every software metric is built on a model of the thing it measures. A bad model gives a bad metric.</span></li></ul>
+</section><section class="blk reveal" id="representational-theory"><div class="sh"><span class="mono">02</span><h2>Representational theory</h2></div>
+<div class="two">
+    <div>
+      <h4>Representational theory</h4>
+      <p>Data must <b>represent</b> the attribute, and manipulating the data must <b>preserve</b> the relationships we observe among entities.</p>
+      <p><b><dfn data-g="g-empirical-relation">Empirical relation</dfn></b> = relationship among real-world entities: unary (A is tall), binary (A taller than B), ternary (A on B’s shoulders is taller than C).</p>
+      <p><b>Measurement</b> = the mapping from the empirical world to the formal (numeric) world. <b>Measure</b> = the number or symbol assigned to the entity.</p>
+      <p>Some empirical relations are not agreed yet (personal preference: which meal is tastier) → rating formats.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Representation condition: Joe taller than Fred maps to 72 greater than 63">
+        <g class="doodle" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <circle cx="40" cy="30" r="10" fill="var(--sheet)"/><path d="M40 40v50M40 55l-14 14M40 55l14 14M40 90l-10 30M40 90l10 30"/>
+          <circle cx="90" cy="60" r="9" fill="var(--sheet)"/><path d="M90 69v36M90 80l-11 10M90 80l11 10M90 105l-8 20M90 105l8 20"/>
+        </g>
+        <text x="40" y="140" text-anchor="middle" font-size="14">Joe</text><text x="90" y="140" text-anchor="middle" font-size="14">Fred</text>
+        <path d="M52 28 Q200 0 268 60" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+        <path d="M100 58 Q190 40 228 90" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+        <text x="280" y="80" font-size="20" class="mono" style="fill:var(--blue)">72</text><text x="222" y="110" font-size="20" class="mono" style="fill:var(--blue)">63</text>
+        <text x="190" y="20" font-size="15">M</text>
+        <text x="160" y="160" text-anchor="middle" font-size="14">Joe taller than Fred ⇔ M(Joe) &gt; M(Fred)</text>
+      </svg>
+      <figcaption>The empirical relation is preserved under M as a numerical relation.</figcaption>
+    </figure>
+  </div>
+
+
+  <div class="f-card">
+    <div class="name">Representation condition</div>
+    <p>Mapping M must map entities to numbers and empirical relations to numerical relations so that they preserve each other <b>both ways</b> (“if and only if”).</p>
+    <div class="tbl-wrap"><table><thead><tr><th>Empirical relation</th><th>Numerical relation</th></tr></thead><tbody>
+      <tr><td>A taller than B</td><td>M(A) &gt; M(B)</td></tr>
+      <tr><td>A is tall</td><td>M(A) &gt; 70</td></tr>
+      <tr><td>A much taller than B</td><td>M(A) &gt; M(B) + 15</td></tr>
+      <tr><td>A higher than B if sitting on C’s shoulders</td><td>0.7 M(A) + 0.8 M(C) &gt; M(B)</td></tr>
+    </tbody></table></div>
+    <p><b>Facts:</b> Frankie is taller than Wonderman · Frankie and Wonderman are tall, Peter is not · Frankie and Wonderman are both much taller than Peter, but Frankie is not much taller than Wonderman · Peter sitting on Wonderman’s shoulders is higher than Frankie.</p>
+    <p><b>Valid mapping:</b> Wonderman 72, Frankie 84, Peter 42. Checks: 84 &gt; 72 · 72 &gt; 70 · 84 &gt; 42+15 = 57 · 72 &gt; 57 · 0.7(42) + 0.8(72) = 87 &gt; 84 ✓.</p>
+    <p><b>Invalid mapping:</b> Peter = 60. Then Peter + 15 = 75 and Wonderman 72 &gt; 75 is false, but Wonderman <b>is</b> much taller than Peter → “much taller than” breaks.</p>
+  </div>
+</section><section class="blk reveal" id="key-stages-of-formal-measurement"><div class="sh"><span class="mono">03</span><h2>Key stages of formal measurement</h2></div>
+<div class="flow">
+    <div>Identify the attribute for some real-world entities</div>
+    <div>Identify empirical relations for the attribute</div>
+    <div>Identify numerical relations for each empirical relation</div>
+    <div>Define the mapping from entities to numbers</div>
+    <div>Check numerical relations preserve and are preserved by empirical ones (representation condition)</div>
+  </div>
+
+  <p><b>Failure criticality example:</b> 3 classes (delayed response, incorrect output, data loss). With only class membership any 3 different numbers work (6, 4, 69). After learning data loss &gt; incorrect output &gt; delayed response, M must satisfy M(data loss) &gt; M(incorrect) &gt; M(delayed), e.g. 69 &gt; 4 &gt; 3. The old mapping (6, 4, 69) now fails.</p>
+
+  <div class="tip"><b>Rule:</b> many valid measures may exist (inch, cm, feet). The <b>richer</b> the empirical relation system, the <b>fewer</b> valid measures (more conditions to satisfy).</div>
+</section><section class="blk reveal" id="models-direct-and-indirect-measures"><div class="sh"><span class="mono">04</span><h2>Models, direct and indirect measures</h2></div>
+<div class="two">
+    <div>
+      <h4>Measurement and models</h4>
+      <p>A model strips unnecessary detail and shows one view (cost models show only cost factors). Forms: equations, mappings, diagrams. Every measure needs a model to explain how it is derived and how to read results.</p>
+      <p><b><dfn data-g="g-loc">LOC</dfn> needs a program model:</b> program vs subroutine? several statements on one line? comment lines? data declarations? different languages? versions on different platforms?</p>
+      <p><b>Defining attributes:</b> don’t focus only on the maths. First identify the characteristics of the thing and a model that links them, then define measures. Bad examples: dog intelligence by IQ test.</p>
+    </div>
+    <div>
+      <div class="f-card">
+        <div class="name">McCabe cyclomatic number</div>
+        <div class="formula"><math display="block"><mi>V</mi><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mi>e</mi><mo>−</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></math></div>
+        <p>e = edges, n = nodes, d = decisions. = number of <dfn data-g="g-linearly-independent-path">linearly independent paths</dfn>. Example: 4 decisions → V(G) = 5.</p>
+        <p class="view">Criticism: many programs with many decisions are still easy to understand → <dfn data-g="g-v-g">V(G)</dfn> can mislead as a complexity measure.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <h4>Direct vs indirect measures</h4>
+
+  <div class="two">
+    <div><p><b>Direct</b>: no other attribute needed. Height, mass, volume · LOC · test schedule (elapsed hours) · number of defects · months worked.</p></div>
+    <div><p><b>Indirect</b>: combines measures, needs a model (density = mass / volume). Productivity = LOC / person-months · module <dfn data-g="g-defect-density">defect density</dfn> = defects / size · defect detection density = defects / total defects · requirements stability = initial reqs / total reqs · test effectiveness = items covered / total items · system spoilage = effort fixing faults / total effort.</p></div>
+  </div>
+
+  <p class="view">Example: raw fault counts per system area (direct) point at 5 large subsystems; fault density (indirect, faults/<dfn data-g="g-kloc">KLOC</dfn>) reveals a small area (4 KLOC of a 2-million-line system) as the real problem.</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">05</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">representation condition</span>
+    <p>Empirical facts: A is much taller than C; B is not much taller than C; A is not much taller than B. Rule: much taller ⇔ M(x) &gt; M(y) + 15. Check mapping 1: A 80, B 70, C 60. Mapping 2: A 80, B 70, C 50.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Mapping 1: 80 &gt; 75 ✓ · 70 &gt; 75 false ✓ · 80 &gt; 85 false ✓ → <b>valid</b>.<br>Mapping 2: B vs C: 70 &gt; 65 is true, but B is <b>not</b> much taller than C → <b>violates</b> the condition.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q3</span><span class="tag">McCabe · direct/indirect</span>
+<pre><span class="k">if</span> (a) { ... }
+<span class="k">while</span> (b) {
+  <span class="k">if</span> (c) { ... }
+}</pre>
+    <p>(a) V(G) of this code? (b) A flow graph has 11 edges and 9 nodes; V(G)? (c) Direct or indirect: test effectiveness ratio, number of defects found, system spoilage, months worked, requirements stability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) d = 3 → V(G) = <b>4</b>. (b) 11 − 9 + 2 = <b>4</b>. (c) indirect · direct · indirect · direct · indirect.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">06</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "The representation condition must hold…", "o": ["only from the real world to the numbers", "only from the numbers to the real world", "both ways (if and only if)"], "a": 2, "w": "Empirical relation holds ⇔ numerical relation holds."}, {"q": "Which statement about valid measures is true?", "o": ["There is always exactly one valid measure", "A richer empirical relation system leaves fewer valid measures", "Any mapping to numbers is a valid measure"], "a": 1, "w": "More relations to preserve means more conditions, so fewer mappings qualify."}, {"q": "Defect density (defects ÷ KLOC) is…", "o": ["a direct measure", "an indirect measure", "not a measure"], "a": 1, "w": "It combines two measures through a model, so it is indirect."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">07</span><h2>Sources</h2></div>
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 2.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="what-is-measurement.html"><span class="mono">← Previous</span><b>What measurement is</b></a><a class="nx" href="scales.html"><span class="mono">Next →</span><b>Scales and meaningfulness</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#representational-theory">Representational theory</a><a href="#key-stages-of-formal-measurement">Key stages of formal measurement</a><a href="#models-direct-and-indirect-measures">Models, direct and indirect measures</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

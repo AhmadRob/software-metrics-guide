@@ -1,0 +1,57 @@
+<!--meta {"lede": "<b>Validation</b> shows that a metric really measures the attribute it claims. <b>Theoretical</b> validation checks the definition; <b>empirical</b> validation checks it against real data.", "read": 6, "level": 2, "source": "Kitchenham, Pfleeger &amp; Fenton, 1995", "ghost": "✓"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Without validation a metric is only a number, and decisions based on it cannot be trusted.</span></li><li><span>A metric can pass every theoretical property and still be useless in practice.</span></li><li><span>Empirical results depend on the projects studied, so they must be replicated.</span></li></ul>
+</section>
+<section data-title="Theoretical and empirical validation">
+<p><b>Validation</b> = showing that a metric truly measures the attribute it claims. Without it, a metric is only a number and decisions based on it can't be trusted.</p>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Aspect</th><th>Theoretical validation</th><th>Empirical validation</th></tr></thead><tbody>
+    <tr><td>Check</td><td>analytical, from measurement theory</td><td>experimental, from real data</td></tr>
+    <tr><td>Asks</td><td>is the metric well defined? does it obey measurement rules?</td><td>does it work in practice? does it agree with real systems?</td></tr>
+    <tr><td>How</td><td>state the definition formally, then prove or disprove each property</td><td>build a tool, collect data from real projects (several languages and domains), analyse distributions, correlations, predictive power</td></tr>
+    <tr><td>When</td><td>before any data, from the definition only</td><td>after the metric and a collection tool exist</td></tr>
+    <tr><td>Typically checks</td><td>representation condition · scale type · formal properties (e.g. Weyuker's six)</td><td>feasibility (can we collect it?) · distribution (across classes, projects, languages) · external validity (correlates with defects, effort, maintainability?)</td></tr>
+    <tr><td>Forms</td><td>representational theory · property-based (axiomatic, analytical, algebraic): Weyuker, Kitchenham, Briand</td><td>experiments · case studies · surveys</td></tr>
+    <tr><td>Limitation</td><td>passing all properties does not guarantee usefulness (Cherniavsky &amp; Smith, 1991)</td><td>results depend on the projects studied → replicate before generalizing</td></tr>
+  </tbody></table></div>
+
+  <p><b>Why theory matters:</b> a metric that fails the representation condition still produces numbers, but they don't reflect reality; the wrong scale type gives meaningless statements (e.g. averaging an ordinal scale). Representational theory rests on a <b>homomorphism</b> between the empirical and numerical worlds.</p>
+</section>
+<section data-title="The Kitchenham framework">
+<div class="two">
+    <div class="f-card">
+      <div class="name">Kitchenham et al. framework</div>
+      <ul>
+        <li><b>Distinguishability</b>: the attribute lets different entities be told apart.</li>
+        <li><b>Representation condition</b>: a valid measure obeys it.</li>
+        <li><b>Equivalence of units</b>: each unit contributing to the measure is equivalent.</li>
+        <li><b>Possible equal values</b>: different entities can have the same value (within measurement error).</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="name">Applied to WMC</div>
+      <ul>
+        <li>Distinguishability: <b>satisfied</b> (different method counts or complexities give different values).</li>
+        <li>Representation: <b>conditionally satisfied</b> (depends on the method-complexity measure, e.g. CC, being valid).</li>
+        <li>Equivalence of units: <b>satisfied if one measure is used</b> for every method (all CC or all LOC); not if mixed.</li>
+        <li>Possible equal values: <b>satisfied</b> (WMC(A) = WMC(B) = 10 with different designs).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q58</span><span class="tag">validation type</span>
+    <p>Theoretical or empirical? (a) Prove the metric meets Weyuker's properties. (b) Correlate the metric with defects in 10 projects. (c) Check the scale type. (d) Check that the data can be collected with a tool.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) theoretical · (b) empirical · (c) theoretical · (d) empirical (feasibility)</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q59</span><span class="tag">Kitchenham</span>
+    <p>A team computes WMC using CC for some methods and LOC for others. Which Kitchenham property fails? Name the other three.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Equivalence of units fails. Others: distinguishability, representation condition, possible equal values.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Correlating a metric with defects in ten projects is…", "o": ["theoretical validation", "empirical validation", "not validation"], "a": 1, "w": "It uses real data."}, {"q": "WMC computed with CC for some methods and LOC for others breaks…", "o": ["distinguishability", "equivalence of units", "possible equal values"], "a": 1, "w": "Every unit must contribute the same way."}, {"q": "Representational theory rests on…", "o": ["a homomorphism between the empirical and numerical worlds", "a regression model", "expert opinion"], "a": 0, "w": "The mapping must preserve the relations."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>B. Kitchenham, S. L. Pfleeger and N. Fenton, “Towards a framework for software measurement validation”, IEEE TSE, 1995.</li><li>E. Weyuker, “Evaluating software complexity measures”, IEEE TSE, 1988.</li><li>J. Cherniavsky and C. Smith, IEEE TSE, 1991.</li></ul>
+</section>

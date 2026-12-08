@@ -1,0 +1,48 @@
+<!--meta {"lede": "A metrics program succeeds or fails on its <b>data</b>. Good data is correct, accurate, precise, consistent, time-stamped and repeatable.", "read": 4, "level": 1, "source": "Metrics data collection", "ghost": "DB"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Bad data makes every later analysis wrong, however good the metric.</span></li><li><span>Collection that is slow or intrusive gets skipped, so keep it simple.</span></li><li><span>Most organizations collect quality, cost and duration data.</span></li></ul>
+</section>
+<section data-title="What good data is">
+<div class="tbl-wrap"><table><thead><tr><th>Good data is…</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><b>Correct</b></td><td>collected exactly by the metric's definition rules</td></tr>
+    <tr><td><b>Accurate</b></td><td>small difference from the actual value (a digital clock beats an analog one)</td></tr>
+    <tr><td><b>Precise</b></td><td>has the number of decimal places needed</td></tr>
+    <tr><td><b>Consistent</b></td><td>same from one device or person to another</td></tr>
+    <tr><td><b>Time-stamped</b></td><td>linked to an activity or time period</td></tr>
+    <tr><td><b>Repeatable</b></td><td>the collection can be repeated in other studies</td></tr>
+  </tbody></table></div>
+
+  <div class="two">
+    <div>
+      <h4>Defining data: developer effort</h4>
+      <ul><li><b>Raw</b>: weekly time sheets per staff member</li><li><b>Refined</b>: effort so far, per developer, per phase</li><li><b>Indirect</b> (analysis): average effort per staff member, effort per design component</li></ul>
+      <p>Organizations differ in goals and culture, so they use different metrics, but share problems: most collect data on <b>quality, cost and duration</b>. Quality data shows how many problems were found, how effective prevention, detection and removal are, whether the product is ready for release, and how it compares with earlier or competing versions.</p>
+    </div>
+    <div>
+      <h4>Ensuring accurate, complete data</h4>
+      <ul><li>Keep procedures simple</li><li>Avoid unnecessary recording</li><li>Train staff in why and how to record</li><li>Return results to the providers promptly, in a useful form</li><li>Validate all data at a central collection point</li></ul>
+      <p>Manual recording is biased and slow; automatic capture is desirable (sometimes essential), though sometimes manual is the only option.</p>
+    </div>
+  </div>
+</section>
+<section data-title="Planning, storing and extracting">
+<div class="flow"><div>Decide which products to measure</div><div>Put them under configuration control</div><div>Choose attributes and how indirect measures are derived (→ which raw data, when)</div><div>Devise IDs for every entity</div><div>Set procedures for forms, analysis and reporting</div><div>Plan when to collect: process vs product data</div></div>
+
+  <p><b>Storing:</b> a DBMS organizes, stores and retrieves data with better definition, insertion, deletion, update and extraction than paper or flat files, and keeps data consistent and correct. <b>Extracting:</b> database utilities make extraction and calculation of indirect metrics simpler; analysis follows.</p>
+
+  <p class="view">Examples: a metrics database whose ER model links OO systems, classes (with parents), attributes, methods (signature, modifier, LOC), parameters and data types · the OOMeter tool (Java, C++ and UML parsers → abstract representation → central metrics repository → metrics such as CBO, MPC, DIT, NOC) · <b>SMM</b> (OMG Structured Metrics Metamodel): an extensible metamodel to exchange measures and measurement information · <b>SPMDL</b> (Software Product Metrics Definition Language): an XML-based language to define metrics precisely and reusably.</p>
+
+  <div class="tip"><p>A metrics program succeeds or fails on its data collection. Keep it simple and non-intrusive. Problem data needs a classification scheme where every problem fits <b>one</b> class and no two classes overlap.</p></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q61</span><span class="tag">good data</span>
+    <p>Which property is broken? (a) Effort is recorded in whole hours when minutes are needed. (b) Two testers count the same defects differently. (c) Defects are counted with a different rule than the metric defines. (d) Records have no date. (e) Weekly time sheets, effort per phase, and average effort per developer are which kind of data?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) precise · (b) consistent · (c) correct · (d) time-stamped · (e) raw · refined · indirect</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "Two testers count the same defects differently. Which property is broken?", "o": ["precise", "consistent", "time-stamped"], "a": 1, "w": "Consistent: the same from one person or device to another."}, {"q": "Average effort per developer is which kind of data?", "o": ["raw", "refined", "indirect"], "a": 2, "w": "It is computed during analysis."}, {"q": "SPMDL is…", "o": ["an XML language to define metrics", "a database engine", "a test tool"], "a": 0, "w": "Software Product Metrics Definition Language."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 5.</li><li>OMG, Structured Metrics Metamodel (SMM).</li></ul>
+</section>

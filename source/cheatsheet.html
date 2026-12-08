@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Software Metrics · Cheat sheet</title><style>@page{size:A4;margin:8.5mm 8mm 10.5mm}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111214;--soft:#3b3b41;--mut:#6c6c73;--line:rgba(17,18,20,.14);--paper:#f4f2ed;--red:#c0102b;--rs:#fbeef0;--ok:#16794a}
+body{font:7.3pt/1.32 "Inter",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mono,code{font-family:"DejaVu Sans Mono",monospace;font-size:.9em}
+code{background:var(--paper);padding:0 2pt;border-radius:2pt}
+header{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:10pt;padding:0 0 9pt;margin-bottom:6pt;
+ background:repeating-linear-gradient(90deg,var(--ink) 0 .45pt,transparent .45pt 4pt) bottom/100% 3pt no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 .6pt,transparent .6pt 20pt) bottom/100% 6pt no-repeat;border-bottom:.8pt solid var(--ink)}
+header .brand{font:800 8pt "Inter Display",sans-serif;letter-spacing:-.02em}header .brand em{font-style:normal;color:var(--red)}
+header h1{font:800 19pt/1 "Inter Display",sans-serif;letter-spacing:-.04em;margin-top:2pt}
+header h1 span{color:var(--red)}
+header .sub{font:500 6.4pt "DejaVu Sans Mono",monospace;color:var(--mut);margin-top:3pt;letter-spacing:.02em}
+header .r{text-align:right;color:var(--mut);font-size:6.6pt;line-height:1.45;max-width:62mm}
+header .r b{color:var(--ink);font-weight:600}
+header::after{content:"";position:absolute;bottom:-1.2pt;left:58%;width:1.6pt;height:10pt;background:var(--red)}
+.cols{column-count:3;column-gap:4.4mm;column-rule:.4pt solid var(--line)}
+.part{break-after:avoid;font:800 9.5pt/1.1 "Inter Display",sans-serif;letter-spacing:-.02em;margin:7pt 0 0;padding-top:4pt;border-top:1.4pt solid var(--ink)}
+.part span{display:block;font:600 5.8pt "DejaVu Sans Mono",monospace;color:var(--red);letter-spacing:.12em;margin-bottom:1pt}
+.part:first-child{margin-top:0}
+h2{font:700 8.4pt/1.15 "Inter Display",sans-serif;letter-spacing:-.015em;margin:6pt 0 3pt;padding-bottom:2pt;border-bottom:.5pt solid var(--line);break-after:avoid}
+h2 i{font:600 6.2pt "DejaVu Sans Mono",monospace;color:var(--red);font-style:normal;margin-right:3pt;vertical-align:1pt}
+h2 small{font:400 6.2pt "DejaVu Sans Mono",monospace;color:var(--mut);letter-spacing:0;margin-left:2pt}
+h3{font-size:7.4pt;font-weight:700;margin:4pt 0 1.5pt;break-after:avoid}
+p{margin:1.6pt 0}
+ul{padding-left:8pt;margin:1pt 0}li{margin:.6pt 0}li::marker{color:var(--red)}
+b{font-weight:700}
+.blk{break-inside:avoid;margin-bottom:2pt}
+table{border-collapse:collapse;width:100%;margin:2pt 0 3pt;font-size:6.9pt;line-height:1.25;break-inside:avoid}
+th{font:600 5.8pt "DejaVu Sans Mono",monospace;letter-spacing:.03em;color:var(--mut);text-align:left;border-bottom:.7pt solid var(--ink);padding:1.4pt 2pt}
+td{border-bottom:.35pt solid var(--line);padding:1.4pt 2pt;vertical-align:top}
+td.c,th.c{text-align:center}
+tr:last-child td{border-bottom:none}
+.f{background:var(--paper);border-radius:3pt;padding:2.6pt 4.5pt 3pt;margin:2.2pt 0;break-inside:avoid;
+ background-image:repeating-linear-gradient(90deg,var(--line) 0 .4pt,transparent .4pt 3pt);background-size:100% 1.6pt;background-position:bottom;background-repeat:no-repeat}
+.f b.n{font-size:7.5pt}
+.trap{border-left:1.6pt solid var(--red);background:var(--rs);padding:2.5pt 4.5pt;margin:3pt 0;border-radius:0 3pt 3pt 0;break-inside:avoid}
+.trap::before{content:"MISTAKE  ";font:700 5.8pt "DejaVu Sans Mono",monospace;color:var(--red);letter-spacing:.06em}
+.dn{color:var(--red);font-weight:700}.up{color:var(--ok);font-weight:700}
+.k{color:var(--mut)}
+.x{color:var(--red);font-weight:700}.v{color:var(--ok);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.95em;margin:0 1pt}
+.fr>span:first-child{border-bottom:.6pt solid currentColor;padding:0 1.5pt}
+</style></head><body>
+<header>
+  <div><div class="brand">Metrics<em>.</em>guide</div><h1>Software Metrics <span>·</span> Cheat sheet</h1><div class="sub">every formula, rule and trap · <span class="dn">↓</span> lower is better · <span class="up">↑</span> higher is better</div></div>
+  <div class="r">Based on <b>SWE 539 Software Metrics</b>, taught by <b>Dr. Mohammad Alshayeb</b>, KFUPM<br>Prepared by Ahmed Abu Alrob<br><span class="mono">ahmadrob.github.io/software-metrics-guide</span></div>
+</header>
+<div class="cols">
+
+<div class="part"><span>PART 1</span>Foundations</div><h2><i>01</i> What measurement is</h2>
+<p><b>Measurement</b> = assign numbers/symbols to <b>attributes</b> of <b>entities</b> by clear rules. Entity = object or event; attribute = property. Accuracy = instrument + definition.</p>
+<p><b>Direct</b>: distance, # classes. <b>Indirect</b> (combined): speed, LOC/h, bugs/KLOC, league points.</p>
+<p>Galileo: make measurable. DeMarco: can't control what you can't measure. <b>Gilb fuzzy targets</b>: no clear goals ⇒ goals not met clearly.</p>
+<p><b>Why</b>: understand (baselines) → control (predict, adjust) → improve. Every measure needs a clear goal. Managers: cost, productivity, quality, satisfaction, improvement. Engineers: testable requirements, faults found, goals met, future.</p>
+<p>Measurement makes concepts <b>visible</b> ⇒ understandable, controllable; proposing a measure opens debate. Measure even healthy projects: control, don't just run. Blue walls / IQ: is it a real measure? “Twice as tall” OK (ratio) but not “twice as hot” in °C (interval). Estimating weight from a screen with no instruments = guessing.</p>
+<p><b>Who measures</b>: developers (requirements, design quality, code ready to test) · managers (delivery date, budget) · customers (requirements met, quality) · maintainers (what to upgrade).</p>
+<p><b>Scope</b>: quality models (operation: usability, reliability, efficiency; revision: reusability, maintainability, portability, testability) · reliability · security · structural/complexity · capability maturity · management by metrics · method/tool evaluation.</p>
+<p><b>Metrics show</b>: whether process/product improves · baselines and goals · causes of defects · requirements likely to change · error-prone modules · testing needed per module.</p>
+
+<h2><i>02</i> Representation &amp; scales</h2>
+<p><b>Representational theory</b>: data represent the attribute; manipulation preserves observed relations. Empirical relations: unary, binary, ternary. Measurement = mapping; measure = assigned number. Unagreed relations (preference: tastier meal) ⇒ rating formats.</p>
+<div class="f"><b class="n">Representation condition</b>: empirical relation ⇔ numerical relation (both ways). Tall ⇔ M &gt; 70 · much taller ⇔ M(A) &gt; M(B) + 15 · shoulders: 0.7M(A) + 0.8M(C) &gt; M(B). Facts: F taller than W; F, W tall, P not; F, W much taller than P; F not much taller than W; P on W’s shoulders higher than F. Valid W72 F84 P42; <span class="x">P60 breaks</span> (72 &gt; 75 false).</div>
+<p><b>Stages</b>: attribute → empirical relations → numerical relations → mapping → check representation condition. Failure criticality: add order ⇒ M(data loss) &gt; M(incorrect) &gt; M(delayed). <b>Richer system ⇒ fewer valid measures.</b></p>
+<p><b>Models</b>: LOC needs rules (subroutines, multi-statement lines, comments, declarations, languages, platforms). <b>McCabe V(G) = e − n + 2 = d + 1</b> (4 decisions ⇒ 5); can mislead.</p>
+<p><b>Direct</b>: LOC, test hours, # defects, months. <b>Indirect</b>: LOC/PM, defect density, defect detection density, requirements stability, test effectiveness, system spoilage. <span class="k">Faults per area (direct) vs faults/KLOC (indirect): a 4 KLOC area of a 2-million-line system is the real problem.</span></p>
+<p><b>Admissible transformation</b> = map between acceptable measures. More restrictive ⇒ more sophisticated scale (richness: nominal &lt; ordinal &lt; interval &lt; ratio &lt; absolute).</p>
+<table><tr><th>Scale</th><th>Admissible M′</th><th>Ops</th><th>Example</th></tr>
+<tr><td>Nominal</td><td>any 1-1</td><td>mode, count</td><td>fault type, language</td></tr>
+<tr><td>Ordinal</td><td>monotonic ↑</td><td>+ median</td><td>severity, pain faces</td></tr>
+<tr><td>Interval</td><td>aM + b, a&gt;0</td><td>+ mean, ±</td><td>°C, dates</td></tr>
+<tr><td>Ratio</td><td>aM, a&gt;0</td><td>+ ×÷, zero</td><td>LOC, ms, TB, SR</td></tr>
+<tr><td>Absolute</td><td>M only</td><td>all</td><td># failures, # people</td></tr></table>
+<p>Ordinal 1,2,3,4,10 <span class="v">✓</span> · 1,2,3,4,<b>4</b> <span class="x">✗</span> · 1,3,2,4,10 <span class="x">✗</span>. Interval 2,4,6,8 <span class="v">✓</span> · 1,3,5,8 <span class="x">✗</span>. Ratio 3,6,9,12 <span class="v">✓</span> · 1,2,4,8 <span class="x">✗</span>.</p>
+<div class="f"><b class="n">Meaningful</b> = truth value invariant under admissible transformations (≠ true). <span class="v">✓</span> ≥ 100 errors · twice as long to fix · twice as tall · temp. difference doubled · "week has 8 days" (false). <span class="x">✗</span> cost ≥ 100 (no unit) · twice as hot (40 vs 20 °C ≠ 104 vs 68 °F) · twice as critical (ordinal).</div>
+<p><b>Ordinal mean flips</b>: scale 1–5; X = trivial, simple ×2, moderate, incomprehensible; Y = simple, moderate ×3, complex ×3. X mean 2.6 → 3.6 when incomprehensible = 10; Y = 23/7 ≈ 3.29. Medians X 2, Y 3 stay ⇒ use <b>median</b>.</p>
+<p><b>Central tendency</b>: mean, median, mode · <b>dispersion</b>: max, min, std. dev. Attributes not directly measurable ⇒ vectors of measures combined into an indirect measure.</p>
+<p><b>Objective</b>: same value for anyone. <b>Subjective</b>: depends on person/environment (diving vs running); still useful.</p>
+
+<h2><i>03</i> Classifying measures &amp; GQM</h2>
+<table><tr><th>Entity</th><th>Internal</th><th>External</th></tr>
+<tr><td>Process (activities)</td><td>duration, effort, # incidents (only direct ones)</td><td>cost-effectiveness, inspection effectiveness</td></tr>
+<tr><td>Product (any artifact)</td><td>LOC, complexity, coupling</td><td>reliability, usability, failures, search time</td></tr>
+<tr><td>Resource (personnel, material, methods)</td><td>team size, price</td><td>productivity, tool usability</td></tr></table>
+<p><b>Internal</b> = entity alone, no execution. <b>External</b> = with environment, harder, late ⇒ predict from internal. Resources: magnitude, cost, quality. Research: link internal ↔ external; measure directly.</p>
+<p class="k">Samples: development (elapsed days, milestone dates, staff-hours) · test (tests scheduled, executed, passed) · system size (modules, DFD bubbles, function points, SLOC, memory) · defect density (per KLOC, per FP) · staff (team size, years of experience) · time (start/due dates).</p>
+<p class="k">AT&amp;T inspection: effort/KLOC, faults/KLOC · testing: errors, duration, cost per sub-process · AI review: defects/1000 lines, comment precision, cost/defect.</p>
+<div class="f"><b class="n">GQM</b>: goals → questions → metrics. Template: Analyze ⟨object⟩ for the purpose of ⟨purpose⟩ with respect to ⟨quality focus⟩ from the view of ⟨perspective⟩ in the context of ⟨context⟩. Alt: Purpose · Perspective · Environment. <b>Metric answering no question ⇒ drop.</b></div>
+<p><b>Unit-test example</b>: M1 tests/week · M2 time per test · M3 tests that find a defect · M4 unit-test defects · M5 integration defects unit test missed · M6 tests added. Q1 test time → M1, M2 · Q2 effectiveness → M1, M2, M4 · Q3 last added tests → M1, M3, M5, M6 (one metric, many questions). <span class="k">Other trees: coding standard, inspection, reliability, maintainability, LLM-generated tests.</span></p>
+<table><tr><th>CMMI</th><th>Level</th></tr>
+<tr><td>1 Initial</td><td>ad hoc, heroics</td></tr><tr><td>2 Managed</td><td>planned, monitored, reviewed</td></tr>
+<tr><td>3 Defined</td><td>standards, procedures, tools</td></tr><tr><td>4 Quant. managed</td><td>quantitative quality objectives</td></tr>
+<tr><td>5 Optimizing</td><td>continual quantitative improvement</td></tr></table>
+<p><b>Level 2</b>: 7 process areas, 15 goals: configuration mgmt · measurement &amp; analysis · monitoring &amp; control · planning · process &amp; quality assurance · requirements mgmt · supplier agreements. <span class="k">CM: identify items, CM system, baselines, track/control changes, records, audits.</span></p>
+<p><b>High-level goals</b>: productivity, quality, risk. Productivity subgoals: staff skills, managerial skills, technology; early problem detection, right technology, reuse.</p>
+<p><b>Maturity → metrics</b> ("requirements maintainable?"): L1 count reqs + changes · L2 + type, changes per type · L3 + traceability. More mature ⇒ richer measures.</p>
+
+<h2><i>04</i> Empirical studies</h2>
+<p>Studies <b>support or refute</b>, never prove. Theory: cause → effect construct; observation: treatment (independent) → output (dependent).</p>
+<p><b>Design principles</b>: level of control (decides type) · goals &amp; hypotheses · variable control · validity threats · human subjects.</p>
+<p><b>Exploratory</b> (qualitative: interviews, observation) vs <b>explanatory</b> (quantitative: cause–effect, statistics).</p>
+<table><tr><th>Type</th><th>Scale</th><th>Key</th></tr>
+<tr><td>Controlled experiment</td><td>small</td><td>high control, planned, academia</td></tr>
+<tr><td>Case study (= quasi-exp.)</td><td>typical</td><td>document a typical project; planned or retrospective</td></tr>
+<tr><td>Survey</td><td>large</td><td>retrospective, no manipulation</td></tr></table>
+<p><b>Quasi-experiment</b>: no random assignment (IV is a participant trait: experience, gender).</p>
+<p><b>Choose</b>: retrospective ⇒ survey / case study · high control ⇒ experiment (risky, e.g. safety-critical ⇒ case study) · no replication ⇒ case study · cheap replication ⇒ experiment. Experiment = high control &amp; replication, low difficulty &amp; cost; more generalizable.</p>
+<p><b>Hypothesis</b>: quantifiable (fewer defects/KLOC). Surrogate measures risk construct validity. <b>H0</b> = no difference; reject only if p &lt; 5%; then HA1 / HA2.</p>
+<p><b>State variable</b> (independent). Experiment samples <b>over</b> it; case study samples <b>from</b> it (typical value). Control language C vs experimental Java, all else equal. NASA: Ada beat FORTRAN on 3rd use. No control of subject selection ⇒ case study. Toy or field setting.</p>
+<table><tr><th>Validity</th><th>Threat example</th></tr>
+<tr><td>Conclusion (statistics)</td><td>wrong test, small sample, too many variables</td></tr>
+<tr><td>Construct (right measure)</td><td>faults/KLOC timing</td></tr>
+<tr><td>Internal (real cause)</td><td>hidden variables, no causal theory, B causes A, repeated testing</td></tr>
+<tr><td>External (generalize)</td><td>students vs professionals</td></tr></table>
+<p>Design to minimise threats <b>before</b> the study, not after.</p>
+<p><b>Human subjects</b> (45 CFR 46.102(d)): data by interaction, or identifiable private info. Main risk: privacy. <b>IRB</b>: protections (encrypt, destroy IDs) and likely impact.</p>
+
+<div class="part"><span>PART 2</span>Measuring code and design</div><h2><i>05</i> Size <small>internal, static</small></h2>
+<p>Size alone ≠ effort (redundancy, complexity) · productivity (functionality) · cost (reuse). Properties: <b>nonnegativity · null value · additivity</b> M1 ∪ M2 = M1 + M2 − M1 ∩ M2.</p>
+<div class="f"><b class="n">LOC</b> = NCLOC + CLOC (blank lines in neither). NCLOC = ELOC = not comment, not blank. Density = CLOC / LOC (indirect). Rules can differ ×5: Ada counts 30 · 24 · 20 · 17 · 13 · 6. Others: bytes, CHAR.</div>
+<p><b>Design size</b>: procedures, arguments, packages; OO adds classes, methods, interfaces, patterns, parameters. <b>Spec size</b>: use cases, scenarios, classes, OCL clauses, DFD bubbles/boxes/stores/arcs, sorts/axioms, Z lines.</p>
+<table><tr><th>FP item</th><th class="c">S</th><th class="c">A</th><th class="c">C</th></tr>
+<tr><td>Input · Inquiry</td><td class="c">3</td><td class="c">4</td><td class="c">6</td></tr><tr><td>Output</td><td class="c">4</td><td class="c">5</td><td class="c">7</td></tr>
+<tr><td>External file</td><td class="c">7</td><td class="c">10</td><td class="c">15</td></tr><tr><td>Internal file</td><td class="c">5</td><td class="c">7</td><td class="c">10</td></tr></table>
+<div class="f"><b class="n">UFC</b> = Σ<sub>15</sub> items × weight · <b class="n">TCF</b> = 0.65 + 0.01 ΣF<sub>i</sub> (14 factors 0–5 ⇒ 0.65–1.35) · <b class="n">FP</b> = UFC × TCF</div>
+<p>F: backup/recovery, data comms, distributed, performance, heavy config, online entry, operational ease, online update, complex interface, complex processing, reusability, installation ease, multiple sites, facilitate change.</p>
+<p><b>Spell checker</b> A2 B3 C2 D2 E1: all avg 58; dictionary + 1 report complex ⇒ 8 + 17 + 8 + 20 + 10 = <b>63</b>; ΣF 28 ⇒ 0.93 ⇒ FP 58.59 ≈ <b>59</b>.</p>
+<p><b>Uses</b>: normalize (faults/KLOC, cost/FP) · reuse (fewer trouble reports in reused code) · test-suite size and coverage items.</p>
+
+<h2><i>06</i> Structure</h2>
+<p><b>Control flow</b>: execution order, loops (size counts an instruction once). <b>Data flow</b>: trail of a data item.</p>
+<table><tr><th>Disjoint / merge</th><th>Rule</th></tr>
+<tr><td>Complexity</td><td>sum; system ≥ any two unrelated modules; symmetric</td></tr>
+<tr><td>Length</td><td><b>max</b>; link inside connected part ⇒ not ↑; between parts ⇒ not ↓</td></tr>
+<tr><td>Coupling</td><td>adding inter-module links ⇒ not ↓; merge ≤ sum (= sum if unlinked)</td></tr>
+<tr><td>Cohesion</td><td>in [0, 1]; adding internal links ⇒ not ↓; merge unrelated ≤ max</td></tr></table>
+
+<h2><i>07</i> Complexity <small>Laird &amp; Brennan</small></h2>
+<p>More complex ⇒ harder to understand, debug, maintain ⇒ more defects, lower productivity ⇒ refactor or test more. Structural complexity: modularity (loose coupling, tight cohesion), simple control flow and interfaces. Defects grow ~<b>linearly</b> with size.</p>
+<div class="f"><b class="n">V(g)</b> <span class="dn">↓</span> = e − n + 2 = bd + 1 = # linearly independent paths = <b>min tests</b> to run every statement. Each if / while / for = 1 decision.<br><span class="k">strncat: 2 if + 2 while ⇒ 5 · Ex2: e 10, n 9 ⇒ 3 · A: e5 n5 ⇒ 2.</span></div>
+<table><tr><th>CC</th><th>Type · risk</th><th>Bad fix</th></tr>
+<tr><td>1–4</td><td>simple · low</td><td rowspan="2">1–10: 5%</td></tr><tr><td>5–10</td><td>well-structured, stable · low</td></tr>
+<tr><td>11–20</td><td>more complex · moderate</td><td>20–30: 20%</td></tr>
+<tr><td>21–50</td><td>complex, worrisome · high</td><td>&gt; 50: 40%</td></tr>
+<tr><td>&gt; 50</td><td>error-prone, untestable · very high</td><td>~100: 60%</td></tr></table>
+<p><b>Halstead</b>: tokens = operands (variables, constants, strings) + operators (everything else). <b>Information flow</b>: fan-in, fan-out, length; high ⇒ low cohesion, choke point, redesign/test. <b>MI</b> = LOC + Halstead + CC; shows if changes improve maintainability; agrees with experts.</p>
+
+<div class="part"><span>PART 3</span>Object-oriented metrics</div><h2><i>08</i> C&amp;K suite <small>Chidamber &amp; Kemerer 1994</small></h2>
+<div class="f"><b class="n">WMC</b> <span class="dn">↓</span> = Σ c<sub>i</sub> over local methods. All c<sub>i</sub> = 1 ⇒ WMC = n (# methods).<br><span class="k">More time/effort · more impact on children (inherit all) · app-specific ⇒ less reuse.</span></div>
+<div class="f"><b class="n">DIT</b> = depth from root, <b>root = 0</b>. Multiple inheritance ⇒ <b>max</b> path to root.<br><span class="k">Deeper: inherits more ⇒ harder to predict · more design complexity · + more reuse.</span></div>
+<div class="f"><b class="n">NOC</b> = # <b>immediate</b> subclasses.<br><span class="k">More: + reuse · improper abstraction / subclass misuse · more influence ⇒ more testing.</span></div>
+<div class="f"><b class="n">CBO</b> <span class="dn">↓</span> = |classes it uses ∪ classes that use it|. Both directions, <b>set</b> (count once). Via calls, field access, inheritance, args, return types. Unit: class.<br><span class="k">High: hurts modularity &amp; reuse · change-sensitive · rigorous testing.</span></div>
+<div class="f"><b class="n">RFC</b> <span class="dn">↓</span> = |M ∪ R|. M = own methods, R = distinct methods they call. Call to own method adds 0.<br><span class="k">High: hard to test/debug · complex · worst case plans test time.</span></div>
+<div class="f"><b class="n">LCOM</b> <span class="dn">↓</span> = |P| − |Q| if |P| &gt; |Q|, else 0. P = pairs sharing <b>no</b> attribute, Q = pairs sharing ≥ 1.<br><span class="k">Cohesion promotes encapsulation · lacking ⇒ split class · more errors.</span></div>
+<h3>Worked examples</h3>
+<ul>
+<li><b>CBO Ex.1</b> (A◇–B, A⇢C, B–C, C–D): A 2 · B 2 · C 3 · D 1.</li>
+<li><b>CBO(C) = 3</b>: C extends SuperC (uses its field and method), calls B 3×, and A calls C ⇒ {SuperC, B, A}; B counts once.</li>
+<li><b>Bookshop</b> (Customer → Orders, CreditCardInfo; Order → Books; RegularBook, EBook extend Book): Customer 2 · Order 2 · CreditCardInfo 1 · Book 3 · RegularBook 1 · EBook 1.</li>
+<li><b>RFC:</b> A{A1,A2,A3} → B1, B2, C1 ⇒ <b>6</b>. A.m1..m4 → B.m1, B.m2, C.m1, D.m1, D.m2 ⇒ <b>9</b>. A.m1→B.m2, A.m2→C.m1, A.m3→A.m4 (own, adds 0) ⇒ <b>6</b>.</li>
+<li><b>LCOM:</b> I1{a,b,c,d,e} I2{a,b,e} I3{x,y,z} ⇒ P 2, Q 1 ⇒ <b>1</b>. Weakness: many different classes all get 0.</li>
+</ul>
+
+<h2><i>09</i> Li suite <small>Li 1998 · fixes C&amp;K</small></h2>
+<table><tr><th>C&amp;K issue</th><th>Li metric</th></tr>
+<tr><td>DIT ambiguous with multiple roots (B extends C and D, D extends E: DIT 1 or 2?) · DIT(A) = DIT(B) = 2 though B has more ancestors</td><td><b>NAC</b> = # <b>all</b> ancestors (unit: class)</td></tr>
+<tr><td>NOC counts only immediate children</td><td><b>NDC</b> = # <b>all</b> descendants</td></tr>
+<tr><td>WMC mixes count and complexity</td><td><b>NLM</b> = # local methods accessible from outside (unit: method) · <b>CMC</b> = Σ internal complexity (unit: LOC / McCabe paths)</td></tr>
+<tr><td>CBO: coupling has 3 forms (inheritance, ADT, message passing)</td><td><b>CTA = DAC</b>: # classes used as <b>attribute types</b> · <b>CTM = MPC</b>: # <b>different</b> messages sent out, excluding locally created objects</td></tr></table>
+<p><span class="k">CTA:</span> <code>class B {A anA;}</code> ⇒ CTA(B) = 1. <span class="k">CTM:</span> <code>A1(B* b){b-&gt;B1();}</code> ⇒ CTM(A) = 1.</p>
+<p><b>Example tree</b>: roots A, J · B&lt;A · D&lt;B · E,F&lt;D · K&lt;J · <b>C&lt;A and K</b> · G,H,I&lt;C.</p>
+<table><tr><th>Class</th><th class="c">DIT</th><th class="c">NOC</th><th class="c">NAC</th><th class="c">NDC</th></tr>
+<tr><td>A</td><td class="c">0</td><td class="c">2</td><td class="c">0</td><td class="c">8</td></tr>
+<tr><td>J</td><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c">5</td></tr>
+<tr><td>B · K</td><td class="c">1 · 1</td><td class="c">1 · 1</td><td class="c">1 · 1</td><td class="c">3 · 4</td></tr>
+<tr><td>D</td><td class="c">2</td><td class="c">2</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td>C</td><td class="c">2</td><td class="c">3</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>E, F</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">0</td></tr>
+<tr><td>G, H, I</td><td class="c">3</td><td class="c">0</td><td class="c">4</td><td class="c">0</td></tr></table>
+<p><b>Other coupling</b> (Al Dallal): CBO, RFC, DAC, MPC · <b>CBO_U</b> classes it uses · <b>CBO_IUB</b> classes that use it (both excl. inherited) · <b>OCMEC</b> distinct parameter types.</p>
+<div class="trap">Single inheritance: DIT = NAC. Root: DIT = NAC = 0. Leaf: NOC = NDC = 0. DIT(C) = 2 (longest path) but NAC(C) = 3.</div>
+
+<h2><i>10</i> Cohesion family</h2>
+<p><b>Example class:</b> m1{a1,a2} · m2{a1} · m3{a3} · m4{a4} · calls m2→m3, m4→m3. m = a = 4 · pairs = m(m−1)/2 = 6 · Σp(A<sub>i</sub>) = # method–attribute links = 5.</p>
+<table><tr><th>Metric</th><th>Rule</th><th class="c">Value</th></tr>
+<tr><td><b>LCOM1</b> <span class="dn">↓</span></td><td>|P|</td><td class="c">5</td></tr>
+<tr><td><b>LCOM2</b> <span class="dn">↓</span></td><td>max(|P| − |Q|, 0)</td><td class="c">4</td></tr>
+<tr><td><b>LCOM3</b> <span class="dn">↓</span> Li &amp; Henry 93</td><td># components; edge = share an attribute</td><td class="c">3</td></tr>
+<tr><td><b>LCOM4</b> <span class="dn">↓</span> Hitz &amp; Montazeri 95</td><td># components; edge = share attribute <b>or call</b></td><td class="c">1</td></tr>
+<tr><td><b>LCOM5</b> <span class="dn">↓</span> Henderson-Sellers 96</td><td><span class="fr"><span>m − Σp(A<sub>i</sub>)/a</span><span>m − 1</span></span></td><td class="c">11/12</td></tr>
+<tr><td><b>Coh</b> <span class="up">↑</span> Briand 98</td><td><span class="fr"><span>Σp(A<sub>i</sub>)</span><span>m · a</span></span></td><td class="c">5/16</td></tr>
+<tr><td><b>TCC</b> <span class="up">↑</span> Bieman &amp; Kang 95</td><td>direct pairs / pairs. Direct = share an attribute, counting attributes of methods it invokes (directly or transitively)</td><td class="c">4/6</td></tr>
+<tr><td><b>LCC</b> <span class="up">↑</span> Bieman &amp; Kang 95</td><td>(direct + indirect) / pairs. Indirect = linked through a chain (same component)</td><td class="c">6/6</td></tr>
+<tr><td><b>CC</b> <span class="up">↑</span> Bonja &amp; Kidanmariam 06</td><td>ΣSim / pairs, Sim = |I<sub>i</sub>∩I<sub>j</sub>| / |I<sub>i</sub>∪I<sub>j</sub>|. Only Sim(m1,m2) = 1/2</td><td class="c">1/12</td></tr></table>
+<p><b>TCC vs LCC example</b> (no calls): m1{a1,a2} m2{a1,a3} m3{a3} m4{a4} ⇒ TCC <b>2/6</b> (m1–m2, m2–m3), LCC <b>3/6</b> (+ m1–m3 via m2).</p>
+<div class="trap">Calls count only in <b>LCOM4, TCC, LCC</b>. LCC ≥ TCC. LCOM5: divide Σ by a first. Pairs m(m−1)/2 here, but package cohesion uses n(n−1).</div>
+<table><tr><th>Cohesion type (best → worst)</th><th>Kept together</th></tr>
+<tr><td>1 Functional</td><td>one computation, no side effects</td></tr>
+<tr><td>2 Layer</td><td>related services, strict hierarchy (higher → lower)</td></tr>
+<tr><td>3 Communicational</td><td>operate on the same data (good classes)</td></tr>
+<tr><td>4 Sequential</td><td>output of one = input of next</td></tr>
+<tr><td>5 Procedural</td><td>called one after another</td></tr>
+<tr><td>6 Temporal</td><td>same phase (initialization, termination)</td></tr>
+<tr><td>7 Utility</td><td>related utilities, no stronger grouping</td></tr></table>
+<table><tr><th>Coupling type (worst → best)</th><th>Fix</th></tr>
+<tr><td>1 Content: modify another's internals</td><td>always avoid</td></tr>
+<tr><td>2 Common: global variables</td><td>severely restrict</td></tr>
+<tr><td>3 Control: flag (if) controls another</td><td>polymorphism</td></tr>
+<tr><td>4 Stamp: app class as argument</td><td>interface, superclass, few data items</td></tr>
+<tr><td>5 Data: simple-data arguments</td><td>fewer arguments</td></tr>
+<tr><td>6 Routine call</td><td>encapsulate repeated sequences</td></tr>
+<tr><td>7 Type use: global data type</td><td>superclass or interface</td></tr>
+<tr><td>8 Inclusion / import</td><td>remove if not needed</td></tr>
+<tr><td>9 External: OS, libraries, hardware</td><td>fewer dependent places</td></tr></table>
+<p><b>Taxonomy</b> (Fregnan 2019): structural (procedural; OO = interaction, component [hidden, scattered, specified], inheritance [modification, refinement, extension]) · dynamic (import, export) · semantic · logical.</p>
+
+<h2><i>11</i> Package metrics <small>R. Martin</small></h2>
+<div class="f"><b class="n">Package cohesion</b> <span class="up">↑</span> = actual class couplings / n(n − 1), n = classes in package. Range 0–1. Example: B→A, C→A, C↔D (counts 2), C→E, D◇E = 6 directed couplings, n = 5 ⇒ 6 / (5·4) = <b>0.3</b>.</div>
+<div class="f"><b class="n">Ca</b> (afferent, fan-<b>in</b>) = # classes <b>outside</b> that depend on classes <b>inside</b>.<br><b class="n">Ce</b> (efferent, fan-<b>out</b>) = # classes <b>inside</b> that depend on classes <b>outside</b>.</div>
+<div class="f"><b class="n">I</b> = <span class="fr"><span>Ce</span><span>Ca + Ce</span></span> · 0 = completely stable · 1 = completely unstable.<br>Example Pc{t,u}: q extends t, r and s use u (all outside) ⇒ Ca 3; u extends v (outside) ⇒ Ce 1 ⇒ <b>1/4</b>.</div>
+<p><b>Stability</b> = amount of work to make a change, <b>not</b> change frequency. Many dependents ⇒ hard to change ⇒ stable (X: 3 in ⇒ I = 0; Y: 3 out ⇒ I = 1).</p>
+<div class="trap">Count <b>classes</b>, not arrows. Ce on top. Read class-level arrows, not dashed package arrows.</div>
+
+<h2><i>12</i> Class stability CSM <small>Alshayeb et al. 2011</small></h2>
+<p>Earlier: <b>CII</b> (% LOC of design N affected in N+1) · <b>Grosser</b> (interface unchanged) · <b>Daniel</b> (NOM unchanged).</p>
+<div class="f"><b class="n">Stab<sub>prop</sub></b> <span class="up">↑</span> = <span class="fr"><span>number unchanged</span><span>max possible change</span></span> · <b class="n">Stability</b> = Σ 8 Stab / 8 (0–1)<br><span class="k">Unchanged = not modified and not deleted. Max counted in version i ⇒ <b>additions ignored</b>.</span></div>
+<table><tr><th>Property</th><th>Max possible change</th></tr>
+<tr><td>Class access-level</td><td>1</td></tr><tr><td>Interface name</td><td># interfaces</td></tr><tr><td>Inherited class</td><td>1 in Java (no multiple inheritance)</td></tr>
+<tr><td>Variable · variable access-level</td><td># class variables</td></tr><tr><td>Method signature · method access-level</td><td># methods</td></tr>
+<tr><td>Method body</td><td># methods; unchanged = same # lines <b>and</b> contents</td></tr></table>
+<p><b>JPanel</b>: 1 + 1/2 + 1 + 3/3 + 2/3 + 2/3 + 2/3 + 1/3 ⇒ 5.81 / 8 = <b>0.726</b> (with 0.66, 0.33; exact 0.729). Changes: RootPaneContainer removed, defaultLayout private→public, updateUI() → private updateUI(boolean) with new body, ctor body changed.</p>
+<p><b>Validation</b>: Kitchenham (distinguishability, representation, equivalence of units: +1 unchanged adds 1/(Σa·8), equal values). <b>H0</b>: CSM not correlated to maintenance effort; <b>H1</b>: correlated. Result: more stable ⇒ less effort.</p>
+
+<div class="part"><span>PART 4</span>Quality</div><h2><i>13</i> External quality</h2>
+<p>Factors (user view) → criteria → metrics. <b>Fixed model</b> (accept Boehm/McCall as is) vs <b>define your own</b> (agree attributes and targets with users).</p>
+<p><b>Boehm</b>: as-is utility (reliability, efficiency, human eng.) · maintainability (testability, understandability, modifiability) · portability. <b>McCall</b> (11 factors, 23 criteria, 41 metrics): operation = usability, integrity, efficiency, correctness, reliability · revision = maintainability, testability, flexibility · transition = reusability, portability, interoperability.</p>
+<div class="f"><b class="n">Completeness</b> = (yes<sub>R</sub>/6 + yes<sub>D</sub>/8 + yes<sub>I</sub>/8)/3 · <b class="n">Correctness</b> = (completeness + traceability + consistency)/3</div>
+<p><b>ISO 25010</b> (2011, replaced 9126-1): functional suitability · performance efficiency · <b>compatibility</b> · usability · reliability · <b>security</b> · maintainability · portability. Evaluation (25040): requirements → specify → design → conduct → conclude. Reliability is in most models (8/9).</p>
+<p><b>Defect density</b> = known defects / size. Not a rate (time). Issues: defect definition, size definition, reflects finding process, seriousness unknown.</p>
+<p><b>Usability</b>: effectiveness, efficiency, satisfaction; not in 25010: accessibility, universality, trustfulness. Internal attributes have no known link. <b>Maintainability</b>: corrective (faults) · adaptive (environment) · perfective (clarify structure) · preventive (maintainability). <b>MTTR</b> from recognition, admin delay, tools, analysis, spec, change time. IEEE 1061: correctability, testability, expandability.</p>
+
+<h2><i>14</i> Test metrics</h2>
+<div class="f"><b class="n">N</b> = min(<span class="fr"><span>time × staff</span><span>time per test</span></span>, <span class="fr"><span>budget</span><span>cost per test</span></span>) · $4M×10%/$250 = 1,600 vs 25×40×5/4 = 1,250 ⇒ <b>1,250</b></div>
+<p><b>Coverage</b> ×100%: statement S<sub>t</sub>/S<sub>p</sub> · branch n<sub>bt</sub>/n<sub>b</sub> · component · GUI. <b>Rates</b>: pass, fail, pending (cannot run or verify) / total.</p>
+<p><b>Grade</b> (S1, D1 ≥90→S3, D2 ≥50→S5 else S6, S7): tests 95, 70 ⇒ 6/7 = 85.7% statements, 3/4 = 75% branches; add a score &lt; 50 ⇒ 100%.</p>
+
+<div class="part"><span>PART 5</span>Using metrics</div><h2><i>15</i> Refactoring <small>Fowler</small></h2>
+<p><b>Code smell</b>: not a bug; a surface indication of a deeper problem; signals <b>technical debt</b> = cost of extra work from a quick solution now. Debt causes: business pressure · not knowing consequences · delayed refactoring.</p>
+<p><b>Refactoring</b>: change internal structure, keep external behaviour (Fowler); improve non-functional quality (Beck); disciplined, minimises bugs. Agile and any process.</p>
+<p><b>3 hats</b>, one at a time: coding (features) · testing (add tests) · refactoring (no new features or tests).</p>
+<p><b>Why</b>: better design (easier change) · understandable · find bugs · clean code (obvious, no duplication, passes tests, minimal parts). Design right first time is very hard.</p>
+<p><b>When</b>: adding a feature · fixing a bug · code review (pair with author). <b>Not</b>: close deadlines · prematurely published interfaces · unstable rubbish code. Cunningham: unfinished refactoring = debt.</p>
+<p><b>Activities</b> (Mens &amp; Tourwé): identify (smells) → choose → guarantee behaviour → apply → assess quality → keep artifacts consistent. Small steps, test after each.</p>
+<p><b>Own refactoring</b>: change → no external change → small steps (compile/test points) → do + note → redo + refine → 2–3 times.</p>
+<p><b>Typical</b>: class (add subclass, rename, remove) · method (add, rename, remove, push down/up, add parameter, move to component, extract) · attribute (add, rename, remove, push down, pull up, create accessors, abstract).</p>
+<table><tr><th>Clone</th><th>Copies differ in</th></tr>
+<tr><td>I</td><td>layout, white space, comments</td></tr><tr><td>II</td><td>+ identifiers, literals, types</td></tr>
+<tr><td>III</td><td>+ statements changed / added / removed</td></tr><tr><td>IV</td><td>same computation, different syntax (for vs while)</td></tr></table>
+<p class="k">Tools: CCFinder, CodePro Analytix, NiCad, Deckard, CloneDr, Cpdetector, Simian, SimScan, JPlag, iClones.</p>
+<p><b>Duplicates in</b>: same class → Extract Method · sibling subclasses → Extract + Pull Up Method · unrelated (instance) → common superclass · unrelated (static) → utility class.</p>
+<table><tr><th>Refactoring</th><th>When → what</th></tr>
+<tr><td><b>Extract Method</b></td><td>groupable fragment → method named by intention. Steps: create · copy · locals → param / return / declare · compile · replace with call · compile + test</td></tr>
+<tr><td><b>Inline Method</b></td><td>body as clear as name → put body in callers, delete</td></tr>
+<tr><td><b>Replace Temp w/ Query</b></td><td>temp holds expression → method. Steps: temp assigned once · extract RHS · replace refs · remove temp · compile + test</td></tr>
+<tr><td><b>Move Method</b></td><td>uses another class more → move; old one delegates or is removed</td></tr>
+<tr><td><b>Extract Class</b></td><td>one class does two jobs → new class (Person → TelephoneNumber)</td></tr></table>
+<table><tr><th>Smell within class</th><th>Refactorings</th></tr>
+<tr><td>Comments (why, not what)</td><td>Extract / Rename Method, Introduce Assertion</td></tr>
+<tr><td>Long Method (&gt;20 bad, &lt;10 good)</td><td>Extract Method, Replace Temp w/ Query, Intro Param Object, Preserve Whole Object, Replace Method w/ Method Object</td></tr>
+<tr><td>Long Parameter List (object missing)</td><td>Replace Param w/ Method, Preserve Whole Object, Intro Param Object</td></tr>
+<tr><td>Duplicated Code (worst)</td><td>Extract Method, Pull Up Field, Form Template Method, Substitute Algorithm</td></tr>
+<tr><td>Large Class (too many responsibilities)</td><td>Extract Class / Subclass, Move Method</td></tr>
+<tr><td>Type Embedded in Name · Uncommunicative · Inconsistent Names</td><td>Rename Method (<code>schedule.add(course)</code>)</td></tr>
+<tr><td>Dead Code</td><td>delete</td></tr></table>
+<table><tr><th>Smell between classes</th><th>Refactorings</th></tr>
+<tr><td>Primitive Obsession (money, date range)</td><td>Replace Data Value w/ Object; Type Code → Class / Subclasses / State-Strategy; Extract Class; Intro Param Object; Replace Array w/ Object</td></tr>
+<tr><td>Data Class (only fields, DTO)</td><td>Move Method (behaviour in)</td></tr>
+<tr><td>Data Clumps</td><td>Extract Class → Intro Param Object / Preserve Whole Object</td></tr>
+<tr><td>Refused Bequest (LSP)</td><td>usually fine; sibling + Push Down Method/Field; worst → Replace Inheritance w/ Delegation</td></tr>
+<tr><td>Inappropriate Intimacy</td><td>Move Method/Field, Bi → Unidirectional, Extract Class, Hide Delegate, Replace Inheritance w/ Delegation</td></tr>
+<tr><td>Lazy Class (does too little)</td><td>Collapse Hierarchy, Inline Class</td></tr>
+<tr><td>Feature Envy</td><td>(Extract +) Move Method</td></tr>
+<tr><td>Message Chains</td><td>Hide Delegate; Extract + Move Method</td></tr>
+<tr><td>Middle Man</td><td>Remove Middle Man; Inline Method; Replace Delegation w/ Inheritance</td></tr>
+<tr><td>Divergent Change: 1 class, many reasons</td><td>Extract Class</td></tr>
+<tr><td>Shotgun Surgery: 1 change, many classes</td><td>Move Method/Field, Inline Class</td></tr>
+<tr><td>Parallel Inheritance (special shotgun)</td><td>Move Method/Field into one hierarchy</td></tr></table>
+<p><b>Obstacles</b>: complexity · error risk (tests) · culture ("pay for features") · performance · time pressure (after delivery).</p>
+<p><b>Model refactoring</b> (UML, MDD): + visualization (smell detection) · efficiency · language independence · less complexity. Class diagrams (&gt;60% of Fowler): addition, removal, move, generalization, specialization. State machines: group states, fold/unfold transitions, move into/out of composite. To patterns: Extract Composite.</p>
+<p class="k">Tools: IntelliJ, Eclipse, NetBeans, JRefactory, jFactor, RefactorIT, Xrefactory. Research: detection, correction, prioritization.</p>
+
+<h2><i>16</i> Smell detection <small>Lanza &amp; Marinescu</small></h2>
+<p>Fowler: 22 smells = trouble solvable by refactoring; tools are metric-based.</p>
+<table><tr><th>Smell</th><th>Strategy</th></tr>
+<tr><td>God Class</td><td>ATFD &gt; FEW ∧ WMC ≥ VERY HIGH ∧ TCC &lt; ⅓</td></tr>
+<tr><td>Large Class</td><td>LCOM, WMC, NOF, NOM all ≥ Bad</td></tr>
+<tr><td>Data Class</td><td>WOC &lt; ⅓ ∧ ((NOPA+NOAM &gt; FEW ∧ WMC &lt; HIGH) ∨ (NOPA+NOAM &gt; MANY ∧ WMC &lt; VERY HIGH)) · alt: NSC, DIT ≤ Good ∧ NOF &gt; Regular</td></tr>
+<tr><td>Brain Class</td><td>((BM &gt; 1 ∧ LOC ≥ VH) ∨ (BM = 1 ∧ LOC ≥ 2VH ∧ WMC ≥ 2VH)) ∧ WMC ≥ VH ∧ TCC &lt; ½</td></tr>
+<tr><td>Refused Bequest</td><td>((NProtM &gt; FEW ∧ BUR &lt; ⅓) ∨ BOvR &lt; ⅓) ∧ ((AMW &gt; AVG ∨ WMC &gt; AVG) ∧ NOM &gt; AVG)</td></tr>
+<tr><td>Tradition Breaker</td><td>(NAS ≥ AVG NOM ∧ PNAS ≥ ⅔) ∧ ((AMW &gt; AVG ∨ WMC ≥ VH) ∧ NOM ≥ HIGH) ∧ parent (AMW &gt; AVG ∧ NOM &gt; HIGH/2 ∧ WMC ≥ VH/2)</td></tr>
+<tr><td>Feature Envy</td><td>ATFD &gt; FEW ∧ LAA &lt; ⅓ ∧ FDP ≤ FEW</td></tr>
+<tr><td>Shotgun Surgery</td><td>CM &gt; SMC ∧ CC &gt; MANY (afferent; CC = changing classes)</td></tr>
+<tr><td>Brain Method</td><td>LOC &gt; HIGH/2 ∧ CYCLO ≥ HIGH ∧ MAXNESTING ≥ SEVERAL ∧ NOAV &gt; MANY · Long Method: MLOC, VG, NBD ≥ Bad</td></tr>
+<tr><td>Intensive Coupling</td><td>((CINT &gt; SMC ∧ CDISP &lt; ½) ∨ (CINT &gt; FEW ∧ CDISP &lt; ¼)) ∧ MAXNESTING &gt; SHALLOW</td></tr>
+<tr><td>Sig. Duplication</td><td>SEC &gt; AVG(LOC/op) ∨ (SDC ≥ 2(FEW+1)+1 ∧ SEC &gt; FEW ∧ LB ≤ FEW)</td></tr></table>
+<p>Bequest used = calls protected method, accesses protected attribute, or overrides. <b>Recall</b> = true found / all true · <b>Precision</b> = true found / all reported (Maven: 70% / 37%; false positives).</p>
+<p class="k">AMW avg CYCLO · ATFD foreign attributes used · BOvR overriding/methods · BUR used/inheritable members · CDISP classes called/CINT · CINT distinct ops called · CM methods calling it · FDP classes of ATFD · HIT height to deepest subclass · LAA own attrs/all vars · LOC incl. blanks/comments · NAS new public methods · NOAM accessors · NOAV vars accessed · NOPA public attrs · NProtM protected members · PNAS NAS/public · WMC Σ CYCLO · WOC functional public/public members.</p>
+
+<h2><i>17</i> Validation &amp; proposing</h2>
+<p><b>Theoretical</b>: from definition; representation condition, scale type, Weyuker/Kitchenham/Briand properties; passing ≠ useful. <b>Empirical</b>: tool + real data; feasibility, distribution, correlation with defects/effort; replicate.</p>
+<p><b>Kitchenham</b>: distinguishability · representation condition · equivalence of units · possible equal values. WMC: representation conditional on CC valid; mixed CC/LOC breaks units.</p>
+<p><b>Westfall 7 steps</b>: objective (“To evaluate the [attribute] of the [entity] in order to [goal]”) · define entity &amp; attribute · model · counting criteria · what is good · reporting · qualifiers. Li: DIT → NAC, NOC → NDC, WMC → NLM + CMC; <b>NLM = local methods accessible from outside</b>. Human factors: measure products/processes, not people; never punish.</p>
+
+<h2><i>18</i> Data collection</h2>
+<p>Good data: <b>correct · accurate · precise · consistent · time-stamped · repeatable</b>. Raw (time sheets) → refined (effort per phase) → indirect (avg effort). Keep simple, train staff, return results, validate centrally, automate. Plan: products, config control, attributes, IDs, forms, timing. Store in a DBMS. SMM (OMG metamodel) · SPMDL (XML metric definitions). Problem classes must not overlap.</p>
+
+<h2><i>19</i> Measurement &amp; LLMs</h2>
+<p>Clear formula (LOC, WMC) ⇒ <b>tool</b>; estimate (story points) ⇒ LLM with rules + check; ratings ⇒ LLM rater. LLM ratings are <b>ordinal ⇒ median</b>. Run several times, record model/version/date, fixed prompt, new data. Loop: tool measures → LLM suggests → tool re-measures (CC −17%). ChatGPT 65% vs Copilot 46% solved; 47% with quality issues; passing tests ≠ maintainable.</p>
+</div>
+</body></html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empirical studies · Software Metrics: a study guide</title>
+<meta name="description" content="Empirical studies test ideas with data. Pick an experiment , a case study or a survey by how much control you have, then guard against the four threats to valid">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html" aria-current="page">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">H0</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations</span></div><h1>Empirical studies</h1><p class="lede">Empirical studies test ideas with data. Pick an <b>experiment</b>, a <b>case study</b> or a <b>survey</b> by how much control you have, then guard against the <b>four threats to validity</b>.</p><div class="meta"><span class="mono">≈ 9 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Experiments · case studies · surveys</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Studies give evidence that supports or refutes a theory. They never prove it.</span></li><li><span>The wrong study type, or an untestable hypothesis, wastes the whole effort.</span></li><li><span>Validity threats decide whether anyone should believe the result.</span></li></ul>
+</section><section class="blk reveal" id="what-an-empirical-study-is"><div class="sh"><span class="mono">02</span><h2>What an empirical study is</h2></div>
+<p>Goal: apply the scientific method to SE. Empirical studies do <b>not prove</b> a theory; they give evidence to <b>support or refute</b> it, using a sample of all possible values.</p>
+
+  <figure>
+    <svg viewBox="0 0 520 190" role="img" aria-label="Theory versus observation: cause construct to effect construct, treatment to output">
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="110" y="30" width="120" height="44" rx="6"/><rect x="330" y="30" width="120" height="44" rx="6"/><rect x="110" y="120" width="120" height="44" rx="6"/><rect x="330" y="120" width="120" height="44" rx="6"/></g>
+      <g font-size="13" text-anchor="middle"><text x="170" y="57">Cause construct</text><text x="390" y="57">Effect construct</text><text x="170" y="147">Treatment</text><text x="390" y="147">Output</text>
+      <text x="280" y="22" font-size="12">cause-effect construct</text><text x="280" y="112" font-size="12">treatment-outcome construct</text>
+      <text x="170" y="184" font-size="12">independent variable</text><text x="390" y="184" font-size="12">dependent variable</text></g>
+      <text x="10" y="57" font-size="16">Theory</text><text x="10" y="147" font-size="16">Observation</text>
+      <path d="M0 95 H520" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>
+      <g stroke="var(--ink)" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M232 52 H326"/><path d="M232 142 H326"/><path d="M170 76 V116"/><path d="M390 76 V116"/></g>
+    </svg>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h4>Exploratory (qualitative)</h4>
+      <p>In-depth understanding via interviews, observation. E.g. key factors of successful projects; sources of variation between inspection groups.</p>
+    </div>
+    <div>
+      <h4>Explanatory (quantitative)</h4>
+      <p>Quantify a relationship or compare groups to find cause–effect. Numbers allow statistics and hypothesis testing. E.g. which testing method is more effective? how much does a new inspection method cut faults found in test?</p>
+    </div>
+  </div>
+
+  <p><b>Key design principles:</b> level of control (decides study type) · goals and hypotheses · control of variables · threats to validity · human subjects.</p>
+</section><section class="blk reveal" id="three-study-types"><div class="sh"><span class="mono">03</span><h2>Three study types</h2></div>
+<div class="scale3">
+    <div style="width:130px;height:130px"><span><b>Experiment</b>research in the <b>small</b><br>high control</span></div>
+    <div style="width:165px;height:165px"><span><b><dfn data-g="g-case-study">Case study</dfn></b>research in the <b>typical</b><br>a typical project</span></div>
+    <div style="width:200px;height:200px"><span><b>Survey</b>research in the <b>large</b><br>many projects, after the fact</span></div>
+  </div>
+
+  <ul>
+    <li><b>Controlled experiment</b>: test well-defined hypotheses about independent → dependent variables while minimising other factors. Planned in advance. Rare in industry (too many confounding factors); common in academia.</li>
+    <li><b><dfn data-g="g-quasi-experiment">Quasi-experiment</dfn></b> (observational / natural experiment): cannot <b>randomly assign</b> subjects, often because the independent variable is a quality of the participant (gender, developer experience). Most SE <b>case studies are really quasi-experiments</b>.</li>
+    <li><b>Case study</b>: identify key factors, document inputs, constraints, resources, outputs of an activity. Planned or retrospective.</li>
+    <li><b>Survey</b>: <b>retrospective</b> (after the event). Record and compare; you cannot manipulate variables. E.g. after the first agile project, collect size, effort, faults, duration and compare to older projects.</li>
+  </ul>
+
+  <h4>Choosing a technique: 4 guidelines</h4>
+
+  <div class="flow">
+    <div><b>Retrospective?</b> Already happened → survey or case study. Not yet → case study or experiment</div>
+    <div><b>Level of control</b> high → experiment; low → case study (also when control is too costly or risky, e.g. safety-critical)</div>
+    <div><b>Replication possible?</b> No (can’t build the same project in each language) → case study</div>
+    <div><b>Cost of replication</b> low → experiment</div>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Factor</th><th class="c">Experiment</th><th class="c">Case study</th></tr></thead><tbody>
+    <tr><td>Level of control</td><td class="c">High</td><td class="c">Low</td></tr><tr><td>Difficulty of control</td><td class="c">Low</td><td class="c">High</td></tr>
+    <tr><td>Level of replication</td><td class="c">High</td><td class="c">Low</td></tr><tr><td>Cost of replication</td><td class="c">Low</td><td class="c">High</td></tr></tbody></table></div>
+
+  <p class="view">Experiments are considered more effective because results are usually more generalizable.</p>
+</section><section class="blk reveal" id="hypotheses-and-variables"><div class="sh"><span class="mono">04</span><h2>Hypotheses and variables</h2></div>
+<ul>
+    <li>State the hypothesis in <b>quantifiable</b> terms with independent and dependent variables. “Scrum gives better quality than XP” is not testable → “Scrum code has <b>fewer defects per <dfn data-g="g-kloc">KLOC</dfn></b> than XP code” is.</li>
+    <li>Quantifying uses <b>surrogate measures</b> (defects for quality, <dfn data-g="g-loc">LOC</dfn> for effort). Danger: a change in the surrogate may not equal a change in the real factor (many defects found = thorough testing <b>or</b> sloppy development). A bad quality measure threatens <b><dfn data-g="g-construct-validity">construct validity</dfn></b>.</li>
+    <li><b><dfn data-g="g-null-hypothesis">Null hypothesis</dfn> H0</b>: no relationship (no difference in defects/KLOC between Scrum and XP). Reject only with strong evidence, e.g. &lt; 5% chance of no difference.</li>
+    <li>Only after rejecting H0, test <b>alternatives</b>: HA1 Scrum has fewer defects/KLOC; HA2 XP has fewer.</li>
+  </ul>
+
+  <h3>Control of variables</h3>
+
+  <p><b><dfn data-g="g-state-variable">State variable</dfn></b> (= independent variable): characterizes the project and can affect results (application area, system type, developer experience). <b>Dependent variable</b>: changes when independent variables change.</p>
+
+  <div class="two">
+    <div class="tip"><b>Experiment → sample OVER</b> the state variable: cover many values (projects in as many languages as possible).</div>
+    <div class="tip"><b>Case study → sample FROM</b> the state variable: pick the typical value (the language most projects use).</div>
+  </div>
+
+  <p>Example: C = control language, Java = experimental; keep all other state variables equal so productivity differences come from language. NASA Goddard (FORTRAN → Ada): Ada productivity did not beat FORTRAN until the <b>third</b> use of Ada. No control over who uses which method (subject selection) → case study. Manipulation can be in a “toy” setting or a “field” setting.</p>
+</section><section class="blk reveal" id="threats-to-validity"><div class="sh"><span class="mono">05</span><h2>Threats to validity</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Validity</th><th>Question it asks</th><th>Example threat</th></tr></thead><tbody>
+    <tr><td><b>Conclusion</b></td><td>Is the statistical relationship real (significant, right tests)?</td><td>wrong statistical test, sample too small, testing too many variables</td></tr>
+    <tr><td><b>Construct</b></td><td>Do the measures really measure the concept?</td><td>faults/KLOC as quality depends on when measured (testing vs after release)</td></tr>
+    <tr><td><b>Internal</b></td><td>Did the treatment really <b>cause</b> the effect?</td><td>other unknown variables; no causal theory; no temporal precedence (B may cause A); repeated testing of the same participants</td></tr>
+    <tr><td><b>External</b></td><td>Can results be <b>generalized</b>?</td><td>students instead of professional developers</td></tr>
+  </tbody></table></div>
+
+  <p>Design the study to <b>minimise threats up front</b>, not after it ends.</p>
+</section><section class="blk reveal deep" id="human-subjects"><div class="sh"><span class="mono">06</span><h2>Human subjects</h2></div>
+<p>US HHS (45 CFR 46.102(d)): a living individual about whom a researcher obtains (1) data through intervention or interaction, or (2) identifiable private information. SE risks are mostly <b>privacy</b> (reputation from being in the high-defect group, leaked private data). An <b><dfn data-g="g-irb">IRB</dfn></b> must approve: protections such as encrypting and destroying identifying data, and the study must be likely to have impact.</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q12</span><span class="tag">pick the study type</span>
+    <p>(a) Your company finished its first agile project last year; you want to compare it with older projects. (b) You can control all variables and repeat the task cheaply with student groups. (c) A safety-critical system where manipulating variables is risky. (d) You cannot build the same project twice in different languages. (e) Study how experience affects productivity (cannot assign experience).</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) survey (or case study): retrospective · (b) controlled experiment · (c) case study · (d) case study (no replication) · (e) quasi-experiment</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q13</span><span class="tag">validity</span>
+    <p>Which threat? (a) 8 participants and the wrong statistical test · (b) quality measured as faults/KLOC, taken at different times for each group · (c) all subjects are undergraduate students · (d) participants were tested 3 times the same way, so improvement may come from practice.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) conclusion · (b) construct · (c) external · (d) internal</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q14</span><span class="tag">hypotheses</span>
+    <p>Make this testable and write H0, HA1, HA2: “Pair programming produces better code than solo programming.”</p>
+    <details><summary>Answer</summary><div class="ans"><p>Testable: pair-programmed code has fewer defects per KLOC than solo code.<br><b>H0</b>: no difference in defects/KLOC between pair and solo code.<br><b>HA1</b>: pair code has fewer defects/KLOC. <b>HA2</b>: solo code has fewer defects/KLOC.<br>Reject H0 only with strong evidence (e.g. p &lt; 0.05). Defects/KLOC is a surrogate for quality.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q15</span><span class="tag">quick fire</span>
+    <p>(a) Sample over or from the state variable in a case study? (b) Which study is “research in the large”? (c) Exploratory or explanatory: “Which of two testing methods finds more faults?” (d) NASA: when did Ada productivity beat FORTRAN? (e) What does an IRB check?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) from (pick the typical value) · (b) survey · (c) explanatory (quantitative) · (d) on the third use of Ada · (e) privacy protections for human subjects and that the study is likely to have impact</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "You want to compare last year&#39;s finished projects. Which study fits?", "o": ["Controlled experiment", "Survey or case study", "Quasi-experiment only"], "a": 1, "w": "It already happened (retrospective), so you cannot control it."}, {"q": "Using students instead of professional developers threatens…", "o": ["conclusion validity", "internal validity", "external validity"], "a": 2, "w": "The results may not generalize to professionals."}, {"q": "In an experiment you sample the state variable…", "o": ["over many values", "from its typical value", "not at all"], "a": 0, "w": "Experiments sample OVER; case studies sample FROM the typical value."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 4.</li><li>US HHS, 45 CFR 46.102(d).</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="gqm.html"><span class="mono">← Previous</span><b>Classifying measures and GQM</b></a><a class="nx" href="size.html"><span class="mono">Next →</span><b>Size and lines of code</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#what-an-empirical-study-is">What an empirical study is</a><a href="#three-study-types">Three study types</a><a href="#hypotheses-and-variables">Hypotheses and variables</a><a href="#threats-to-validity">Threats to validity</a><a href="#human-subjects" class=deep>Human subjects</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

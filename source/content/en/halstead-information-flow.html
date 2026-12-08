@@ -1,0 +1,38 @@
+<!--meta {"lede": "Three more views of complexity: <b>Halstead</b> counts operands and operators, <b>information flow</b> counts data moving in and out, and the <b>Maintainability Index</b> combines several measures.", "read": 4, "level": 1, "source": "Laird &amp; Brennan", "ghost": "MI"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>High information flow signals low cohesion and choke points that need redesign or more testing.</span></li><li><span>The Maintainability Index lets a maintainer see whether a change makes code better or worse.</span></li><li><span>Single structural numbers can be unclear alone, but very useful in combination.</span></li></ul>
+</section>
+<section data-title="Halstead and information flow">
+<div class="two">
+    <div class="f-card">
+      <div class="name">Halstead's metrics</div>
+      <p>A program is a sequence of <b>tokens</b>, each an operand or an operator.</p>
+      <ul><li><b>Operands</b>: tokens with a value: variables, constants, strings.</li><li><b>Operators</b>: everything else: commas, parentheses, arithmetic operators and so on.</li></ul>
+    </div>
+    <div class="f-card">
+      <div class="name">Information flow metrics</div>
+      <p>Measure the information flowing into and out of a module, using some combination of <b>fan-in</b> (local flows into the module), <b>fan-out</b> (local flows out of it) and <b>length</b>. Definitions vary between versions of the metric.</p>
+      <p>High information flow means lack of cohesion, which causes higher complexity. A procedure with high information complexity may have more than one function, be a choke point (too much traffic), have excessive functional complexity, and be a good candidate for redesign or extensive testing.</p>
+    </div>
+  </div>
+</section>
+<section data-title="Maintainability Index">
+<div class="f-card">
+    <div class="name">Maintainability Index (MI)</div>
+    <p>A composite system-level metric built from <b>lines of code, Halstead's metrics and cyclomatic complexity</b>. Its purpose: a programmer maintaining code can see whether their changes improve or reduce maintainability. Studies show MI agrees with experts on which modules and systems are more or less maintainable, so it points at redesign targets.</p>
+  </div>
+
+  <p class="view">Summary: structural metrics help judge or predict defect proneness, productivity and maintainability. Many other metrics are unclear as single indicators but very useful in combination.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q23</span><span class="tag">quick fire</span>
+    <p>(a) Split <code>x = y + 5;</code> into Halstead operands and operators. (b) What three things make up the Maintainability Index? (c) Name two signs of a procedure with high information flow. (d) How do defects grow with size?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Operands: x, y, 5. Operators: =, +, ; (b) LOC, Halstead's metrics, cyclomatic complexity. (c) Any two: more than one function, a choke point, excessive functional complexity, needs redesign or extensive testing (lack of cohesion). (d) Roughly linearly.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "In &lt;code&gt;total = price * 2;&lt;/code&gt; which tokens are operands?", "o": ["total, price, 2", "=, *, ;", "total and price only"], "a": 0, "w": "Operands have a value: variables and constants."}, {"q": "The Maintainability Index is built from…", "o": ["LOC, Halstead&#39;s metrics and cyclomatic complexity", "CBO, RFC and LCOM", "defects and effort"], "a": 0, "w": "MI is a composite of size, Halstead and CC."}, {"q": "A procedure with very high information flow is likely…", "o": ["highly cohesive", "a choke point with more than one function", "too small"], "a": 1, "w": "High flow means lack of cohesion and excessive traffic."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>M. Halstead, <i>Elements of Software Science</i>, 1977.</li><li>S. Henry and D. Kafura, “Software structure metrics based on information flow”, IEEE TSE, 1981.</li><li>L. Laird and M. Brennan, <i>Software Measurement and Estimation</i>, 2006.</li></ul>
+</section>

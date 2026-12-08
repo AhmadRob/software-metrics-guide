@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality models and ISO 25010 · Software Metrics: a study guide</title>
+<meta name="description" content="Quality is too broad to measure directly, so it is broken down in a model : factors → criteria → metrics. Boehm and McCall are the classics; ISO/IEC 25010 is to">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html" aria-current="page">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">ISO</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Quality</span></div><h1>Quality models and ISO 25010</h1><p class="lede">Quality is too broad to measure directly, so it is broken down in a <b>model</b>: factors → criteria → metrics. Boehm and McCall are the classics; <b>ISO/IEC 25010</b> is today's standard.</p><div class="meta"><span class="mono">≈ 9 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Boehm · McCall · ISO/IEC 25010</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Defining quality through attributes the user cares about lets you set measurable targets.</span></li><li><span>A model links high-level goals (reliability, usability) to things you can actually count.</span></li><li><span><dfn data-g="g-iso-iec-25010">ISO/IEC 25010</dfn> gives a shared vocabulary for quality requirements and evaluations.</span></li></ul>
+</section><section class="blk reveal" id="from-quality-to-metrics"><div class="sh"><span class="mono">02</span><h2>From quality to metrics</h2></div>
+<p>Quality has been defined as fitness for purpose, conformance to specification, or degree of excellence. To measure it, define quality through specific product attributes the user cares about, so targets can be set in measurable form. Because quality is a composite of many characteristics, it is captured in a <b>model</b>.</p>
+
+  <div class="flow"><div><b>Quality factors</b>: key attributes from the user's view, too high-level to measure directly</div><div><b>Quality criteria</b>: lower-level attributes that factors decompose into</div><div><b>Quality metrics</b>: low-level, directly measurable attributes (product and process)</div></div>
+</section><section class="blk reveal" id="boehm-and-mccall"><div class="sh"><span class="mono">03</span><h2>Boehm and McCall</h2></div>
+<div class="two">
+    <div>
+      <h4>Boehm model</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Primary use</th><th>Intermediate constructs</th></tr></thead><tbody>
+        <tr><td>General utility → <b>As-is utility</b></td><td>reliability, efficiency, human engineering</td></tr>
+        <tr><td>General utility → <b>Maintainability</b></td><td>testability, understandability, modifiability</td></tr>
+        <tr><td>General utility → <b>Portability</b></td><td>(direct)</td></tr>
+      </tbody></table></div>
+      <p class="view">Primitive constructs: device independence, completeness, accuracy, consistency, device efficiency, accessibility, communicativeness, structuredness, self-descriptiveness, conciseness, legibility, augmentability → metrics.</p>
+    </div>
+    <div>
+      <h4>McCall model: 11 factors, 23 criteria, 41 metrics</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Use</th><th>Factors</th></tr></thead><tbody>
+        <tr><td><b>Product operation</b></td><td>usability, integrity, efficiency, correctness, reliability</td></tr>
+        <tr><td><b>Product revision</b></td><td>maintainability, testability, flexibility</td></tr>
+        <tr><td><b>Product transition</b></td><td>reusability, portability, interoperability</td></tr>
+      </tbody></table></div>
+      <p class="view">Criteria include operability, training, communicativeness, I/O volume and rate, access control and audit, storage and execution efficiency, traceability, completeness, accuracy, error tolerance, consistency, simplicity, conciseness, instrumentation, expandability, generality, self-descriptiveness, modularity, machine and software-system independence, communications and data commonality.</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="f-card"><div class="name">Fixed model approach</div><p>Assume the needed quality factors are a subset of a published model. Accept its criteria, metrics <b>and</b> the relationships among them, then use the data to judge quality. Boehm and McCall are typical fixed models.</p></div>
+    <div class="f-card"><div class="name">“Define your own model” approach</div><p>Accept that quality has many attributes but not a given model. Agree with prospective users on the important attributes and a decomposition (possibly guided by a model), with specific measures and relationships, then measure against quantified targets.</p></div>
+  </div>
+
+
+  <div class="f-card">
+    <div class="name">McCall checklist example: completeness → correctness</div>
+    <p>Each criterion has a yes/no checklist over requirements (R), design (D) and implementation (I). The completeness checklist has 9 conditions: unambiguous references [R,D,I] · all data references defined, computed or obtained [R,D,I] · all defined functions used [R,D,I] · all referenced functions defined [R,D,I] · all conditions and processing defined for each decision point [R,D,I] · calling-sequence parameters agree [D,I] · all problem reports resolved [R,D,I] · design agrees with requirements [D] · code agrees with design [I]. So <b>6 apply to R, 8 to D, 8 to I</b>. Yes = 1, no = 0.</p>
+    <div class="formula"><math display="block"><mtext>completeness</mtext><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo>(</mo><mfrac><msub><mtext>yes</mtext><mi>R</mi></msub><mn>6</mn></mfrac><mo>+</mo><mfrac><msub><mtext>yes</mtext><mi>D</mi></msub><mn>8</mn></mfrac><mo>+</mo><mfrac><msub><mtext>yes</mtext><mi>I</mi></msub><mn>8</mn></mfrac><mo>)</mo></mrow><mspace width="1.4em"/><mtext>correctness</mtext><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><mn>3</mn></mfrac></math></div>
+    <p>x, y, z = completeness, traceability, consistency (correctness depends on these three). Result between 0 and 1.</p>
+  </div>
+</section><section class="blk reveal" id="iso-iec-9126-1-iso-iec-25010-square"><div class="sh"><span class="mono">04</span><h2>ISO/IEC 9126-1 → ISO/IEC 25010 (SQuaRE)</h2></div>
+<p>A derivation of McCall (1992) became ISO/IEC 9126-1 (2003), replaced in 2011 by <b>ISO/IEC 25010</b>. Quality = “the degree to which a software product satisfies stated and implied needs when used under specified conditions.” Its <b>eight characteristics</b> are claimed to be comprehensive, each refined into subcharacteristics:</p>
+
+  <div class="iso">
+    <div><b>Functional suitability</b>completeness, correctness, appropriateness</div>
+    <div><b>Performance efficiency</b>time behaviour, resource utilisation, capacity</div>
+    <div class="new"><b>Compatibility</b>co-existence, interoperability</div>
+    <div><b>Usability</b>appropriateness recognizability, learnability, operability, user error protection, UI aesthetics, accessibility</div>
+    <div><b>Reliability</b>maturity, availability, fault tolerance, recoverability</div>
+    <div class="new"><b>Security</b>confidentiality, integrity, non-repudiation, accountability, authenticity</div>
+    <div><b>Maintainability</b>modularity, reusability, analysability, modifiability, testability</div>
+    <div><b>Portability</b>adaptability, installability, replaceability</div>
+  </div>
+
+  <p class="view">Compatibility and security are highlighted as the characteristics 25010 added as separate top-level characteristics. Many 25010 subcharacteristics and metrics come from the ISO/IEC 9126-2, -3 and -4 technical reports.</p>
+
+  <div class="flow"><div>Establish evaluation requirements (objectives, quality requirements, extent)</div><div>Specify the evaluation (measures, criteria)</div><div>Design the evaluation activities</div><div>Conduct the evaluation</div><div>Conclude: analyse, report, give feedback, store results</div></div>
+
+  <p class="view">The five stages of the evaluation process (ISO/IEC 25040:2011), which also defines stakeholder roles. Across nine quality models, <b>reliability</b> appears most often (8 of 9), then efficiency, usability and portability (7), then maintainability (6).</p>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">05</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q41</span><span class="tag">McCall</span>
+    <p>Completeness checklist answers: requirements 5 of 6 yes, design 6 of 8, implementation 7 of 8. Traceability = 0.9, consistency = 0.7. Compute completeness and correctness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Completeness = (5/6 + 6/8 + 7/8) / 3 = (0.833 + 0.75 + 0.875) / 3 = 0.819. Correctness = (0.819 + 0.9 + 0.7) / 3 = 0.806.</p><p class="final">0.819 · 0.806</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q42</span><span class="tag">ISO 25010</span>
+    <p>Which characteristic owns: co-existence · non-repudiation · learnability · fault tolerance · installability · analysability · capacity? Which two were added as separate characteristics? Name the three usability measures in Hornbaek's study.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Compatibility · security · usability · reliability · portability · maintainability · performance efficiency. Added: compatibility and security. Effectiveness, efficiency, satisfaction.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">06</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Which two characteristics did ISO 25010 add as separate top-level characteristics?", "o": ["Usability and reliability", "Compatibility and security", "Portability and maintainability"], "a": 1, "w": "Compatibility and security were added."}, {"q": "In McCall&#39;s model, maintainability belongs to…", "o": ["product operation", "product revision", "product transition"], "a": 1, "w": "Revision: maintainability, testability, flexibility."}, {"q": "Completeness checklist: R 6/6, D 8/8, I 4/8 yes. Completeness?", "o": ["0.833", "0.75", "0.9"], "a": 0, "w": "(1 + 1 + 0.5) / 3 = 0.833."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">07</span><h2>Sources</h2></div>
+<ul><li>B. Boehm et al., <i>Characteristics of Software Quality</i>, 1978.</li><li>J. McCall, P. Richards and G. Walters, <i>Factors in Software Quality</i>, 1977.</li><li>ISO/IEC 25010:2011 and ISO/IEC 25040:2011.</li><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 10.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="class-stability.html"><span class="mono">← Previous</span><b>Class stability</b></a><a class="nx" href="defects-usability-maintainability.html"><span class="mono">Next →</span><b>Defects, usability and maintainability</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#from-quality-to-metrics">From quality to metrics</a><a href="#boehm-and-mccall">Boehm and McCall</a><a href="#iso-iec-9126-1-iso-iec-25010-square">ISO/IEC 9126-1 → ISO/IEC 25010 (SQuaRE)</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

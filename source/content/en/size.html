@@ -1,0 +1,87 @@
+<!--meta {"lede": "Size says <b>how much</b> software there is. Lines of code is the oldest size measure, and it is useful only when everyone uses the <b>same counting rules</b>.", "read": 8, "level": 1, "source": "Internal product attributes", "ghost": "LOC"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>Size is internal and measured statically, without running the system, so it is available early.</span></li><li><span>Specification size predicts design size, which predicts code size; size also drives test effort.</span></li><li><span>Size normalizes other measures: faults per KLOC, cost per function point.</span></li></ul>
+</section>
+<section data-title="What size can and cannot tell">
+<p><b>Size</b> only tells how much of an entity we have. It is an <b>internal</b> attribute, measured statically without running the system. Size alone cannot show external attributes: <b>effort</b> (ignores redundancy and complexity), <b>productivity</b> (ignores true functionality and effort), <b>cost</b> (ignores complexity and reuse). Rejecting size measures for that reason misunderstands measurement: they are still very useful. Analogy: height alone predicts bumping your head on a door, but not lifting a heavy box; height plus weight shows obesity, but not running speed or intelligence.</p>
+
+  <div class="f-card">
+    <div class="name">Properties of any valid size measure (Briand, Morasco &amp; Basili)</div>
+    <div class="flow"><div><b>Nonnegativity</b>: every system has size ≥ 0</div><div><b>Null value</b>: a system with no elements has size 0</div><div><b>Additivity</b>: size(M1 ∪ M2) = size(M1) + size(M2) − size(M1 ∩ M2)</div></div>
+  </div>
+
+  <p><b>Uses of size:</b> specification size predicts design size, which predicts code size · design and code size give test effort and the effort to add features · size shows the amount of reuse · the length of early products indicates the effort for later ones.</p>
+</section>
+<section data-title="Lines of code">
+<p>Some lines differ from others: blank lines and comments help readability but take less effort than hard code. Any LOC rule must say how it handles <b>blank lines, comment lines, data declarations, and lines with several instructions</b>. Different rules can differ by a factor of 5 (Jones).</p>
+
+  <div class="two">
+    <div class="f-card">
+      <div class="name">NCLOC, CLOC and LOC</div>
+      <p><b>NCLOC</b> (non-commented lines, also called ELOC, effective lines of code) = any line that is <b>not a comment and not blank</b>, whatever it holds: headers, declarations, executable and non-executable statements (Conte et al.). HP counts non-commented source statements the same way.</p>
+      <div class="formula"><math display="block"><mtext>LOC</mtext><mo>=</mo><mtext>NCLOC</mtext><mo>+</mo><mtext>CLOC</mtext><mspace width="1.4em"/><mtext>comment density</mtext><mo>=</mo><mfrac><mtext>CLOC</mtext><mtext>LOC</mtext></mfrac></math></div>
+      <p>Comment density is an <b>indirect</b> measure. NCLOC alone is not a valid measure of <b>total</b> size; it measures uncommented size.</p>
+    </div>
+    <div>
+      <p><b>NCLOC is good for</b> comparing subsystems, components and languages, and tracking growth over time. Dropping comments loses information about storage needs and print-out pages.</p>
+      <p><b>Length depends on its use.</b> Testing → count executable statements only. Between projects: largest/smallest/average project (capability), productivity (staff), trends (is productivity improving?). Within a team: module length (maintainability), does length affect faults (reliability)?</p>
+      <p><b>Other code size measures:</b> bytes of storage for the program text · number of characters (CHAR).</p>
+    </div>
+  </div>
+
+  <h4>Example: one Ada program, six valid counts</h4>
+
+  <div class="tbl-wrap"><table><thead><tr><th class="c">Count</th><th>Counting rule</th></tr></thead><tbody>
+    <tr><td class="c">30</td><td>physical lines, including blank lines</td></tr>
+    <tr><td class="c">24</td><td>all lines except blank lines and comments</td></tr>
+    <tr><td class="c">20</td><td>all statements except comments (a multi-line statement counts once)</td></tr>
+    <tr><td class="c">17</td><td>all lines except blank lines, comments, declarations and headings</td></tr>
+    <tr><td class="c">13</td><td>all statements except blank lines, comments, declarations and headings</td></tr>
+    <tr><td class="c">6</td><td>only executable statements, not including exception conditions</td></tr>
+  </tbody></table></div>
+
+  <p>Most to least compact: 30 : 6 = 5 : 1. The issue is choosing rules so that comparisons are valid.</p>
+</section>
+<section data-title="Design and specification size">
+<div class="two">
+    <div>
+      <p>Count <b>design elements</b>, not lines. What you count depends on the design method, artifacts and abstraction level.</p>
+      <ul>
+        <li><b>Procedural design:</b> number of procedures and functions at the lowest level · size of their interfaces (number of arguments) · at higher levels, packages and subsystems (sized by their functions and procedures), e.g. from the APIs.</li>
+        <li><b>OO design</b> adds objects, classes, interfaces, operations, methods, associations, inheritance and design patterns: packages (sub-packages, classes, interfaces or abstract classes) · patterns (number used; classes playing roles in each) · classes (public methods, attributes) · methods (parameters, overloaded versions).</li>
+      </ul>
+    </div>
+    <div>
+      <p>Requirements mix text and diagrams, so one size measure is hard. Countable atomic elements:</p>
+      <ul>
+        <li>Use case diagrams: use cases · each use case: scenarios</li>
+        <li>Domain model (UML class diagram): classes, abstract classes, interfaces, roles</li>
+        <li>UML OCL: OCL expressions, clauses</li>
+        <li>Data-flow diagrams: processes (bubbles), external entities (boxes), data stores (lines), data flows (arcs)</li>
+        <li>Algebraic specifications: sorts, functions, operations, axioms</li>
+        <li>Z specifications: lines in type declarations or (non-conjunctive) predicates</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section data-title="Applications of size">
+<ul>
+    <li><b>Normalize other measures:</b> faults per KLOC (to compare quality of methods, classes, packages, subsystems, systems) · cost per delivered KLOC or per function point.</li>
+    <li><b>Reuse:</b> in a large telecom system, trouble reports per KLOC were lower for reused code.</li>
+    <li><b>Testing:</b> test-suite size (SLOC of test code, number of test cases), or size of the test requirements: statement/node coverage (statements, nodes, or states), branch/edge coverage (branch destinations, edges, or transitions).</li>
+  </ul>
+
+  <p class="view">OO products can be sized by classes, objects, methods, and links through associations, inheritance and use dependencies. Functional size comes from problem statements or specifications using function points or COCOMO II. Size can normalize other measures, e.g. defects per LOC or per function point.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q16</span><span class="tag">LOC</span>
+    <p>A file has 400 physical lines: 60 blank and 90 comment lines. Compute NCLOC, CLOC, LOC and comment density.</p>
+    <details><summary>Answer</summary><div class="ans"><p>NCLOC = 400 − 60 − 90 = 250 · CLOC = 90 · LOC = NCLOC + CLOC = 340 · density = 90 / 340 = 0.265.</p><p class="final">26.5% comments</p><div class="trap"><p>Blank lines are in neither NCLOC nor CLOC, so LOC = 340, not 400.</p></div></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A file has 200 lines: 20 blank and 30 comment lines. What is LOC?", "o": ["200", "180", "150"], "a": 1, "w": "NCLOC = 150, CLOC = 30, LOC = NCLOC + CLOC = 180. Blank lines are in neither."}, {"q": "Which is &lt;b&gt;not&lt;/b&gt; a property every valid size measure must have?", "o": ["Nonnegativity", "Additivity", "Monotonic growth with complexity"], "a": 2, "w": "The three properties are nonnegativity, null value and additivity."}, {"q": "Why can&#39;t size alone measure effort?", "o": ["It ignores redundancy and complexity", "It is an external attribute", "It cannot be counted"], "a": 0, "w": "Size ignores redundancy and complexity, so it cannot show effort on its own."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 8.</li><li>L. Briand, S. Morasca and V. Basili, “Property-based software engineering measurement”, IEEE TSE, 1996.</li><li>C. Jones, <i>Applied Software Measurement</i>.</li></ul>
+</section>

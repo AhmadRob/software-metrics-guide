@@ -1,0 +1,107 @@
+<!--meta {"lede": "The number of <b>independent paths</b> through a piece of code. It tells you how hard the code is to understand, and <b>how many tests</b> you need at least.", "read": 7, "level": 2, "source": "McCabe, 1976", "ghost": "V(g)"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>More complex code is harder to understand, so it is harder to debug and maintain.</span></li><li><span>That means <b>more defects</b> and <b>lower productivity</b>.</span></li><li><span>Complexity metrics point at designs and code to simplify (refactor), or, if not, to test more.</span></li></ul>
+</section>
+<section data-title="Structural complexity" class="deep">
+<p><b>Structural complexity</b> looks at the design and structure of the software. Simple design means modularity (loose coupling, tight cohesion), simple control flows and simple interfaces.</p>
+
+  <p><b>Size as a complexity measure:</b> usually LOC or function points. As a system grows, defects grow roughly <b>linearly</b> with size.</p>
+</section>
+<section data-title="The rule">
+<div class="rule"><div class="eq"><span><var class="r">V</var>(<var>g</var>) = <var>e</var> − <var>n</var> + 2</span><span class="or">OR</span><span><var class="r">V</var>(<var>g</var>) = <var>bd</var> + 1</span></div>
+<div class="terms"><div><var>g</var>the control graph of the module</div><div><var>e</var>number of edges</div><div><var>n</var>number of nodes</div><div><var>bd</var>number of binary decisions</div></div></div>
+<p>Both forms always give the same value. V(g) equals the number of <b>linearly independent paths</b>, which is the <b>minimum number of tests</b> that run every executable statement at least once. It was designed to show a module's <b>testability and understandability</b>: more paths mean more complexity. Lower is better.</p>
+<div class="tip"><p><b>Fastest way:</b> in code, count each <code>if</code>, <code>while</code> and <code>for</code> as one binary decision, then add 1. Use <var>e</var> − <var>n</var> + 2 when you are given a graph.</p></div>
+</section>
+<section data-title="Worked examples">
+<div class="two">
+    <figure><div class="fig-scroll"><svg viewBox="0 0 420 200" role="img" aria-label="Three control flow graphs A, B and C">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M53.4 30.8 L37.2 52.4" marker-end="url(#arr)"/><path d="M66.6 30.8 L82.8 52.4" marker-end="url(#arr)"/><path d="M36.6 70.8 L52.8 92.4" marker-end="url(#arr)"/><path d="M83.4 70.8 L67.2 92.4" marker-end="url(#arr)"/><path d="M60.0 113.0 L60.0 130.0" marker-end="url(#arr)"/><path d="M193.4 30.8 L177.2 52.4" marker-end="url(#arr)"/><path d="M206.6 30.8 L222.8 52.4" marker-end="url(#arr)"/><path d="M176.6 70.8 L192.8 92.4" marker-end="url(#arr)"/><path d="M223.4 70.8 L207.2 92.4" marker-end="url(#arr)"/><path d="M200.0 113.0 L200.0 130.0" marker-end="url(#arr)"/><path d="M200.0 33.0 L200.0 90.0" marker-end="url(#arr)"/><path d="M333.4 30.8 L317.2 52.4" marker-end="url(#arr)"/><path d="M346.6 30.8 L362.8 52.4" marker-end="url(#arr)"/><path d="M316.6 70.8 L332.8 92.4" marker-end="url(#arr)"/><path d="M363.4 70.8 L347.2 92.4" marker-end="url(#arr)"/><path d="M340.0 113.0 L340.0 130.0" marker-end="url(#arr)"/><path d="M381 62 H394 V22 H352" marker-end="url(#arr)"/></g><circle cx="60" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="30" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="90" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="60" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="60" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="200" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="170" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="230" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="200" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="200" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="340" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="310" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="370" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="340" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="340" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/>
+  <g font-size="13" text-anchor="middle"><text x="60" y="172" font-weight="700">A</text><text x="200" y="172" font-weight="700">B</text><text x="340" y="172" font-weight="700">C</text>
+  <text x="60" y="191">e=5, n=5 → 2</text><text x="200" y="191">e=6, n=5 → 3</text><text x="340" y="191">e=6, n=5 → 3</text></g></svg></div><figcaption>A: two branches that join. B: the same plus a direct edge from the top to the join. C: the same as A plus a loop back to the top. By decisions: A = 1 + 1 = 2, B = 2 + 1 = 3, C = 2 + 1 = 3.</figcaption></figure>
+    <figure><svg viewBox="0 0 280 210" role="img" aria-label="Flow graph with 9 nodes and 10 edges" style="max-width:340px;display:block;margin:0 auto">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M31.0 90.0 L58.0 90.0" marker-end="url(#arr)"/><path d="M81.0 90.0 L113.0 90.0" marker-end="url(#arr)"/><path d="M134.8 84.9 L239.4 30.5" marker-end="url(#arr)"/><path d="M136.0 90.0 L173.0 90.0" marker-end="url(#arr)"/><path d="M195.0 94.7 L234.1 112.9" marker-end="url(#arr)"/><path d="M241.6 128.5 L231.7 158.6" marker-end="url(#arr)"/><path d="M217.4 173.0 L176.5 184.7" marker-end="url(#arr)"/><path d="M182.8 100.8 L167.4 176.2" marker-end="url(#arr)"/><path d="M156.1 181.6 L121.8 157.0" marker-end="url(#arr)"/><path d="M114.3 139.2 L122.5 101.7" marker-end="url(#arr)"/></g><circle cx="20" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="70" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="125" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="250" cy="25" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="185" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="245" cy="118" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="228" cy="170" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="165" cy="188" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="112" cy="150" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/>
+  <g font-size="11"><text x="96" y="66">decision</text><text x="199" y="80">decision</text></g></svg><figcaption>Example 2: n = 9 nodes, e = 10 edges → V(g) = 10 − 9 + 2 = <b>3</b>. Check: 2 decision nodes → 2 + 1 = 3.</figcaption></figure>
+  </div>
+
+  <h4>Example 3: count decisions in code</h4>
+
+  <div class="two">
+<pre><span class="c">/* strncat: appends up to count characters
+   from src to dest, then a null character */</span>
+<span class="k">char</span> *strncat(<span class="k">char</span> *dest, <span class="k">const char</span> *src, size_t count) {
+  <span class="k">char</span> *temp = dest;
+  <span class="hi"><span class="k">if</span> (count)</span> {
+    <span class="hi"><span class="k">while</span> (*dest)</span>
+      dest++;
+    <span class="hi"><span class="k">while</span> ((*dest++ = *src++))</span> {
+      <span class="hi"><span class="k">if</span> (--count == 0)</span> {
+        *dest = <span class="n">'\0'</span>;
+        <span class="k">break</span>;
+      }
+    }
+  }
+  <span class="k">return</span> temp;
+}</pre>
+    <div><p>Each <code>if</code> and each <code>while</code> is one binary decision: 2 ifs + 2 whiles = 4.</p><p><b>V(strncat) = 4 + 1 = 5.</b></p><div class="tip"><p>Counting decisions is the fastest way in code. Use e − n + 2 when you are given a graph.</p></div></div>
+  </div>
+</section>
+<section data-title="Try it" class="no-print">
+<div class="lab" data-widget="cc-explorer"></div><p class="mono">Pick a program. Tap a node or a line to see how they match. Then count the two ways.</p>
+</section>
+<section data-title="What the number means">
+<div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>CC</th><th>Type of procedure</th><th>Risk</th></tr></thead><tbody>
+      <tr><td>1–4</td><td>simple</td><td>low</td></tr>
+      <tr><td>5–10</td><td>well-structured and stable</td><td>low</td></tr>
+      <tr><td>11–20</td><td>more complex</td><td>moderate</td></tr>
+      <tr><td>21–50</td><td>complex, worrisome</td><td>high</td></tr>
+      <tr><td>&gt; 50</td><td>error-prone, extremely troublesome, untestable</td><td>very high</td></tr>
+    </tbody></table></div>
+    <div class="tbl-wrap"><table><thead><tr><th>CC</th><th>Bad fix probability</th></tr></thead><tbody>
+      <tr><td>1–10</td><td>5%</td></tr>
+      <tr><td>20–30</td><td>20%</td></tr>
+      <tr><td>&gt; 50</td><td>40%</td></tr>
+      <tr><td>approaching 100</td><td>60%</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <p><b>Bad fix probability</b> = the chance of inserting a new defect while fixing another one. <b>CC is useful to:</b> find overly complex code that needs detailed design inspection · find simple code that needs no inspection · estimate maintenance effort, find troublesome code, and estimate testing effort.</p><div class="lab no-print" data-widget="cc-risk"></div>
+</section>
+<section data-title="Criticism" class="deep">
+<p class="view">Many programs with many decisions are still easy to understand, so a high V(g) does not always mean hard code. Use it together with other measures.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p><b>Forgetting the +2 or the +1.</b> A program with no decisions has V(g) = 1, not 0: there is still one path.</p></div><div><p><b>Counting <code>else</code> as a decision.</b> An if–else is one binary decision. Only the condition counts.</p></div><div><p><b>Missing the loop's back edge.</b> A loop adds an edge back to its condition. Without it, e − n + 2 comes out one too small.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q20</span><span class="tag">V(g) from a graph</span>
+    <p>Compute the cyclomatic complexity of this control graph in two ways.</p>
+    <figure><svg viewBox="0 0 210 285" role="img" aria-label="Practice flow graph with nodes 1 to 8" style="max-width:230px;display:block;margin:0 auto">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M100.0 33.0 L100.0 50.0" marker-end="url(#arr)"/><path d="M92.2 69.8 L68.5 93.5" marker-end="url(#arr)"/><path d="M107.8 69.8 L131.5 93.5" marker-end="url(#arr)"/><path d="M67.8 109.8 L91.5 133.5" marker-end="url(#arr)"/><path d="M132.2 109.8 L108.5 133.5" marker-end="url(#arr)"/><path d="M100.0 153.0 L100.0 170.0" marker-end="url(#arr)"/><path d="M100.0 193.0 L100.0 210.0" marker-end="url(#arr)"/><path d="M100.0 233.0 L100.0 250.0" marker-end="url(#arr)"/><path d="M111 182 H185 V62 H112" marker-end="url(#arr)"/><path d="M89 222 H22 V142 H88" marker-end="url(#arr)"/></g><circle cx="100" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="26" text-anchor="middle" font-size="10">1</text><circle cx="100" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="66" text-anchor="middle" font-size="10">2</text><circle cx="60" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="60" y="106" text-anchor="middle" font-size="10">3</text><circle cx="140" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="140" y="106" text-anchor="middle" font-size="10">4</text><circle cx="100" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="146" text-anchor="middle" font-size="10">5</text><circle cx="100" cy="182" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="186" text-anchor="middle" font-size="10">6</text><circle cx="100" cy="222" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="226" text-anchor="middle" font-size="10">7</text><circle cx="100" cy="262" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="266" text-anchor="middle" font-size="10">8</text></svg></figure>
+    <details><summary>Answer</summary><div class="ans"><p>n = 8, e = 10 (1→2, 2→3, 2→4, 3→5, 4→5, 5→6, 6→2, 6→7, 7→8, 7→5). V = 10 − 8 + 2 = 4. Decision nodes: 2, 6, 7 → 3 + 1 = 4.</p><p class="final">V(g) = 4</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q21</span><span class="tag">V(g) from code</span>
+<pre><span class="k">int</span> f(<span class="k">int</span> a[], <span class="k">int</span> n) {
+  <span class="k">int</span> s = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    <span class="k">if</span> (a[i] &gt; <span class="n">0</span>) s += a[i];
+    <span class="k">else if</span> (a[i] == <span class="n">-1</span>) <span class="k">break</span>;
+  }
+  <span class="k">while</span> (s &gt; <span class="n">1000</span>) s /= <span class="n">2</span>;
+  <span class="k">return</span> s;
+}</pre>
+    <p>Compute V(f), give its risk band and its bad fix probability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Binary decisions: for, if, else if, while = 4 → V = 5. Band 5–10: well-structured and stable, low risk. Bad fix probability (1–10): 5%.</p><p class="final">V(f) = 5</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q22</span><span class="tag">risk bands</span>
+    <p>Give the type, risk and (where listed) bad fix probability for CC = 3, 15, 25, 60.</p>
+    <details><summary>Answer</summary><div class="ans"><p>3: simple, low, 5% · 15: more complex, moderate · 25: complex, high risk, 20% (20–30 band) · 60: error-prone, untestable, very high risk, 40% (&gt; 50).</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A function has 2 if statements and 1 while loop. What is V(g)?", "o": ["3", "4", "5"], "a": 1, "w": "3 decisions + 1 = 4."}, {"q": "A graph has 9 nodes and 10 edges. What is V(g)?", "o": ["1", "3", "19"], "a": 1, "w": "10 − 9 + 2 = 3."}, {"q": "A function scores CC = 25. Which band is it in?", "o": ["Low risk", "Moderate risk", "High risk"], "a": 2, "w": "21–50 is complex and worrisome: high risk."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>T. McCabe, “A Complexity Measure”, IEEE TSE, 1976.</li><li>L. Laird and M. Brennan, <i>Software Measurement and Estimation</i>, Wiley, 2006.</li></ul>
+</section>

@@ -1,0 +1,158 @@
+<!--meta {"lede": "Coupling counts how much a class <b>depends on other classes</b>. <b>CBO</b> counts coupled classes, <b>RFC</b> counts methods that can run in response to a message, and <b>CTA, CTM</b> separate data from messages.", "read": 9, "level": 2, "source": "C&amp;K · Li · Al Dallal", "ghost": "CBO"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>High coupling harms modularity and prevents reuse.</span></li><li><span>A highly coupled class is more sensitive to changes, so maintenance is harder.</span></li><li><span>High RFC makes testing and debugging harder; its worst-case value helps plan test time.</span></li></ul>
+</section>
+<section data-title="CBO: coupling between object classes">
+<div class="f-card">
+    <div class="name">CBO · Coupling Between Object classes <span class="dir down">↓ good</span></div>
+    <p>Number of classes coupled to this class. Coupled = one calls the other’s methods or uses its variables. Count <b>both directions</b>. It is a <b>set</b>: if A uses B and B uses A, B counts <b>once</b>. Coupling can come from method calls, field access, inheritance, arguments and return types. Unit: class.</p>
+    <p class="view"><b>High CBO</b> → harms modularity, prevents reuse · more sensitive to changes, so maintenance is harder · testing must be more rigorous.</p>
+  </div>
+
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 400 210" role="img" aria-label="CBO example: A, B, C, D">
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)">
+          <rect x="160" y="15" width="80" height="44" rx="4"/><rect x="20" y="120" width="80" height="44" rx="4"/><rect x="160" y="120" width="80" height="44" rx="4"/><rect x="300" y="120" width="80" height="44" rx="4"/>
+        </g>
+        <path d="M60 120 V40 H160" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#dia)"/>
+        <path d="M215 59 V120" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <path d="M100 142 H160 M240 142 H300" stroke="var(--ink)" stroke-width="1.8"/>
+        <text x="200" y="43" text-anchor="middle" font-size="18">A</text><text x="60" y="148" text-anchor="middle" font-size="18">B</text><text x="200" y="148" text-anchor="middle" font-size="18">C</text><text x="340" y="148" text-anchor="middle" font-size="18">D</text>
+        <g font-size="15" fill="var(--blue)"><text x="250" y="35" style="fill:var(--blue)">CBO(A)=2</text><text x="60" y="190" text-anchor="middle" style="fill:var(--blue)">CBO(B)=2</text><text x="200" y="190" text-anchor="middle" style="fill:var(--blue)">CBO(C)=3</text><text x="340" y="190" text-anchor="middle" style="fill:var(--blue)">CBO(D)=1</text></g>
+      </svg>
+      <figcaption>Example 1. A–B aggregation, A→C dependency, B–C and C–D associations. C touches A, B, D → 3.</figcaption>
+    </figure>
+    <div>
+      <p><b>Example 2:</b> C extends SuperC and uses <code>aSC1</code>, <code>mSC1()</code>; C calls <code>b.mB1()</code>, <code>b.mB2()</code>; A calls <code>c.mC1()</code> → CBO(C) = {SuperC, B, A} = <b>3</b> (B counted once although it is called 3 times).</p>
+      <p><b>Example 3 (bookshop):</b> Customer has orders (calls <code>o.computeCost()</code>) and one CreditCardInfo. Order has books (calls <code>b.computeCost()</code>). RegularBook and EBook extend Book and use its <code>#price</code>.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Class</th><th>Coupled to</th><th class="c">CBO</th></tr></thead><tbody>
+        <tr><td>Customer</td><td>Order, CreditCardInfo</td><td class="c">2</td></tr>
+        <tr><td>Order</td><td>Customer, Book</td><td class="c">2</td></tr>
+        <tr><td>CreditCardInfo</td><td>Customer</td><td class="c">1</td></tr>
+        <tr><td>Book</td><td>Order, RegularBook, EBook</td><td class="c">3</td></tr>
+        <tr><td>RegularBook / EBook</td><td>Book (inherit + use #price)</td><td class="c">1</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+<section data-title="RFC: response for a class">
+<div class="f-card">
+    <div class="name">RFC · Response For a Class <span class="dir down">↓ good</span></div>
+    <div class="formula"><math display="block"><mi>RS</mi><mo>=</mo><mi>M</mi><mo>∪</mo><mi>R</mi><mspace width="1.5em"/><mtext>RFC</mtext><mo>=</mo><mo>|</mo><mi>RS</mi><mo>|</mo></math></div>
+    <p>M = all methods of the class. R = all methods called by those methods. It is a set: each called method counts <b>once</b>, however many times it is called.</p>
+    <p class="view"><b>High RFC</b> → testing and debugging harder (tester needs more understanding) · more complex class · the worst-case value helps plan testing time.</p>
+  </div>
+
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 380 220" role="img" aria-label="RFC example">
+        <g stroke="var(--ink)" stroke-width="1.8" fill="var(--sheet)">
+          <rect x="20" y="20" width="110" height="140"/><line x1="20" y1="50" x2="130" y2="50"/>
+          <rect x="250" y="10" width="110" height="96"/><line x1="250" y1="40" x2="360" y2="40"/>
+          <rect x="250" y="118" width="110" height="96"/><line x1="250" y1="148" x2="360" y2="148"/>
+        </g>
+        <g font-size="15"><text x="75" y="41" text-anchor="middle">Class A</text><text x="75" y="80" text-anchor="middle">A1()</text><text x="75" y="112" text-anchor="middle">A2()</text><text x="75" y="144" text-anchor="middle">A3()</text>
+        <text x="305" y="31" text-anchor="middle">Class B</text><text x="305" y="66" text-anchor="middle">B1()</text><text x="305" y="94" text-anchor="middle">B2()</text>
+        <text x="305" y="139" text-anchor="middle">Class C</text><text x="305" y="174" text-anchor="middle">C1()</text><text x="305" y="202" text-anchor="middle">C2()</text></g>
+        <g stroke="var(--blue)" stroke-width="2" fill="none" marker-end="url(#arrB)">
+          <path d="M132 74 L247 61"/><path d="M132 78 L247 82"/><path d="M132 108 L247 97"/><path d="M132 140 L247 170"/></g>
+      </svg>
+      <figcaption>M = {A1, A2, A3}, R = {B1, B2, C1}. B2 is called twice but counts once. RFC = 3 + 3 = <b>6</b>. C2 is never called, so it is not counted.</figcaption>
+    </figure>
+    <div>
+      <p><b>Example 2:</b> A.m1→B.m1, B.m2 · A.m2→C.m1 · A.m3→D.m1, D.m2 · A.m4 calls nothing.<br>RS = {A.m1..A.m4, B.m1, B.m2, C.m1, D.m1, D.m2} → <b>RFC = 9</b>.</p>
+      <p><b>Example 3:</b> A.m1→B.m2 · A.m2→C.m1 · A.m3→A.m4.<br>R = {B.m2, C.m1, A.m4}, but A.m4 is already in M → RS = {A.m1..A.m4, B.m2, C.m1} → <b>RFC = 6</b>.</p>
+      
+    </div>
+  </div>
+</section>
+<section data-title="CTA and CTM (Li)">
+<div class="two">
+    <div class="f-card">
+      <div class="name">CTA · Coupling Through Abstract data type</div>
+      <p>Number of classes used as types in the <b>attribute declarations</b> of the class. Also called <b>DAC</b> (data abstraction coupling).</p>
+<pre><span class="k">class</span> A { <span class="k">int</span> a; ... };      <span class="c">// CTA(A) = 0</span>
+<span class="k">class</span> B { <span class="hi">A anA;</span> ... };    <span class="c">// CTA(B) = 1</span></pre>
+    </div>
+    <div class="f-card">
+      <div class="name">CTM · Coupling Through Message passing</div>
+      <p>Number of <b>different</b> messages sent from the class to other classes, <b>excluding</b> messages to objects created locally inside its methods. Also called <b>MPC</b>.</p>
+<pre><span class="k">class</span> A { <span class="k">void</span> A1(B* b){ <span class="hi">b-&gt;B1();</span> } };
+<span class="c">// CTM(A) = 1, CTM(B) = 0</span></pre>
+    </div>
+  </div>
+
+  <p>Li: a class can be coupled in 3 forms: <b>inheritance</b>, <b>abstract data type</b> (CTA), <b>message passing</b> (CTM).</p>
+</section>
+<section data-title="Other coupling metrics (Al Dallal, 2015)">
+<ul>
+    <li><b>CBO, RFC, CTA/DAC, CTM/MPC</b> (above).</li>
+    <li><b>CBO_U</b>: classes (excluding inherited ones) that <b>are used by</b> the methods of the class.</li>
+    <li><b>CBO_IUB</b>: classes (excluding inherited ones) that <b>use</b> the attributes or methods of the class.</li>
+    <li><b>OCMEC</b>: distinct classes used as <b>parameter types</b> of the class’s methods.</li>
+  </ul>
+</section>
+<section data-title="Coupling types, strongest (worst) first">
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Type</th><th>What it is → what to do</th></tr></thead><tbody>
+    <tr><td>1</td><td><b>Content</b></td><td>Modifies data internal to another component → <b>always avoid</b></td></tr>
+    <tr><td>2</td><td><b>Common</b></td><td>Global variables → severely restrict</td></tr>
+    <tr><td>3</td><td><b>Control</b></td><td>One procedure controls another with a flag (if) → use polymorphism</td></tr>
+    <tr><td>4</td><td><b>Stamp</b></td><td>A parameter type is one of your application classes → use a simpler argument (interface, superclass, few data items)</td></tr>
+    <tr><td>5</td><td><b>Data</b></td><td>Arguments are simple data → reduce the number of arguments</td></tr>
+    <tr><td>6</td><td><b>Routine call</b></td><td>A routine calls another → encapsulate repeated call sequences</td></tr>
+    <tr><td>7</td><td><b>Type use</b></td><td>Uses a globally defined data type → use simpler types (superclass, interface)</td></tr>
+    <tr><td>8</td><td><b>Inclusion / import</b></td><td>Includes a file / imports a package → remove when not needed</td></tr>
+    <tr><td>9</td><td><b>External</b></td><td>Depends on things outside the system (OS, libraries, hardware) → reduce the places that depend on them</td></tr>
+  </tbody></table></div>
+
+  <p class="view">Coupling taxonomy (Fregnan et al., 2019): <b>structural</b> (procedural + OO: interaction, component, inheritance coupling), <b>dynamic</b> (import, export), <b>semantic</b>, <b>logical</b>.</p>
+</section>
+<section data-title="Common mistakes">
+<div class="mist"><div><p>A call to the class’s <b>own</b> method adds nothing (it is already in M). Union, not sum.</p></div></div>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q27</span><span class="tag">RFC</span>
+    <p>Class Shop has <code>checkout()</code>, <code>addItem()</code>, <code>total()</code>, <code>print()</code>.<br>
+    checkout() calls Cart.clear(), Payment.pay(), Shop.total() · addItem() calls Cart.add() · total() calls Cart.sum(), Tax.rate(), Cart.sum() · print() calls nothing. Find RFC.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>M = {checkout, addItem, total, print} → 4.</p>
+      <p>R = {Cart.clear, Payment.pay, Shop.total, Cart.add, Cart.sum, Tax.rate}. Shop.total is already in M; Cart.sum is called twice but counted once.</p>
+      <p>RS = M ∪ R = 4 + {Cart.clear, Payment.pay, Cart.add, Cart.sum, Tax.rate} → <span class="final">RFC = 9</span></p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q28</span><span class="tag">CBO</span>
+    <p>A calls B.m(). B reads C.x. C extends D. E calls A.f() and C.g(). B also calls A.h(). Find CBO of A, B, C, D, E.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Class</th><th>Coupled set</th><th class="c">CBO</th></tr></thead><tbody>
+      <tr><td>A</td><td>{B, E}</td><td class="c">2</td></tr><tr><td>B</td><td>{A, C}</td><td class="c">2</td></tr>
+      <tr><td>C</td><td>{B, D, E}</td><td class="c">3</td></tr><tr><td>D</td><td>{C}</td><td class="c">1</td></tr><tr><td>E</td><td>{A, C}</td><td class="c">2</td></tr></tbody></table></div>
+      <p>A↔B goes both ways but B counts once for A. Inheritance (C–D) counts as coupling.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q29</span><span class="tag">CTA · CTM</span>
+<pre><span class="k">class</span> Order {
+  Customer c;  Address a;  <span class="k">int</span> qty;
+  <span class="k">void</span> send() {
+    c.notify();  a.format();
+    Logger l = <span class="k">new</span> Logger();  l.log();
+    c.notify();
+  }
+}</pre>
+    <p>Find CTA(Order) and CTM(Order).</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>CTA: classes used as attribute types = Customer, Address (int is not a class) → <b>CTA = 2</b>.</p>
+      <p>CTM: different messages to other classes = c.notify(), a.format(). l.log() is excluded (Logger is a <b>local</b> object). notify() counts once → <b>CTM = 2</b>.</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q30</span><span class="tag">ordering</span>
+    <p>(a) Order from strongest to weakest coupling: data, content, stamp, control, common. (b) Order from best to worst cohesion: temporal, communicational, functional, procedural, sequential.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) content → common → control → stamp → data.<br>(b) functional → communicational → sequential → procedural → temporal.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "A uses B three times and B uses A once. How much does B add to CBO(A)?", "o": ["1", "2", "4"], "a": 0, "w": "CBO is a set of classes, both directions, each class counted once."}, {"q": "A class has methods m1, m2. m1 calls B.x and m2; m2 calls B.x and C.y. RFC?", "o": ["4", "5", "6"], "a": 0, "w": "RS = {m1, m2, B.x, C.y}: calls to own methods and repeat calls add nothing."}, {"q": "Which coupling type is the strongest (worst)?", "o": ["Common", "Content", "Control"], "a": 1, "w": "Content coupling modifies another component&#39;s internal data: always avoid."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>S. Chidamber and C. Kemerer, IEEE TSE, 1994.</li><li>W. Li, JSS, 1998.</li><li>J. Al Dallal, “Identifying refactoring opportunities in object-oriented code”, 2015.</li><li>E. Fregnan et al., “A survey on software coupling relations and tools”, IST, 2019.</li></ul>
+</section>

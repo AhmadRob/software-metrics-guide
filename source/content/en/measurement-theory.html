@@ -1,0 +1,106 @@
+<!--meta {"lede": "A measure is valid only if the numbers <b>behave like the real world</b>. This is the <b>representation condition</b>, and it is the test every metric must pass.", "read": 7, "level": 2, "source": "Representational theory", "ghost": "M(A)"} -->
+<section data-title="Why it matters" class="why-blk">
+<ul class="why"><li><span>A number that breaks the representation condition still looks precise, but it can lead to wrong decisions.</span></li><li><span>The richer the real-world relations you want to keep, the fewer valid measures exist.</span></li><li><span>Every software metric is built on a model of the thing it measures. A bad model gives a bad metric.</span></li></ul>
+</section>
+<section data-title="Representational theory">
+<div class="two">
+    <div>
+      <h4>Representational theory</h4>
+      <p>Data must <b>represent</b> the attribute, and manipulating the data must <b>preserve</b> the relationships we observe among entities.</p>
+      <p><b>Empirical relation</b> = relationship among real-world entities: unary (A is tall), binary (A taller than B), ternary (A on B’s shoulders is taller than C).</p>
+      <p><b>Measurement</b> = the mapping from the empirical world to the formal (numeric) world. <b>Measure</b> = the number or symbol assigned to the entity.</p>
+      <p>Some empirical relations are not agreed yet (personal preference: which meal is tastier) → rating formats.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Representation condition: Joe taller than Fred maps to 72 greater than 63">
+        <g class="doodle" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <circle cx="40" cy="30" r="10" fill="var(--sheet)"/><path d="M40 40v50M40 55l-14 14M40 55l14 14M40 90l-10 30M40 90l10 30"/>
+          <circle cx="90" cy="60" r="9" fill="var(--sheet)"/><path d="M90 69v36M90 80l-11 10M90 80l11 10M90 105l-8 20M90 105l8 20"/>
+        </g>
+        <text x="40" y="140" text-anchor="middle" font-size="14">Joe</text><text x="90" y="140" text-anchor="middle" font-size="14">Fred</text>
+        <path d="M52 28 Q200 0 268 60" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+        <path d="M100 58 Q190 40 228 90" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrB)"/>
+        <text x="280" y="80" font-size="20" class="mono" style="fill:var(--blue)">72</text><text x="222" y="110" font-size="20" class="mono" style="fill:var(--blue)">63</text>
+        <text x="190" y="20" font-size="15">M</text>
+        <text x="160" y="160" text-anchor="middle" font-size="14">Joe taller than Fred ⇔ M(Joe) &gt; M(Fred)</text>
+      </svg>
+      <figcaption>The empirical relation is preserved under M as a numerical relation.</figcaption>
+    </figure>
+  </div>
+
+
+  <div class="f-card">
+    <div class="name">Representation condition</div>
+    <p>Mapping M must map entities to numbers and empirical relations to numerical relations so that they preserve each other <b>both ways</b> (“if and only if”).</p>
+    <div class="tbl-wrap"><table><thead><tr><th>Empirical relation</th><th>Numerical relation</th></tr></thead><tbody>
+      <tr><td>A taller than B</td><td>M(A) &gt; M(B)</td></tr>
+      <tr><td>A is tall</td><td>M(A) &gt; 70</td></tr>
+      <tr><td>A much taller than B</td><td>M(A) &gt; M(B) + 15</td></tr>
+      <tr><td>A higher than B if sitting on C’s shoulders</td><td>0.7 M(A) + 0.8 M(C) &gt; M(B)</td></tr>
+    </tbody></table></div>
+    <p><b>Facts:</b> Frankie is taller than Wonderman · Frankie and Wonderman are tall, Peter is not · Frankie and Wonderman are both much taller than Peter, but Frankie is not much taller than Wonderman · Peter sitting on Wonderman’s shoulders is higher than Frankie.</p>
+    <p><b>Valid mapping:</b> Wonderman 72, Frankie 84, Peter 42. Checks: 84 &gt; 72 · 72 &gt; 70 · 84 &gt; 42+15 = 57 · 72 &gt; 57 · 0.7(42) + 0.8(72) = 87 &gt; 84 ✓.</p>
+    <p><b>Invalid mapping:</b> Peter = 60. Then Peter + 15 = 75 and Wonderman 72 &gt; 75 is false, but Wonderman <b>is</b> much taller than Peter → “much taller than” breaks.</p>
+  </div>
+</section>
+<section data-title="Key stages of formal measurement">
+<div class="flow">
+    <div>Identify the attribute for some real-world entities</div>
+    <div>Identify empirical relations for the attribute</div>
+    <div>Identify numerical relations for each empirical relation</div>
+    <div>Define the mapping from entities to numbers</div>
+    <div>Check numerical relations preserve and are preserved by empirical ones (representation condition)</div>
+  </div>
+
+  <p><b>Failure criticality example:</b> 3 classes (delayed response, incorrect output, data loss). With only class membership any 3 different numbers work (6, 4, 69). After learning data loss &gt; incorrect output &gt; delayed response, M must satisfy M(data loss) &gt; M(incorrect) &gt; M(delayed), e.g. 69 &gt; 4 &gt; 3. The old mapping (6, 4, 69) now fails.</p>
+
+  <div class="tip"><b>Rule:</b> many valid measures may exist (inch, cm, feet). The <b>richer</b> the empirical relation system, the <b>fewer</b> valid measures (more conditions to satisfy).</div>
+</section>
+<section data-title="Models, direct and indirect measures">
+<div class="two">
+    <div>
+      <h4>Measurement and models</h4>
+      <p>A model strips unnecessary detail and shows one view (cost models show only cost factors). Forms: equations, mappings, diagrams. Every measure needs a model to explain how it is derived and how to read results.</p>
+      <p><b>LOC needs a program model:</b> program vs subroutine? several statements on one line? comment lines? data declarations? different languages? versions on different platforms?</p>
+      <p><b>Defining attributes:</b> don’t focus only on the maths. First identify the characteristics of the thing and a model that links them, then define measures. Bad examples: dog intelligence by IQ test.</p>
+    </div>
+    <div>
+      <div class="f-card">
+        <div class="name">McCabe cyclomatic number</div>
+        <div class="formula"><math display="block"><mi>V</mi><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mi>e</mi><mo>−</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></math></div>
+        <p>e = edges, n = nodes, d = decisions. = number of linearly independent paths. Example: 4 decisions → V(G) = 5.</p>
+        <p class="view">Criticism: many programs with many decisions are still easy to understand → V(G) can mislead as a complexity measure.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <h4>Direct vs indirect measures</h4>
+
+  <div class="two">
+    <div><p><b>Direct</b>: no other attribute needed. Height, mass, volume · LOC · test schedule (elapsed hours) · number of defects · months worked.</p></div>
+    <div><p><b>Indirect</b>: combines measures, needs a model (density = mass / volume). Productivity = LOC / person-months · module defect density = defects / size · defect detection density = defects / total defects · requirements stability = initial reqs / total reqs · test effectiveness = items covered / total items · system spoilage = effort fixing faults / total effort.</p></div>
+  </div>
+
+  <p class="view">Example: raw fault counts per system area (direct) point at 5 large subsystems; fault density (indirect, faults/KLOC) reveals a small area (4 KLOC of a 2-million-line system) as the real problem.</p>
+</section>
+<section data-title="Practice" data-kind="practice">
+<div class="q"><span class="qn">Q2</span><span class="tag">representation condition</span>
+    <p>Empirical facts: A is much taller than C; B is not much taller than C; A is not much taller than B. Rule: much taller ⇔ M(x) &gt; M(y) + 15. Check mapping 1: A 80, B 70, C 60. Mapping 2: A 80, B 70, C 50.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Mapping 1: 80 &gt; 75 ✓ · 70 &gt; 75 false ✓ · 80 &gt; 85 false ✓ → <b>valid</b>.<br>Mapping 2: B vs C: 70 &gt; 65 is true, but B is <b>not</b> much taller than C → <b>violates</b> the condition.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q3</span><span class="tag">McCabe · direct/indirect</span>
+<pre><span class="k">if</span> (a) { ... }
+<span class="k">while</span> (b) {
+  <span class="k">if</span> (c) { ... }
+}</pre>
+    <p>(a) V(G) of this code? (b) A flow graph has 11 edges and 9 nodes; V(G)? (c) Direct or indirect: test effectiveness ratio, number of defects found, system spoilage, months worked, requirements stability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) d = 3 → V(G) = <b>4</b>. (b) 11 − 9 + 2 = <b>4</b>. (c) indirect · direct · indirect · direct · indirect.</p></div></details>
+  </div>
+</section>
+<section data-title="Check yourself" data-kind="quiz">
+<div class="quiz" data-quiz='[{"q": "The representation condition must hold…", "o": ["only from the real world to the numbers", "only from the numbers to the real world", "both ways (if and only if)"], "a": 2, "w": "Empirical relation holds ⇔ numerical relation holds."}, {"q": "Which statement about valid measures is true?", "o": ["There is always exactly one valid measure", "A richer empirical relation system leaves fewer valid measures", "Any mapping to numbers is a valid measure"], "a": 1, "w": "More relations to preserve means more conditions, so fewer mappings qualify."}, {"q": "Defect density (defects ÷ KLOC) is…", "o": ["a direct measure", "an indirect measure", "not a measure"], "a": 1, "w": "It combines two measures through a model, so it is indirect."}]'></div>
+</section>
+<section data-title="Sources" class="deep" data-kind="sources">
+<ul><li>N. Fenton and J. Bieman, <i>Software Metrics</i>, 3rd ed., 2014, ch. 2.</li></ul>
+</section>

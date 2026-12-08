@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package metrics · Software Metrics: a study guide</title>
+<meta name="description" content="Package metrics look one level up: how cohesive a package is, how many classes depend on it ( Ca ) or it depends on ( Ce ), and its instability .">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html" aria-current="page">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">I</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>Package metrics</h1><p class="lede">Package metrics look one level up: how <b>cohesive</b> a package is, how many classes depend on it (<b>Ca</b>) or it depends on (<b>Ce</b>), and its <b>instability</b>.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Robert C. Martin</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>A package many others depend on is hard to change: every change ripples out.</span></li><li><span>Instability shows how resilient a package is to change.</span></li><li><span>Counting dependencies at package level reveals design problems that class metrics miss.</span></li></ul>
+</section><section class="blk reveal" id="package-cohesion"><div class="sh"><span class="mono">02</span><h2>Package cohesion</h2></div>
+<div class="two">
+    <div class="f-card">
+      <div class="name">Package cohesion <span class="dir up">↑ good</span></div>
+      <div class="formula"><math display="block"><mtext>Cohesion</mtext><mo>=</mo><mfrac><mtext>actual class couplings</mtext><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac></math></div>
+      <p>n = number of classes in the package. Range 0 (minimum) to 1 (maximum).</p>
+      <p>Example: n = 5 classes, 6 directed couplings → 6 / (5 × 4) = <b>0.3</b></p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 320 220" role="img" aria-label="Package with classes A to E">
+        <path d="M10 10 H90 V24 H310 V210 H10 Z" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="135" y="34" width="44" height="30"/><rect x="40" y="110" width="44" height="30"/><rect x="135" y="110" width="44" height="30"/><rect x="235" y="110" width="44" height="30"/><rect x="235" y="170" width="44" height="30"/></g>
+        <g font-size="16" text-anchor="middle"><text x="157" y="55">A</text><text x="62" y="131">B</text><text x="157" y="131">C</text><text x="257" y="131">D</text><text x="257" y="191">E</text></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="1.8">
+          <path d="M62 110 V90 H157 V66" marker-end="url(#tri)"/><path d="M157 110 V90"/>
+          <path d="M179 125 H235"/>
+          <path d="M179 135 L233 180" marker-end="url(#arr)"/>
+          <path d="M257 170 V158"/><path d="M257 140 L263 149 L257 158 L251 149 Z" fill="var(--sheet)"/>
+        </g>
+      </svg>
+      <figcaption>B → A and C → A (inheritance), C ↔ D (two-way association, counts 2), C → E, D ◇ E (aggregation). Total 6 directed couplings. n(n−1) counts ordered pairs, so a two-way link counts twice.</figcaption>
+    </figure>
+  </div><div class="lab no-print" data-widget="pkg-cohesion"></div>
+</section><section class="blk reveal" id="afferent-and-efferent-coupling"><div class="sh"><span class="mono">03</span><h2>Afferent and efferent coupling</h2></div>
+<div class="two">
+    <div class="f-card">
+      <div class="name">Ca · Afferent couplings = fan-<b>in</b></div>
+      <p>Number of classes <b>outside</b> this package that depend on classes <b>inside</b> it.</p>
+      <p class="view">Memory: <b>A</b>fferent = <b>A</b>rriving.</p>
+    </div>
+    <div class="f-card">
+      <div class="name">Ce · Efferent couplings = fan-<b>out</b></div>
+      <p>Number of classes <b>inside</b> this package that depend on classes <b>outside</b> it.</p>
+      <p class="view">Memory: <b>E</b>fferent = <b>E</b>xiting.</p>
+    </div>
+  </div>
+</section><section class="blk reveal" id="instability"><div class="sh"><span class="mono">04</span><h2>Instability</h2></div>
+<div class="f-card">
+    <div class="name">Instability I</div>
+    <div class="formula"><math display="block"><mi>I</mi><mo>=</mo><mfrac><mi>Ce</mi><mrow><mi>Ca</mi><mo>+</mo><mi>Ce</mi></mrow></mfrac></math></div><p><b>I = 0</b> → completely stable &nbsp;·&nbsp; <b>I = 1</b> → completely unstable</p>
+    <p><b>Stability</b> here is <b>not</b> about how often the package changes. It is about the <b>work needed to make a change</b>. Many packages depend on it → changing it means fixing all of them → stable (hard to change). It is an indicator of the package’s resilience to change.</p>
+  </div>
+
+
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="X is stable, Y is unstable">
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><path d="M8 18h18v6h28v26h-46z"/><path d="M60 18h18v6h28v26h-46z"/><path d="M112 18h18v6h28v26h-46z"/><path d="M60 118h18v6h28v26h-46z"/><path d="M235 18h18v6h28v26h-46z"/><path d="M183 118h18v6h28v26h-46z"/><path d="M235 118h18v6h28v26h-46z"/><path d="M287 118h18v6h28v26h-46z"/></g>
+        <g stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arr)">
+          <path d="M31 51 L72 116"/><path d="M83 51 V116"/><path d="M135 51 L94 116"/>
+          <path d="M247 51 L206 116"/><path d="M258 51 V116"/><path d="M269 51 L310 116"/></g>
+        <text x="83" y="144" text-anchor="middle" font-size="16">X</text><text x="258" y="44" text-anchor="middle" font-size="16">Y</text>
+        <text x="83" y="174" text-anchor="middle" font-size="13" style="fill:var(--green)">X stable</text><text x="83" y="190" text-anchor="middle" font-size="12" style="fill:var(--green)">Ca=3, Ce=0 → I=0</text>
+        <text x="258" y="174" text-anchor="middle" font-size="13" style="fill:var(--coral)">Y unstable</text><text x="258" y="190" text-anchor="middle" font-size="12" style="fill:var(--coral)">Ca=0, Ce=3 → I=1</text>
+      </svg>
+      <figcaption>Arrows mean “depends on”. Many arrows <b>into</b> X → X is stable.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 340 230" role="img" aria-label="Instability example Pa Pb Pc Pd">
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--blue-soft)">
+          <path d="M10 8h44v22h76v60H10z"/><path d="M200 8h44v22h76v60H200z"/><path d="M110 128h44v22h76v60H110z"/><path d="M255 128h44v22h36v60h-80z"/>
+        </g>
+        <g font-size="12" font-weight="700" text-anchor="middle"><text x="32" y="24">Pa</text><text x="222" y="24">Pb</text><text x="132" y="144">Pc</text><text x="277" y="144">Pd</text></g>
+        <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="22" y="40" width="36" height="28"/><rect x="78" y="40" width="36" height="28"/><rect x="240" y="40" width="36" height="28"/><rect x="122" y="160" width="36" height="28"/><rect x="178" y="160" width="36" height="28"/><rect x="275" y="160" width="36" height="28"/></g>
+        <g font-size="15" text-anchor="middle"><text x="40" y="59">q</text><text x="96" y="59">r</text><text x="258" y="59">s</text><text x="140" y="179">t</text><text x="196" y="179">u</text><text x="293" y="179">v</text></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="1.8">
+          <path d="M40 68 V174 H120" marker-end="url(#tri)"/>
+          <path d="M114 54 H187 V158" marker-end="url(#arr)"/>
+          <path d="M258 68 V110 H205 V158" marker-end="url(#arr)"/>
+          <path d="M214 174 H273" marker-end="url(#tri)"/>
+        </g>
+      </svg>
+      <figcaption>Example for <b>Pc</b>. q (in Pa) extends t; r (in Pa) and s (in Pb) use u; u extends v (in Pd). outside classes that depend on Pc = q, r, s → <b><dfn data-g="g-ca">Ca</dfn> = 3</b>. Inside classes that depend outside = u → <b><dfn data-g="g-ce">Ce</dfn> = 1</b>. I(Pc) = 1 / (3 + 1) = <b>1/4</b>.</figcaption>
+    </figure>
+  </div>
+</section><section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">05</span><h2>Try it</h2></div>
+<div class="lab" data-widget="instability"></div>
+</section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">06</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p>Ca and Ce count <b>classes</b>, not arrows. One class with 3 outgoing arrows adds only 1 to Ce.</p></div><div><p>I = <b>Ce</b> on top (efferent). Swapping Ca and Ce is the classic mistake.</p></div><div><p>Dashed arrows between packages show package dependencies. Class-level arrows (inheritance, association) show how they are implemented. Count from the class arrows.</p></div></div>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q34</span><span class="tag">package cohesion</span>
+    <p>A package has 4 classes and 5 directed class couplings among them. Compute cohesion.</p>
+    <details><summary>Answer</summary><div class="ans"><p>5 / (4 × 3) = 5/12 ≈ <b>0.42</b></p></div></details>
+  </div>
+<div class="q"><span class="qn">Q35</span><span class="tag">instability from a diagram</span>
+    <figure><svg viewBox="0 0 360 222" role="img" aria-label="Packages P1 with x and y, P2 with z, P3 with w">
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--blue-soft)"><path d="M10 6h40v24h110v70H10z"/><path d="M230 6h40v24h80v70H230z"/><path d="M100 130h40v22h120v62H100z"/></g>
+      <g font-size="12" font-weight="700" text-anchor="middle"><text x="30" y="23">P1</text><text x="250" y="23">P2</text><text x="120" y="146">P3</text></g>
+      <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="25" y="52" width="40" height="30"/><rect x="100" y="52" width="40" height="30"/><rect x="270" y="52" width="40" height="30"/><rect x="160" y="168" width="40" height="30"/></g>
+      <g font-size="15" text-anchor="middle"><text x="45" y="72">x</text><text x="120" y="72">y</text><text x="290" y="72">z</text><text x="180" y="188">w</text></g>
+      <g stroke="var(--ink)" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+        <path d="M45 52 V42 H290 V50"/><path d="M140 67 H268"/><path d="M120 82 V118 H180 V166"/><path d="M160 183 H45 V84"/></g>
+    </svg></figure>
+    <p>Arrows mean “depends on”: x→z, y→z, y→w, w→x. Find Ca, Ce, I for P1, P2, P3. Which package is most stable?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Package</th><th>Ca (outside classes pointing in)</th><th>Ce (inside classes pointing out)</th><th class="c">I</th></tr></thead><tbody>
+      <tr><td>P1</td><td>w → 1</td><td>x, y → 2</td><td class="c">2/3</td></tr>
+      <tr><td>P2</td><td>x, y → 2</td><td>0</td><td class="c">0</td></tr>
+      <tr><td>P3</td><td>y → 1</td><td>w → 1</td><td class="c">1/2</td></tr></tbody></table></div>
+      <p>y has two outgoing arrows but adds only <b>1</b> to Ce(P1). Most stable: <b>P2</b> (I = 0).</p>
+    </div></details>
+  </div>
+<div class="q"><span class="qn">Q36</span><span class="tag">instability numbers</span>
+    <p>Core: 6 outside classes depend on it; 2 of its classes depend on outside classes. UI: nobody depends on it; 5 of its classes use outside classes. Compute I for both. Which one is harder to change?</p>
+    <details><summary>Answer</summary><div class="ans"><p>I(Core) = 2 / (6 + 2) = <b>0.25</b>. I(UI) = 5 / (0 + 5) = <b>1</b>.<br>Core is harder to change (more stable): changing it means reconciling 6 dependents.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q37</span><span class="tag">concept</span>
+    <p>True or false: (a) A package that changes often has high stability. (b) Ca is fan-out. (c) I = 1 means completely stable. (d) <dfn data-g="g-package-cohesion">Package cohesion</dfn> of 1 means every class couples to every other class.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) <b>False</b>: stability is about the work needed to change, not change frequency. (b) <b>False</b>: Ca is fan-in, Ce is <dfn data-g="g-fan-out">fan-out</dfn>. (c) <b>False</b>: I = 1 is completely unstable. (d) <b>True</b>: actual = maximum n(n−1).</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "Ca = 6, Ce = 2. Instability?", "o": ["0.25", "0.75", "0.33"], "a": 0, "w": "I = Ce / (Ca + Ce) = 2/8."}, {"q": "Ca is…", "o": ["fan-out", "fan-in", "the number of abstract classes"], "a": 1, "w": "Afferent = arriving: classes outside that depend on classes inside."}, {"q": "A package with 4 classes and 6 directed couplings has cohesion…", "o": ["0.5", "1.0", "0.25"], "a": 0, "w": "6 / (4 × 3) = 0.5."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>
+<ul><li>R. C. Martin, <i>Agile Software Development: Principles, Patterns, and Practices</i>, 2002.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="cohesion.html"><span class="mono">← Previous</span><b>Cohesion metrics</b></a><a class="nx" href="class-stability.html"><span class="mono">Next →</span><b>Class stability</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#package-cohesion">Package cohesion</a><a href="#afferent-and-efferent-coupling">Afferent and efferent coupling</a><a href="#instability">Instability</a><a href="#try-it">Try it</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

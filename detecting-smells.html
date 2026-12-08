@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detecting smells with metrics · Software Metrics: a study guide</title>
+<meta name="description" content="Detection strategies turn smells into metric rules joined by AND and OR. Words like FEW, MANY and HIGH are named thresholds .">
+<meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('mg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8"/></marker>
+<marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="9" orient="auto"><path d="M1 5 L7 1 L13 5 L7 9 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Metrics<em>.</em>guide</b><span class="mono">software metrics, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc">
+  <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html" aria-current="page">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">AND</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Using metrics</span></div><h1>Detecting smells with metrics</h1><p class="lede"><dfn data-g="g-detection-strategy">Detection strategies</dfn> turn smells into <b>metric rules</b> joined by AND and OR. Words like FEW, MANY and HIGH are named <b>thresholds</b>.</p><div class="meta"><span class="mono">≈ 11 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Lanza &amp; Marinescu, 2006 · Bigonha et al., 2019</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Tools can scan thousands of classes for smells that people would miss.</span></li><li><span>Each rule combines size, complexity, coupling and cohesion, so one metric alone is never the verdict.</span></li><li><span>Thresholds help pick classes to review, but they can give false positives.</span></li></ul>
+</section><section class="blk reveal" id="smells-and-design-flaws"><div class="sh"><span class="mono">02</span><h2>Smells and design flaws</h2></div>
+<p>Fowler et al. (1999) identified <b>22 code bad smells</b>: “indications that there is trouble that can be solved by a refactoring”. They are widely used to find refactoring opportunities (Mens &amp; Tourwé, 2004), and many detection tools are <b>metric-based</b>.</p>
+
+  <div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>Class-level flaws</th></tr></thead><tbody><tr><td>God / Large Class</td></tr><tr><td>Data Class</td></tr><tr><td>Brain Class</td></tr><tr><td>Refused Parent Bequest</td></tr><tr><td>Tradition Breaker</td></tr></tbody></table></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Method-level flaws</th></tr></thead><tbody><tr><td>Feature Envy</td></tr><tr><td>Shotgun Surgery</td></tr><tr><td>Brain Method</td></tr><tr><td>Intensive Coupling</td></tr><tr><td>Significant Duplication</td></tr></tbody></table></div>
+  </div>
+</section><section class="blk reveal" id="class-level-strategies"><div class="sh"><span class="mono">03</span><h2>Class-level strategies</h2></div>
+<div class="det"><div class="dn">God Class</div>
+    <p class="gloss">Centralizes the intelligence of the system: does too much itself, delegates only minor details to trivial classes, and uses other classes' data. Breaks “one class, one responsibility”.</p>
+    <div class="logic"><span class="cond">ATFD &gt; FEW</span><span class="op">AND</span><span class="cond">WMC ≥ VERY HIGH</span><span class="op">AND</span><span class="cond">TCC &lt; ONE THIRD</span></div>
+    <p class="gloss">Uses more than a few attributes of other classes · very high functional complexity · low cohesion.</p></div>
+
+  <div class="det"><div class="dn">Large Class (related strategy)</div>
+    <div class="logic"><span class="cond">LCOM ≥ Bad</span><span class="op">AND</span><span class="cond">WMC ≥ Bad</span><span class="op">AND</span><span class="cond">NOF ≥ Bad</span><span class="op">AND</span><span class="cond">NOM ≥ Bad</span></div>
+    <p class="gloss">Size, complexity and lack of cohesion together. <dfn data-g="g-nof">NOF</dfn> = number of fields, NOM = number of methods.</p></div>
+
+  <div class="det"><div class="dn">Data Class</div>
+    <p class="gloss">Data holder without complex functionality, yet other classes rely on it strongly. Data and behaviour are not kept together, and others can see and change its data → fragile design.</p>
+    <div class="logic"><span class="cond">WOC &lt; ONE THIRD</span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">NOPA + NOAM &gt; FEW</span><span class="op">AND</span><span class="cond">WMC &lt; HIGH</span></span><span class="op or">OR</span><span class="grp"><span class="cond">NOPA + NOAM &gt; MANY</span><span class="op">AND</span><span class="cond">WMC &lt; VERY HIGH</span></span></span></div>
+    <p class="gloss">Interface reveals data rather than services · reveals many attributes and is not complex. Related strategy: <b>NSC ≤ Good AND <dfn data-g="g-dit">DIT</dfn> ≤ Good AND NOF &gt; Regular</b> (few subclasses, shallow, many fields).</p></div>
+
+  <div class="det"><div class="dn">Brain Class</div>
+    <p class="gloss">A complex class that accumulates too much intelligence, usually in several Brain Methods.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">Brain Methods &gt; 1</span><span class="op">AND</span><span class="cond">LOC ≥ VERY HIGH</span></span><span class="op or">OR</span><span class="grp"><span class="cond">Brain Methods = 1</span><span class="op">AND</span><span class="cond">LOC ≥ 2 × VERY HIGH</span><span class="op">AND</span><span class="cond">WMC ≥ 2 × VERY HIGH</span></span></span><span class="op">AND</span><span class="cond">WMC ≥ VERY HIGH</span><span class="op">AND</span><span class="cond">TCC &lt; HALF</span></div>
+    <p class="gloss">(more than one Brain Method and very large, OR only one but extremely large and complex) AND very complex and non-cohesive.</p></div>
+
+  <div class="det"><div class="dn">Refused Parent Bequest</div>
+    <p class="gloss">The child does not use its parent's bequest. Using it means: calling a protected method of the parent, accessing a protected attribute, or overriding/specializing a parent method.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">NProtM &gt; FEW</span><span class="op">AND</span><span class="cond">BUR &lt; A THIRD</span></span><span class="op or">OR</span><span class="cond">BOvR &lt; A THIRD</span></span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">AMW &gt; AVERAGE</span><span class="op or">OR</span><span class="cond">WMC &gt; AVERAGE</span></span><span class="op">AND</span><span class="cond">NOM &gt; AVERAGE</span></span></div>
+    <p class="gloss">Child ignores the bequest (parent offers protected members but the child uses little, or rarely overrides) AND the child is not too small and simple.</p></div>
+
+  <div class="det"><div class="dn">Tradition Breaker</div>
+    <p class="gloss">A child should not add a large set of services unrelated to its base class. More intelligence is fine; adding only brand-new services that hardly use the inherited ones is not.</p>
+    <div class="logic"><span class="grp"><span class="cond">NAS ≥ AVERAGE NOM</span><span class="op">AND</span><span class="cond">PNAS ≥ TWO THIRDS</span></span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">AMW &gt; AVERAGE</span><span class="op or">OR</span><span class="cond">WMC ≥ VERY HIGH</span></span><span class="op">AND</span><span class="cond">NOM ≥ HIGH</span></span><span class="op">AND</span><span class="grp"><span class="cond">parent AMW &gt; AVERAGE</span><span class="op">AND</span><span class="cond">parent NOM &gt; HIGH / 2</span><span class="op">AND</span><span class="cond">parent WMC ≥ VERY HIGH / 2</span></span></div>
+    <p class="gloss">Excessive increase of the child's interface AND the child has substantial size and complexity AND the parent is neither small nor dumb.</p></div>
+</section><section class="blk reveal" id="method-level-strategies"><div class="sh"><span class="mono">04</span><h2>Method-level strategies</h2></div>
+<div class="det"><div class="dn">Feature Envy</div>
+    <p class="gloss">A method more interested in other classes' data than its own (directly or through accessors). It is probably misplaced: keep data and the operations on it together to limit ripple effects.</p>
+    <div class="logic"><span class="cond">ATFD &gt; FEW</span><span class="op">AND</span><span class="cond">LAA &lt; ONE THIRD</span><span class="op">AND</span><span class="cond">FDP ≤ FEW</span></div>
+    <p class="gloss">Uses more than a few foreign attributes · far more foreign than own attributes · those attributes come from very few classes.</p></div>
+
+  <div class="det"><div class="dn">Shotgun Surgery</div>
+    <p class="gloss">Strong <b>afferent (incoming)</b> coupling: one method is called by many methods in many classes, so changing it ripples everywhere.</p>
+    <div class="logic"><span class="cond">CM &gt; Short Memory Cap</span><span class="op">AND</span><span class="cond">CC &gt; MANY</span></div>
+    <p class="gloss">Called by too many methods · incoming calls from many classes. (Here CC = Changing Classes, not <dfn data-g="g-cyclomatic-complexity">cyclomatic complexity</dfn>.)</p></div>
+
+  <div class="det"><div class="dn">Brain Method</div>
+    <p class="gloss">Centralizes the functionality of a class, as a God Class does for a whole subsystem or system.</p>
+    <div class="logic"><span class="cond">LOC &gt; HIGH(class) / 2</span><span class="op">AND</span><span class="cond">CYCLO ≥ HIGH</span><span class="op">AND</span><span class="cond">MAXNESTING ≥ SEVERAL</span><span class="op">AND</span><span class="cond">NOAV &gt; MANY</span></div>
+    <p class="gloss">Excessively large · many branches · deep nesting · many variables. Related Long Method strategy: <b>MLOC ≥ Bad AND VG ≥ Bad AND NBD ≥ Bad</b> (method <dfn data-g="g-loc">LOC</dfn>, McCabe, nested block depth).</p></div>
+
+  <div class="det"><div class="dn">Intensive Coupling</div>
+    <p class="gloss">An operation intensively coupled with methods from a handful of classes.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">CINT &gt; Short Memory Cap</span><span class="op">AND</span><span class="cond">CDISP &lt; HALF</span></span><span class="op or">OR</span><span class="grp"><span class="cond">CINT &gt; FEW</span><span class="op">AND</span><span class="cond">CDISP &lt; A QUARTER</span></span></span><span class="op">AND</span><span class="cond">MAXNESTING &gt; SHALLOW</span></div>
+    <p class="gloss">Calls too many methods from few unrelated classes AND has more than shallow nesting.</p></div>
+
+  <div class="det"><div class="dn">Significant Duplication</div>
+    <p class="gloss">Duplication harms the uniqueness of entities: if only class X should implement a feature, bugs are easy to find; duplicates break that assumption.</p>
+    <div class="logic"><span class="cond">SEC &gt; AVERAGE(LOC / operation)</span><span class="op or">OR</span><span class="grp"><span class="cond">SDC ≥ 2 × (FEW + 1) + 1</span><span class="op">AND</span><span class="cond">SEC &gt; FEW</span><span class="op">AND</span><span class="cond">LB ≤ FEW</span></span></div>
+    <p class="gloss">A significant standalone exact clone, OR a duplication chain: at least two relevant exact clones, each longer than a few lines, separated by only a few lines. <dfn data-g="g-sec">SEC</dfn> = size of exact clone, SDC = size of duplication chain, LB = line bias (distance between clones).</p></div>
+</section><section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">05</span><h2>Try it</h2></div>
+<div class="lab" data-widget="smells"></div><p class="mono">Type metric values and thresholds. Each condition lights up when it is true.</p>
+</section><section class="blk reveal" id="evaluating-a-strategy"><div class="sh"><span class="mono">06</span><h2>Evaluating a strategy</h2></div>
+<div class="f-card">
+    <div class="name">Evaluating a detection strategy</div>
+    <div class="formula"><math display="block"><mtext>Recall</mtext><mo>=</mo><mfrac><mtext>reference instances detected</mtext><mtext>all reference instances</mtext></mfrac><mspace width="1.4em"/><mtext>Precision</mtext><mo>=</mo><mfrac><mtext>reported instances confirmed</mtext><mtext>all reported instances</mtext></mfrac></math></div>
+    <p>Example (Large Class in Apache Maven): recall = 70%, precision = 37%. Thresholds help pick classes for review but can give <b>false positives</b>.</p>
+  </div>
+</section><section class="blk reveal" id="metric-definitions"><div class="sh"><span class="mono">07</span><h2>Metric definitions</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>Definition</th></tr></thead><tbody>
+    <tr><td><b><dfn data-g="g-amw">AMW</dfn></b> average method weight</td><td>average static complexity (<dfn data-g="g-cyclo">CYCLO</dfn>) of all methods in a class</td></tr>
+    <tr><td><b><dfn data-g="g-atfd">ATFD</dfn></b> access to foreign data</td><td>attributes of unrelated classes accessed directly or through accessors</td></tr>
+    <tr><td><b><dfn data-g="g-bovr">BOvR</dfn></b> base class overriding ratio</td><td>methods that override base-class methods ÷ total methods of the class</td></tr>
+    <tr><td><b><dfn data-g="g-bur">BUR</dfn></b> base class usage ratio</td><td>inheritance-specific members used ÷ inheritance-specific members of the base class</td></tr>
+    <tr><td><b>CC</b> changing classes</td><td>classes in which the methods calling the measured method are defined</td></tr>
+    <tr><td><b><dfn data-g="g-cdisp">CDISP</dfn></b> coupling dispersion</td><td>classes defining the operations called ÷ <dfn data-g="g-cint">CINT</dfn></td></tr>
+    <tr><td><b>CINT</b> coupling intensity</td><td>distinct operations called by the measured operation</td></tr>
+    <tr><td><b><dfn data-g="g-cm">CM</dfn></b> changing methods</td><td>distinct methods that call the measured method</td></tr>
+    <tr><td><b>CYCLO</b></td><td>McCabe's cyclomatic number: <dfn data-g="g-linearly-independent-path">linearly independent paths</dfn> through an operation</td></tr>
+    <tr><td><b><dfn data-g="g-fdp">FDP</dfn></b> foreign data providers</td><td>classes in which the attributes counted by ATFD are defined</td></tr>
+    <tr><td><b><dfn data-g="g-hit">HIT</dfn></b> height of inheritance tree</td><td>maximum path length from a class to its deepest subclass</td></tr>
+    <tr><td><b><dfn data-g="g-laa">LAA</dfn></b> locality of attribute accesses</td><td>attributes of the method's own class ÷ all variables accessed (incl. through accessors)</td></tr>
+    <tr><td><b>LOC</b></td><td>lines of an operation, <b>including</b> blank lines and comments</td></tr>
+    <tr><td><b><dfn data-g="g-maxnesting">MAXNESTING</dfn></b></td><td>maximum nesting level of control structures in an operation</td></tr>
+    <tr><td><b><dfn data-g="g-nas">NAS</dfn></b> number of added services</td><td>public methods not overridden or specialized from ancestors</td></tr>
+    <tr><td><b><dfn data-g="g-noam">NOAM</dfn></b></td><td>number of accessor (getter and setter) methods</td></tr>
+    <tr><td><b><dfn data-g="g-noav">NOAV</dfn></b></td><td>variables accessed directly: parameters, locals, instance and global variables</td></tr>
+    <tr><td><b><dfn data-g="g-nom">NOM</dfn></b> · <b><dfn data-g="g-nopa">NOPA</dfn></b></td><td>number of methods · number of public attributes</td></tr>
+    <tr><td><b><dfn data-g="g-nprotm">NProtM</dfn></b></td><td>protected methods and attributes of a class</td></tr>
+    <tr><td><b><dfn data-g="g-pnas">PNAS</dfn></b></td><td>NAS ÷ total public methods</td></tr>
+    <tr><td><b><dfn data-g="g-tcc">TCC</dfn></b></td><td>relative number of method pairs accessing at least one common attribute</td></tr>
+    <tr><td><b><dfn data-g="g-wmc">WMC</dfn></b> weighted method count</td><td>sum of CYCLO of all methods</td></tr>
+    <tr><td><b><dfn data-g="g-woc">WOC</dfn></b> weight of a class</td><td>“functional” public methods ÷ total public members</td></tr>
+  </tbody></table></div>
+</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q53</span><span class="tag">God Class</span>
+    <p>Assume FEW = 3, VERY HIGH (WMC) = 47, ONE THIRD = 0.33. Class P: ATFD = 8, WMC = 52, TCC = 0.25. Class Q: ATFD = 8, WMC = 52, TCC = 0.50. Which is a God Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>P: 8 &gt; 3, 52 ≥ 47, 0.25 &lt; 0.33 → all true → <b>God Class</b>. Q: TCC 0.50 is not &lt; 0.33 → not a God Class (it is cohesive). All three conditions are joined by AND.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q54</span><span class="tag">Feature Envy</span>
+    <p>A method reads 2 attributes of its own class and 9 attributes from 2 other classes. FEW = 3, ONE THIRD = 0.33. Compute ATFD, LAA, FDP. Is it Feature Envy? Which refactoring fixes it?</p>
+    <details><summary>Answer</summary><div class="ans"><p>ATFD = 9 &gt; 3 ✓ · LAA = 2 / (2 + 9) = 0.18 &lt; 0.33 ✓ · FDP = 2 ≤ 3 ✓ → <b>Feature Envy</b>. Fix: Move Method to the class whose data it uses most.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q55</span><span class="tag">Data Class</span>
+    <p>WOC = 0.2, NOPA = 4, NOAM = 6, WMC = 10. Assume FEW = 3, HIGH (WMC) = 31. Is it a Data Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>WOC 0.2 &lt; 0.33 ✓ AND (NOPA + NOAM = 10 &gt; 3 ✓ AND WMC 10 &lt; 31 ✓) → <b>Data Class</b>. One branch of the OR is enough.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q56</span><span class="tag">recall · precision</span>
+    <p>A system has 20 real Large Classes. A tool reports 30 classes, and 12 of them are real Large Classes. Compute recall and precision.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Recall = 12 / 20 = 60% · Precision = 12 / 30 = 40%. 18 reports are false positives.</p></div></details>
+  </div>
+<div class="q"><span class="qn">Q57</span><span class="tag">quick fire</span>
+    <p>(a) Shotgun Surgery is about which coupling direction, and which two metrics? (b) What does CC mean in Shotgun Surgery? (c) Name the three ways a child “uses the parent's bequest”. (d) Which smell uses NAS and PNAS? (e) Brain Method uses which four metrics?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Afferent (incoming): CM and CC · (b) Changing Classes · (c) calls a protected parent method, accesses a protected parent attribute, overrides or specializes a parent method · (d) Tradition Breaker · (e) LOC, CYCLO, MAXNESTING, NOAV.</p></div></details>
+  </div>
+</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q": "A God Class needs ATFD &gt; FEW, WMC ≥ VERY HIGH and…", "o": ["TCC &lt; ONE THIRD", "LAA &lt; ONE THIRD", "NOPA &gt; MANY"], "a": 0, "w": "Low cohesion (TCC) completes the rule."}, {"q": "Shotgun surgery is about which coupling direction?", "o": ["Efferent (outgoing)", "Afferent (incoming)", "Neither"], "a": 1, "w": "It measures how many methods and classes call the method (CM, CC)."}, {"q": "A tool reports 10 classes; 4 are real. There are 8 real ones. Precision?", "o": ["40%", "50%", "80%"], "a": 0, "w": "Precision = 4 / 10. Recall would be 4 / 8 = 50%."}]'></div>
+</section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>M. Lanza and R. Marinescu, <i>Object-Oriented Metrics in Practice</i>, Springer, 2006.</li><li>M. Bigonha et al., “The usefulness of software metric thresholds for detection of bad smells and fault prediction”, IST, 2019.</li><li>T. Mens and T. Tourwé, IEEE TSE, 2004.</li></ul>
+</section><nav class="pager" aria-label="Previous and next topic"><a href="refactorings.html"><span class="mono">← Previous</span><b>Refactoring catalogue</b></a><a class="nx" href="validating-metrics.html"><span class="mono">Next →</span><b>Validating a metric</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#smells-and-design-flaws">Smells and design flaws</a><a href="#class-level-strategies">Class-level strategies</a><a href="#method-level-strategies">Method-level strategies</a><a href="#try-it">Try it</a><a href="#evaluating-a-strategy">Evaluating a strategy</a><a href="#metric-definitions">Metric definitions</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+</div>
+<script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>
