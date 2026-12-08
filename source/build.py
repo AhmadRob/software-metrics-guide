@@ -129,6 +129,10 @@ def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
 <meta name="description" content="{html.escape(desc)}">
 <meta name="claude:search" content="A free study guide to software metrics with one page per topic: formulas, worked examples, interactive calculators, common mistakes, practice questions and a glossary. Minimal off-white and crimson design with ruler-tick details, like a modern textbook or field guide.">
 {FONTS}
+<link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{base}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f6f3">
 <link rel="stylesheet" href="{base}assets/site.css?v={VERSION}">
 {THEME_BOOT}
 </head>

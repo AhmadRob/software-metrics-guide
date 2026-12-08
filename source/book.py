@@ -12,7 +12,11 @@ CSS = (SRC / "assets" / "site.css").read_text(encoding="utf-8")
 BOOK_CSS = """
 :root{--f:'Inter',sans-serif;--m:'DejaVu Sans Mono',monospace;--fm:'Latin Modern Math','DejaVu Math TeX Gyre',serif;--bg:#fff;--card:#fbfaf8;--paper:#f3f1ec}
 @page{size:A4;margin:18mm 17mm 20mm}
-html,body{background:#fff}
+html,body{background:#fff;overflow:visible!important}
+.flow{margin-left:13px}
+.part-open .num{left:0!important}
+.stair{overflow:visible}.stair>div{min-width:0!important;flex:1 1 0!important}
+.formula{overflow:visible}
 body{font:9.6pt/1.5 var(--f);color:#111214}
 .ruler,.top,.side,.toc{display:none}
 h1,h2,h3,.f-card .name,.det .dn{font-family:'Inter Display','Inter',sans-serif;font-stretch:normal}
@@ -179,12 +183,13 @@ def body_html(pages):
         S.append(f'<div class="ent"><dt>{html.escape(g["term"])}{full}</dt><dd>{html.escape(g["def"])}</dd></div>')
     S.append("</dl></div>")
     defs = re.search(r'<svg width="0" height="0".*?</svg>', (OUT / "index.html").read_text(encoding="utf-8"), re.S).group(0)
-    return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{CSS}{BOOK_CSS}</style></head><body>{defs}<main><div class="col" style="max-width:none">{"".join(S)}</div></main></body></html>'
+    fit = "<script>document.fonts.ready.then(()=>{document.querySelectorAll('.formula').forEach(f=>{const m=f.querySelector('math');if(!m)return;let fs=parseFloat(getComputedStyle(m).fontSize),n=0;const W=()=>Math.max(m.scrollWidth,...[...m.children].map(c=>c.getBoundingClientRect().width));while(W()>f.clientWidth-16&&n<30){fs*=.94;m.style.fontSize=fs+'px';n++}})})</script>"
+    return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{CSS}{BOOK_CSS}</style></head><body>{defs}<main><div class="col" style="max-width:none">{"".join(S)}</div></main>{fit}</body></html>'
 
 PDFJS = r"""
 const {chromium}=require('playwright');
-(async()=>{const [,,src,out,foot]=process.argv;const b=await chromium.launch();const p=await b.newPage();
-await p.goto('file://'+src,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+(async()=>{const [,,src,out,foot]=process.argv;const b=await chromium.launch();const p=await b.newPage({viewport:{width:665,height:1000}});
+await p.emulateMedia({media:'print'});await p.goto('file://'+src,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(600);
 await p.pdf({path:out,format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:foot==='1',
  headerTemplate:'<div></div>',
  footerTemplate:'<div style="width:100%;font:7px DejaVu Sans Mono,monospace;color:#6c6c73;padding:0 17mm;display:flex;justify-content:space-between"><span>AN INTRODUCTION TO SOFTWARE METRICS</span><span><span class="pageNumber"></span></span></div>'});
