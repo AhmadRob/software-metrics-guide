@@ -132,6 +132,14 @@ def shell(lang, *, base, title, desc, active, main, toc="", wide=False):
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{base}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Metrics.guide">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="https://ahmadrob.github.io/software-metrics-guide/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metrics.guide: Software metrics, simply. A free study guide for KFUPM SWE 539.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f6f3">
 <link rel="stylesheet" href="{base}assets/site.css?v={VERSION}">
 {THEME_BOOT}
