@@ -80,7 +80,7 @@
       <tr><td>A higher than B if sitting on C’s shoulders</td><td>0.7 M(A) + 0.8 M(C) &gt; M(B)</td></tr>
     </tbody></table></div>
     <p><b>Facts:</b> Frankie is taller than Wonderman · Frankie and Wonderman are tall, Peter is not · Frankie and Wonderman are both much taller than Peter, but Frankie is not much taller than Wonderman · Peter sitting on Wonderman’s shoulders is higher than Frankie.</p>
-    <p><b>Valid mapping:</b> Wonderman 72, Frankie 84, Peter 42. Checks: 84 &gt; 72 · 72 &gt; 70 · 84 &gt; 42+15 = 57 · 72 &gt; 57 · 0.7(42) + 0.8(72) = 87 &gt; 84 ✓.</p>
+    <p><b>Valid mapping:</b> Wonderman 72, Frankie 84, Peter 42. Checks: 84 &gt; 72 · 72 &gt; 70 · 84 &gt; 42+15 = 57 · 72 &gt; 57 · 0.7(42) + 0.8(72) = 87 &gt; 84 <svg class="mk ok" viewBox="0 0 16 16" role="img" aria-label="yes"><path d="M3.5 8.5l3 3 6-7"/></svg>.</p>
     <p><b>Invalid mapping:</b> Peter = 60. Then Peter + 15 = 75 and Wonderman 72 &gt; 75 is false, but Wonderman <b>is</b> much taller than Peter → “much taller than” breaks.</p>
   </div>
 </section><section class="blk reveal" id="key-stages-of-formal-measurement"><div class="sh"><span class="mono">03</span><h2>Key stages of formal measurement</h2></div>
@@ -125,7 +125,7 @@
 </section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">05</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">representation condition</span>
     <p>Empirical facts: A is much taller than C; B is not much taller than C; A is not much taller than B. Rule: much taller ⇔ M(x) &gt; M(y) + 15. Check mapping 1: A 80, B 70, C 60. Mapping 2: A 80, B 70, C 50.</p>
-    <details><summary>Answer</summary><div class="ans"><p>Mapping 1: 80 &gt; 75 ✓ · 70 &gt; 75 false ✓ · 80 &gt; 85 false ✓ → <b>valid</b>.<br>Mapping 2: B vs C: 70 &gt; 65 is true, but B is <b>not</b> much taller than C → <b>violates</b> the condition.</p></div></details>
+    <details><summary>Answer</summary><div class="ans"><p>Mapping 1: 80 &gt; 75 <svg class="mk ok" viewBox="0 0 16 16" role="img" aria-label="yes"><path d="M3.5 8.5l3 3 6-7"/></svg> · 70 &gt; 75 false <svg class="mk ok" viewBox="0 0 16 16" role="img" aria-label="yes"><path d="M3.5 8.5l3 3 6-7"/></svg> · 80 &gt; 85 false <svg class="mk ok" viewBox="0 0 16 16" role="img" aria-label="yes"><path d="M3.5 8.5l3 3 6-7"/></svg> → <b>valid</b>.<br>Mapping 2: B vs C: 70 &gt; 65 is true, but B is <b>not</b> much taller than C → <b>violates</b> the condition.</p></div></details>
   </div>
 <div class="q"><span class="qn">Q3</span><span class="tag">McCabe · direct/indirect</span>
 <pre><span class="k">if</span> (a) { ... }
