@@ -72,7 +72,8 @@
 <div class="f-card">
     <div class="name">Class Stability Metric <span class="dir up">↑ stable</span></div>
     <div class="formula"><math display="block"><msub><mtext>Stab</mtext><mtext>property</mtext></msub><mo>=</mo><mfrac><mtext>number unchanged</mtext><mtext>maximum possible change</mtext></mfrac></math></div>
-    <div class="formula"><math display="block"><msub><mtext>Stability</mtext><mtext>CLASS</mtext></msub><mo>=</mo><mfrac><mrow><msub><mtext>Stab</mtext><mtext>ClassAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Interface</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Inhr</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Var</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>VarAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Mthd</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>MthdAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Body</mtext></msub></mrow><msub><mtext>properties</mtext><mtext>CLASS</mtext></msub></mfrac></math></div>
+    <div class="formula"><math display="block"><msub><mtext>Stability</mtext><mtext>CLASS</mtext></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mtext>8 properties</mtext></munder><msub><mtext>Stab</mtext><mi>p</mi></msub></mrow><msub><mtext>properties</mtext><mtext>CLASS</mtext></msub></mfrac></math></div>
+    <p>The sum runs over the 8 properties: Stab<sub>ClassAL</sub>, Stab<sub>Interface</sub>, Stab<sub>Inhr</sub>, Stab<sub>Var</sub>, Stab<sub>VarAL</sub>, Stab<sub>Mthd</sub>, Stab<sub>MthdAL</sub> and Stab<sub>Body</sub>.</p>
     <p>A property counts as <b>unchanged</b> only if it was <b>not modified and not deleted</b>. Additions in version i+1 do not change the score, because the maximum comes from version i. With all 8 properties present, divide by <b>8</b>. Range 0 (all changed) to 1 (nothing changed).</p>
   </div>
 

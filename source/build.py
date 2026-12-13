@@ -3,6 +3,7 @@
 Reads content/<lang>/*.html and data/<lang>/*.json, writes a ready-to-host site."""
 import json, re, sys, shutil, html, pathlib
 from config import SITE, LANGS, STRINGS, PARTS, PAGES
+import typeset
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SRC.parent
@@ -319,3 +320,8 @@ if __name__ == "__main__":
     for lang in LANGS:
         print(lang, build_lang(lang))
     (OUT / ".nojekyll").write_text("")
+    # clean typesetting: Unicode super/subscripts -> <sup>/<sub>, tidy MathML
+    for f in list(OUT.glob("*.html")) + list(OUT.glob("*/*.html")):
+        if f.parent.name in ("source", "assets"): continue
+        doc = f.read_text(encoding="utf-8")
+        f.write_text(typeset.page(typeset.mathml(doc)), encoding="utf-8")

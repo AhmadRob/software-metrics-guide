@@ -6,7 +6,7 @@
 :root{--bg:#f7f6f3;--paper:#eeece7;--card:#fbfaf8;--ink:#111214;--soft:#3b3b41;--mid:#6c6c73;--hair:rgba(17,18,20,.12);--hair2:rgba(17,18,20,.2);
   --red:#c0102b;--red-soft:rgba(192,16,43,.075);--ok:#16794a;--ok-soft:rgba(22,121,74,.1);--amber:#b7791f;--amber-soft:rgba(183,121,31,.12);
   --blue:#2c5a9e;--blue-soft:rgba(44,90,158,.1);
-  --f:'Archivo','Helvetica Neue',Arial,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;--fm:'Noto Sans Math','Cambria Math','STIX Two Math',serif;
+  --f:'Archivo','Noto Sans Math','Helvetica Neue',Arial,sans-serif;--m:'IBM Plex Mono','Noto Sans Math',ui-monospace,Menlo,monospace;--fm:'Noto Sans Math','Cambria Math','STIX Two Math',serif;
   /* legacy diagram tokens used by inline SVGs */
   --sheet:var(--card);--green:var(--ok);--green-soft:var(--ok-soft);--coral:var(--red);--coral-soft:var(--red-soft);
   --d-blue:var(--blue);--d-green:var(--ok);--d-amber:var(--amber);--d-rose:var(--red);--d-edge:#a3a3aa;--d-edge-strong:#55555c;--d-node:var(--card);--d-node-stroke:var(--ink);--d-text:var(--ink);--d-on:#fff;--d-muted:var(--mid);
@@ -23,7 +23,7 @@ a:hover{text-decoration-color:var(--red)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
 code{font:.88em var(--m);background:var(--paper);padding:.08em .35em;border-radius:5px;overflow-wrap:anywhere}
-sub,sup{line-height:0}
+sub,sup{font-size:.72em;line-height:0}sup{vertical-align:.5em}sub{vertical-align:-.22em}.ol{text-decoration:overline;text-decoration-thickness:.06em}
 math{font-family:var(--fm);font-size:1.12em}
 .mono{font-family:var(--m);font-size:.74rem;letter-spacing:.05em;color:var(--mid)}
 .skip{position:absolute;inset-inline-start:-999px;top:8px;z-index:100;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px}
@@ -149,6 +149,9 @@ li::marker{color:var(--red)}
 .formula{margin:10px 0 14px;padding:14px 12px 18px;overflow-x:auto;overflow-y:hidden;text-align:center;position:relative;
   background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 12px) bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 60px) bottom/100% 8px no-repeat}
 .formula math{font-size:1.28em}
+.fm-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7em 2.4em}.fm-row>math{display:inline math;math-style:normal;margin:0}
+.two .formula math{font-size:1.12em}
+@media (max-width:640px){.formula{padding-inline:4px}.formula math,.two .formula math{font-size:.9em}.fm-row{gap:.8em 1.6em}}
 .formula.text{font:600 1.08rem/1.6 var(--f);text-align:center}
 .prio{font:500 .66rem var(--m);letter-spacing:.06em;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:2px 9px;vertical-align:middle;white-space:nowrap}
 

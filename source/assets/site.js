@@ -3,6 +3,12 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Unicode super/subscripts to <sup>/<sub>, same rules as the build's typeset.py */
+const TS_SUP="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻ",TS_SUPV="0123456789+−=()niabcdefghjklmoprstuvwxyz",TS_SUB="₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ",TS_SUBV="0123456789+−=()aeoxhklmnpstijruv";
+const ts=h=>String(h).replace(/[ḠĒ]/g,c=>`<span class="ol">${c==="Ḡ"?"G":"E"}</span>`).replace(/(\S)\u0304/g,'<span class="ol">$1</span>')
+  .replace(new RegExp(`[${TS_SUP}]+`,"g"),m=>"<sup>"+[...m].map(c=>TS_SUPV[TS_SUP.indexOf(c)]).join("")+"</sup>")
+  .replace(new RegExp(`[${TS_SUB}]+`,"g"),m=>"<sub>"+[...m].map(c=>TS_SUBV[TS_SUB.indexOf(c)]).join("")+"</sub>");
+
 const MG=window.MG||{}, T=MG.t||{}, root=document.documentElement;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -402,4 +408,11 @@ W["testme"]=el=>{
 };
 
 $$("[data-widget]").forEach(el=>{const f=W[el.dataset.widget];if(f){try{f(el)}catch(e){console.error(e);el.innerHTML='<div class="lab-pad">This tool could not load.</div>'}}});
+/* apply ts() to text that labs and widgets write after load */
+{const RX=new RegExp(`[${TS_SUP}${TS_SUB}ḠĒ\u0304]`),SKIPT=/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|INPUT|TITLE)$/;
+ const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!RX.test(n.nodeValue))return 2;for(let p=n.parentNode;p&&p!==document;p=p.parentNode){if(p.namespaceURI&&p.namespaceURI!=="http://www.w3.org/1999/xhtml")return 2;if(SKIPT.test(p.nodeName))return 2}return 1}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{const t=document.createElement("template");t.innerHTML=ts(esc(n.nodeValue));n.replaceWith(t.content)})};
+ const run=()=>{fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")fix(m.target.parentNode||document.body);else m.addedNodes.forEach(n=>{if(n.nodeType===3)fix(n.parentNode);else if(n.nodeType===1)fix(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run()}
 }

@@ -82,9 +82,9 @@
 </section><section class="blk reveal" id="lcom-family-lack-of-cohesion"><div class="sh"><span class="mono">03</span><h2>LCOM family: lack of cohesion</h2></div>
 <div class="f-card">
     <div class="name">LCOM (C&amp;K), also called LCOM2 <span class="dir down">↓ good</span></div>
-    <div class="formula"><math display="block"><mi>P</mi><mo>=</mo><mo>{</mo><mo>(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo>)</mo><mo>|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>=</mo><mi>∅</mi><mo>}</mo><mspace width="1.5em"/><mi>Q</mi><mo>=</mo><mo>{</mo><mo>(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo>)</mo><mo>|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>≠</mo><mi>∅</mi><mo>}</mo></math></div>
-    <div class="formula"><math display="block"><mtext>LCOM</mtext><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left" columnspacing="1.4em" rowspacing="0.5em"><mtr><mtd><mrow><mo>|</mo><mi>P</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>Q</mi><mo>|</mo></mrow></mtd><mtd><mtext>if |P| &gt; |Q|</mtext></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div><p>Same as <b>max(|P| − |Q|, 0)</b>.</p>
-    <p>Iⱼ = set of instance variables used by method Mⱼ. If all sets are empty, P = ∅.</p>
+    <div class="formula"><span class="fm-row"><math display="block"><mi>P</mi><mo>=</mo><mrow><mo stretchy="false">{</mo><mrow><mo stretchy="false">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false" lspace="0.35em" rspace="0.35em">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>=</mo><mi>∅</mi><mo stretchy="false">}</mo></mrow></math><math display="block"><mi>Q</mi><mo>=</mo><mrow><mo stretchy="false">{</mo><mrow><mo stretchy="false">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false" lspace="0.35em" rspace="0.35em">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>≠</mo><mi>∅</mi><mo stretchy="false">}</mo></mrow></math></span></div>
+    <div class="formula"><math display="block"><mtext>LCOM</mtext><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left" columnspacing="1.4em" rowspacing="0.5em"><mtr><mtd><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>P</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>Q</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow></mtd><mtd><mtext>if |P| &gt; |Q|</mtext></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div><p>Same as <b>max(|P| − |Q|, 0)</b>.</p>
+    <p>I<sub>j</sub> = set of instance variables used by method M<sub>j</sub>. If all sets are empty, P = ∅.</p>
     <p><b>Example above:</b> Q = {(m1,m2)} = 1, P = the other 5 pairs → <dfn data-g="g-lcom">LCOM2</dfn> = 5 − 1 = <b>4</b>.</p>
     <p><b>Example 2:</b> I1 = {a,b,c,d,e}, I2 = {a,b,e}, I3 = {x,y,z} → P = {(M1,M3),(M2,M3)} = 2, Q = {(M1,M2)} = 1 → LCOM2 = max(2−1, 0) = <b>1</b>.</p>
     <p class="view"><b>Viewpoints:</b> cohesion is good (promotes encapsulation) · lack of cohesion → split the class into two or more · low cohesion raises complexity and the chance of errors.</p>
@@ -112,23 +112,23 @@
 <div class="two">
     <div class="f-card">
       <div class="name">LCOM5 · Henderson-Sellers 1996 <span class="dir down">↓</span></div>
-      <div class="formula"><math display="block"><mtext>LCOM5</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><mi>p</mi><mo>(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>)</mo></mrow><mi>a</mi></mfrac></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></div>
+      <div class="formula"><math display="block"><mtext>LCOM5</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><mi>p</mi><mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mi>a</mi></mfrac></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></div>
       <p>p(a1) = 2, p(a2) = p(a3) = p(a4) = 1 → Σ = 5.</p>
       <p><dfn data-g="g-lcom5">LCOM5</dfn> = (4 − 5/4) / (4 − 1) = 2.75 / 3 = <b>11/12</b></p>
     </div>
     <div class="f-card">
       <div class="name">Coh · Briand et al. 1998 <span class="dir up">↑ good</span></div>
-      <div class="formula"><math display="block"><mtext>Coh</mtext><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><mi>p</mi><mo>(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>)</mo></mrow><mrow><mi>m</mi><mo>·</mo><mi>a</mi></mrow></mfrac></math></div>
+      <div class="formula"><math display="block"><mtext>Coh</mtext><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><mi>p</mi><mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>m</mi><mo>·</mo><mi>a</mi></mrow></mfrac></math></div>
       <p>Same Σ = 5 → <dfn data-g="g-coh">Coh</dfn> = 5 / (4 · 4) = <b>5/16</b></p>
       <p class="view">Meaning: the fraction of the m × a method–attribute grid that is actually used.</p>
     </div>
   </div>
 
-  <div class="tip"><b>Shortcut:</b> Σp(Aᵢ) = total number of method→attribute lines = Σ|Iᵢ|. Just count the lines in the picture. Calls do <b>not</b> count for LCOM5 or Coh.</div>
+  <div class="tip"><b>Shortcut:</b> Σp(A<sub>i</sub>) = total number of method→attribute lines = Σ|I<sub>i</sub>|. Just count the lines in the picture. Calls do <b>not</b> count for LCOM5 or Coh.</div>
 </section><section class="blk reveal" id="tcc-and-lcc"><div class="sh"><span class="mono">05</span><h2>TCC and LCC</h2></div>
 <div class="f-card">
     <div class="name">TCC · Tight Class Cohesion (Bieman &amp; Kang 1995) <span class="dir up">↑ good</span></div>
-    <div class="formula"><math display="block"><mtext>TCC</mtext><mo>=</mo><mfrac><mtext>directly connected pairs</mtext><mtext>total pairs</mtext></mfrac><mspace width="1.5em"/><mtext>total pairs</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mo>(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></math></div>
+    <div class="formula"><span class="fm-row"><math display="block"><mtext>TCC</mtext><mo>=</mo><mfrac><mtext>directly connected pairs</mtext><mtext>total pairs</mtext></mfrac></math><math display="block"><mtext>total pairs</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mn>2</mn></mfrac></math></span></div>
     <p>Two methods are <b>directly connected</b> if they are directly connected to the same attribute. A method is directly connected to an attribute when the attribute appears in its body <b>or</b> in the body of a method it invokes (directly or transitively).</p>
     <p><b>Example above:</b> m2 calls m3, so m2 also “uses” a3. m4 calls m3, so m4 also uses a3. Expanded sets: m1{a1,a2}, m2{a1,a3}, m3{a3}, m4{a4,a3}.<br>Connected pairs: (m1,m2) a1 · (m2,m3) a3 · (m3,m4) a3 · (m2,m4) a3 → <dfn data-g="g-tcc">TCC</dfn> = <b>4/6</b>.</p>
   </div>
@@ -161,7 +161,7 @@
 </section><section class="blk reveal" id="cc-class-cohesion"><div class="sh"><span class="mono">06</span><h2>CC: class cohesion</h2></div>
 <div class="f-card">
     <div class="name">CC · Class Cohesion (Bonja &amp; Kidanmariam 2006) <span class="dir up">↑ good</span></div>
-    <div class="formula"><math display="block"><mtext>Sim</mtext><mo>(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>,</mo><msub><mi>m</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>I</mi><mi>j</mi></msub><mo>|</mo></mrow></mfrac><mspace width="1.5em"/><mtext>CC</mtext><mo>=</mo><mfrac><mrow><mo>∑</mo><mtext>Sim (all pairs)</mtext></mrow><mtext>total pairs</mtext></mfrac></math></div>
+    <div class="formula"><span class="fm-row"><math display="block"><mtext>Sim</mtext><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>,</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>I</mi><mi>j</mi></msub><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow></mfrac></math><math display="block"><mtext>CC</mtext><mo>=</mo><mfrac><mrow><mo>∑</mo><mtext>Sim (all pairs)</mtext></mrow><mtext>total pairs</mtext></mfrac></math></span></div>
     <p>Use the <b>raw</b> attribute sets (no calls). Example: Sim(m1,m2) = |{a1}| / |{a1,a2}| = 1/2. Others: (m1,m3) 0/3, (m1,m4) 0/3, (m2,m3) 0/2, (m2,m4) 0/2, (m3,m4) 0/2.</p>
     <p>CC = (1/2) / 6 = <b>1/12</b></p>
   </div>
