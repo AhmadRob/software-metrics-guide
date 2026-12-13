@@ -41,12 +41,12 @@
 <div class="scrim" id="scrim"></div>
 <div class="shell has-toc">
   <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html" aria-current="page">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
-  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">CBO</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>Coupling metrics</h1><p class="lede">Coupling counts how much a class <b>depends on other classes</b>. <b>CBO</b> counts coupled classes, <b>RFC</b> counts methods that can run in response to a message, and <b>CTA, CTM</b> separate data from messages.</p><div class="meta"><span class="mono">≈ 9 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">C&amp;K · Li · Al Dallal</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">CBO</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>Coupling metrics</h1><p class="lede">Coupling counts how much a class <b>depends on other classes</b>. <b>CBO</b> counts coupled classes, <b>RFC</b> counts methods that can run in response to a message, and <b>CTA, CTM</b> separate data from messages.</p><div class="meta"><span class="mono">≈ 9 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">C&amp;K · Li · Al Dallal</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
 <ul class="why"><li><span>High coupling harms modularity and prevents reuse.</span></li><li><span>A highly coupled class is more sensitive to changes, so maintenance is harder.</span></li><li><span>High <dfn data-g="g-rfc">RFC</dfn> makes testing and debugging harder; its worst-case value helps plan test time.</span></li></ul>
 </section><section class="blk reveal" id="cbo-coupling-between-object-classes"><div class="sh"><span class="mono">02</span><h2>CBO: coupling between object classes</h2></div>
 <div class="f-card">
     <div class="name">CBO · Coupling Between Object classes <span class="dir down">↓ good</span></div>
-    <p>Number of classes coupled to this class. Coupled = one calls the other’s methods or uses its variables. Count <b>both directions</b>. It is a <b>set</b>: if A uses B and B uses A, B counts <b>once</b>. Coupling can come from method calls, field access, inheritance, arguments and return types. Unit: class.</p>
+    <p class="ex">Number of classes coupled to this class. Coupled = one calls the other’s methods or uses its variables. Count <b>both directions</b>. It is a <b>set</b>: if A uses B and B uses A, B counts <b>once</b>. Coupling can come from method calls, field access, inheritance, arguments and return types. Unit: class.</p>
     <p class="view"><b>High <dfn data-g="g-cbo">CBO</dfn></b> → harms modularity, prevents reuse · more sensitive to changes, so maintenance is harder · testing must be more rigorous.</p>
   </div>
 
@@ -80,7 +80,7 @@
 <div class="f-card">
     <div class="name">RFC · Response For a Class <span class="dir down">↓ good</span></div>
     <div class="formula"><span class="fm-row"><math display="block"><mi>RS</mi><mo>=</mo><mi>M</mi><mo>∪</mo><mi>R</mi></math><math display="block"><mtext>RFC</mtext><mo>=</mo><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>RS</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></math></span></div>
-    <p>M = all methods of the class. R = all methods called by those methods. It is a set: each called method counts <b>once</b>, however many times it is called.</p>
+    <p class="ex">M = all methods of the class. R = all methods called by those methods. It is a set: each called method counts <b>once</b>, however many times it is called.</p>
     <p class="view"><b>High RFC</b> → testing and debugging harder (tester needs more understanding) · more complex class · the worst-case value helps plan testing time.</p>
   </div>
 
@@ -110,19 +110,19 @@
 <div class="two">
     <div class="f-card">
       <div class="name">CTA · Coupling Through Abstract data type</div>
-      <p>Number of classes used as types in the <b>attribute declarations</b> of the class. Also called <b><dfn data-g="g-cta">DAC</dfn></b> (data abstraction coupling).</p>
+      <p class="ex">Number of classes used as types in the <b>attribute declarations</b> of the class. Also called <b><dfn data-g="g-cta">DAC</dfn></b> (data abstraction coupling).</p>
 <pre><span class="k">class</span> A { <span class="k">int</span> a; ... };      <span class="c">// CTA(A) = 0</span>
 <span class="k">class</span> B { <span class="hi">A anA;</span> ... };    <span class="c">// CTA(B) = 1</span></pre>
     </div>
     <div class="f-card">
       <div class="name">CTM · Coupling Through Message passing</div>
-      <p>Number of <b>different</b> messages sent from the class to other classes, <b>excluding</b> messages to objects created locally inside its methods. Also called <b><dfn data-g="g-ctm">MPC</dfn></b>.</p>
+      <p class="ex">Number of <b>different</b> messages sent from the class to other classes, <b>excluding</b> messages to objects created locally inside its methods. Also called <b><dfn data-g="g-ctm">MPC</dfn></b>.</p>
 <pre><span class="k">class</span> A { <span class="k">void</span> A1(B* b){ <span class="hi">b-&gt;B1();</span> } };
 <span class="c">// CTM(A) = 1, CTM(B) = 0</span></pre>
     </div>
   </div>
 
-  <p>Li: a class can be coupled in 3 forms: <b>inheritance</b>, <b>abstract data type</b> (CTA), <b>message passing</b> (CTM).</p>
+  <p class="ex">Li: a class can be coupled in 3 forms: <b>inheritance</b>, <b>abstract data type</b> (CTA), <b>message passing</b> (CTM).</p>
 </section><section class="blk reveal" id="other-coupling-metrics-al-dallal-2015"><div class="sh"><span class="mono">05</span><h2>Other coupling metrics (Al Dallal, 2015)</h2></div>
 <ul>
     <li><b>CBO, RFC, CTA/DAC, CTM/MPC</b> (above).</li>
@@ -145,24 +145,24 @@
 
   <p class="view">Coupling taxonomy (Fregnan et al., 2019): <b>structural</b> (procedural + OO: interaction, component, inheritance coupling), <b>dynamic</b> (import, export), <b>semantic</b>, <b>logical</b>.</p>
 </section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
-<div class="mist"><div><p>A call to the class’s <b>own</b> method adds nothing (it is already in M). Union, not sum.</p></div></div>
-</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="mist"><div><p class="ex">A call to the class’s <b>own</b> method adds nothing (it is already in M). Union, not sum.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q27</span><span class="tag">RFC</span>
-    <p>Class Shop has <code>checkout()</code>, <code>addItem()</code>, <code>total()</code>, <code>print()</code>.<br>
+    <p class="ex">Class Shop has <code>checkout()</code>, <code>addItem()</code>, <code>total()</code>, <code>print()</code>.<br>
     checkout() calls Cart.clear(), Payment.pay(), Shop.total() · addItem() calls Cart.add() · total() calls Cart.sum(), Tax.rate(), Cart.sum() · print() calls nothing. Find RFC.</p>
     <details><summary>Answer</summary><div class="ans">
-      <p>M = {checkout, addItem, total, print} → 4.</p>
-      <p>R = {Cart.clear, Payment.pay, Shop.total, Cart.add, Cart.sum, Tax.rate}. Shop.total is already in M; Cart.sum is called twice but counted once.</p>
-      <p>RS = M ∪ R = 4 + {Cart.clear, Payment.pay, Cart.add, Cart.sum, Tax.rate} → <span class="final">RFC = 9</span></p>
+      <p class="ex">M = {checkout, addItem, total, print} → 4.</p>
+      <p class="ex">R = {Cart.clear, Payment.pay, Shop.total, Cart.add, Cart.sum, Tax.rate}. Shop.total is already in M; Cart.sum is called twice but counted once.</p>
+      <p class="ex">RS = M ∪ R = 4 + {Cart.clear, Payment.pay, Cart.add, Cart.sum, Tax.rate} → <span class="final">RFC = 9</span></p>
     </div></details>
   </div>
 <div class="q"><span class="qn">Q28</span><span class="tag">CBO</span>
-    <p>A calls B.m(). B reads C.x. C extends D. E calls A.f() and C.g(). B also calls A.h(). Find CBO of A, B, C, D, E.</p>
+    <p class="ex">A calls B.m(). B reads C.x. C extends D. E calls A.f() and C.g(). B also calls A.h(). Find CBO of A, B, C, D, E.</p>
     <details><summary>Answer</summary><div class="ans">
       <div class="tbl-wrap"><table><thead><tr><th>Class</th><th>Coupled set</th><th class="c">CBO</th></tr></thead><tbody>
       <tr><td>A</td><td>{B, E}</td><td class="c">2</td></tr><tr><td>B</td><td>{A, C}</td><td class="c">2</td></tr>
       <tr><td>C</td><td>{B, D, E}</td><td class="c">3</td></tr><tr><td>D</td><td>{C}</td><td class="c">1</td></tr><tr><td>E</td><td>{A, C}</td><td class="c">2</td></tr></tbody></table></div>
-      <p>A↔B goes both ways but B counts once for A. Inheritance (C–D) counts as coupling.</p>
+      <p class="ex">A↔B goes both ways but B counts once for A. Inheritance (C–D) counts as coupling.</p>
     </div></details>
   </div>
 <div class="q"><span class="qn">Q29</span><span class="tag">CTA · CTM</span>
@@ -174,22 +174,22 @@
     c.notify();
   }
 }</pre>
-    <p>Find CTA(Order) and CTM(Order).</p>
+    <p class="ex">Find CTA(Order) and CTM(Order).</p>
     <details><summary>Answer</summary><div class="ans">
-      <p>CTA: classes used as attribute types = Customer, Address (int is not a class) → <b>CTA = 2</b>.</p>
-      <p>CTM: different messages to other classes = c.notify(), a.format(). l.log() is excluded (Logger is a <b>local</b> object). notify() counts once → <b>CTM = 2</b>.</p>
+      <p class="ex">CTA: classes used as attribute types = Customer, Address (int is not a class) → <b>CTA = 2</b>.</p>
+      <p class="ex">CTM: different messages to other classes = c.notify(), a.format(). l.log() is excluded (Logger is a <b>local</b> object). notify() counts once → <b>CTM = 2</b>.</p>
     </div></details>
   </div>
 <div class="q"><span class="qn">Q30</span><span class="tag">ordering</span>
-    <p>(a) Order from strongest to weakest coupling: data, content, stamp, control, common. (b) Order from best to worst cohesion: temporal, communicational, functional, procedural, sequential.</p>
-    <details><summary>Answer</summary><div class="ans"><p>(a) content → common → control → stamp → data.<br>(b) functional → communicational → sequential → procedural → temporal.</p></div></details>
+    <p class="ex">(a) Order from strongest to weakest coupling: data, content, stamp, control, common. (b) Order from best to worst cohesion: temporal, communicational, functional, procedural, sequential.</p>
+    <details><summary>Answer</summary><div class="ans"><p class="ex">(a) content → common → control → stamp → data.<br>(b) functional → communicational → sequential → procedural → temporal.</p></div></details>
   </div>
-</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q": "A uses B three times and B uses A once. How much does B add to CBO(A)?", "o": ["1", "2", "4"], "a": 0, "w": "CBO is a set of classes, both directions, each class counted once."}, {"q": "A class has methods m1, m2. m1 calls B.x and m2; m2 calls B.x and C.y. RFC?", "o": ["4", "5", "6"], "a": 0, "w": "RS = {m1, m2, B.x, C.y}: calls to own methods and repeat calls add nothing."}, {"q": "Which coupling type is the strongest (worst)?", "o": ["Common", "Content", "Control"], "a": 1, "w": "Content coupling modifies another component&#39;s internal data: always avoid."}]'></div>
 </section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
 <ul><li>S. Chidamber and C. Kemerer, IEEE TSE, 1994.</li><li>W. Li, JSS, 1998.</li><li>J. Al Dallal, “Identifying refactoring opportunities in object-oriented code”, 2015.</li><li>E. Fregnan et al., “A survey on software coupling relations and tools”, IST, 2019.</li></ul>
 </section><nav class="pager" aria-label="Previous and next topic"><a href="wmc-inheritance.html"><span class="mono">← Previous</span><b>WMC and inheritance metrics</b></a><a class="nx" href="cohesion.html"><span class="mono">Next →</span><b>Cohesion metrics</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
-  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#cbo-coupling-between-object-classes">CBO: coupling between object classes</a><a href="#rfc-response-for-a-class">RFC: response for a class</a><a href="#cta-and-ctm-li">CTA and CTM (Li)</a><a href="#other-coupling-metrics-al-dallal-2015">Other coupling metrics (Al Dallal, 2015)</a><a href="#coupling-types-strongest-worst-first">Coupling types, strongest (worst) first</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#cbo-coupling-between-object-classes">CBO: coupling between object classes</a><a href="#rfc-response-for-a-class">RFC: response for a class</a><a href="#cta-and-ctm-li">CTA and CTM (Li)</a><a href="#other-coupling-metrics-al-dallal-2015">Other coupling metrics (Al Dallal, 2015)</a><a href="#coupling-types-strongest-worst-first">Coupling types, strongest (worst) first</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
 </div>
 <script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
 <script src="assets/data.en.js?v=1"></script>

@@ -41,7 +41,7 @@
 <div class="scrim" id="scrim"></div>
 <div class="shell has-toc">
   <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html" aria-current="page">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
-  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">LCOM</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>Cohesion metrics</h1><p class="lede">Cohesion asks how well the methods of a class <b>belong together</b>. One example class is used for every metric here: learn the picture and you can check every answer.</p><div class="meta"><span class="mono">≈ 12 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">C&amp;K · Li &amp; Henry · Bieman &amp; Kang · Briand</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">LCOM</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Object-oriented metrics</span></div><h1>Cohesion metrics</h1><p class="lede">Cohesion asks how well the methods of a class <b>belong together</b>. One example class is used for every metric here: learn the picture and you can check every answer.</p><div class="meta"><span class="mono">≈ 12 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">C&amp;K · Li &amp; Henry · Bieman &amp; Kang · Briand</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
 <ul class="why"><li><span>Cohesion is good: it promotes encapsulation.</span></li><li><span>A class that lacks cohesion should probably be split into two or more classes.</span></li><li><span>Low cohesion raises complexity and the chance of errors.</span></li></ul>
 </section><section class="blk reveal" id="the-example-class"><div class="sh"><span class="mono">02</span><h2>The example class</h2></div>
 <figure>
@@ -83,8 +83,8 @@
 <div class="f-card">
     <div class="name">LCOM (C&amp;K), also called LCOM2 <span class="dir down">↓ good</span></div>
     <div class="formula"><span class="fm-row"><math display="block"><mi>P</mi><mo>=</mo><mrow><mo stretchy="false">{</mo><mrow><mo stretchy="false">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false" lspace="0.35em" rspace="0.35em">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>=</mo><mi>∅</mi><mo stretchy="false">}</mo></mrow></math><math display="block"><mi>Q</mi><mo>=</mo><mrow><mo stretchy="false">{</mo><mrow><mo stretchy="false">(</mo><msub><mi>I</mi><mi>i</mi></msub><mo>,</mo><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false" lspace="0.35em" rspace="0.35em">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo>≠</mo><mi>∅</mi><mo stretchy="false">}</mo></mrow></math></span></div>
-    <div class="formula"><math display="block"><mtext>LCOM</mtext><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left" columnspacing="1.4em" rowspacing="0.5em"><mtr><mtd><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>P</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>Q</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow></mtd><mtd><mtext>if |P| &gt; |Q|</mtext></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div><p>Same as <b>max(|P| − |Q|, 0)</b>.</p>
-    <p>I<sub>j</sub> = set of instance variables used by method M<sub>j</sub>. If all sets are empty, P = ∅.</p>
+    <div class="formula"><math display="block"><mtext>LCOM</mtext><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left" columnspacing="1.4em" rowspacing="0.5em"><mtr><mtd><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>P</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><mi>Q</mi><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow></mtd><mtd><mtext>if |P| &gt; |Q|</mtext></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div><p class="ex">Same as <b>max(|P| − |Q|, 0)</b>.</p>
+    <p class="ex">I<sub>j</sub> = set of instance variables used by method M<sub>j</sub>. If all sets are empty, P = ∅.</p>
     <p><b>Example above:</b> Q = {(m1,m2)} = 1, P = the other 5 pairs → <dfn data-g="g-lcom">LCOM2</dfn> = 5 − 1 = <b>4</b>.</p>
     <p><b>Example 2:</b> I1 = {a,b,c,d,e}, I2 = {a,b,e}, I3 = {x,y,z} → P = {(M1,M3),(M2,M3)} = 2, Q = {(M1,M2)} = 1 → LCOM2 = max(2−1, 0) = <b>1</b>.</p>
     <p class="view"><b>Viewpoints:</b> cohesion is good (promotes encapsulation) · lack of cohesion → split the class into two or more · low cohesion raises complexity and the chance of errors.</p>
@@ -97,15 +97,15 @@
   <div class="two">
     <div class="f-card">
       <div class="name">LCOM3 · Li &amp; Henry 1993 <span class="dir down">↓</span></div>
-      <p>Graph: each <b>method = node</b>. Edge when two methods <b>share ≥ 1 attribute</b>.</p>
+      <p class="ex">Graph: each <b>method = node</b>. Edge when two methods <b>share ≥ 1 attribute</b>.</p>
       <div class="formula text">LCOM3 = number of disjoint components</div>
-      <p>Example: {m1,m2}, {m3}, {m4} → <b>3</b>.</p>
+      <p class="ex">Example: {m1,m2}, {m3}, {m4} → <b>3</b>.</p>
     </div>
     <div class="f-card">
       <div class="name">LCOM4 · Hitz &amp; Montazeri 1995 <span class="dir down">↓</span></div>
-      <p>Same graph as <dfn data-g="g-lcom3">LCOM3</dfn>, <b>plus</b> an edge when one method <b>calls</b> the other.</p>
+      <p class="ex">Same graph as <dfn data-g="g-lcom3">LCOM3</dfn>, <b>plus</b> an edge when one method <b>calls</b> the other.</p>
       <div class="formula text">LCOM4 = number of disjoint components</div>
-      <p>m2–m3 and m4–m3 calls join everything → <b>1</b>.</p>
+      <p class="ex">m2–m3 and m4–m3 calls join everything → <b>1</b>.</p>
     </div>
   </div>
 </section><section class="blk reveal" id="lcom5-and-coh"><div class="sh"><span class="mono">04</span><h2>LCOM5 and Coh</h2></div>
@@ -113,13 +113,13 @@
     <div class="f-card">
       <div class="name">LCOM5 · Henderson-Sellers 1996 <span class="dir down">↓</span></div>
       <div class="formula"><math display="block"><mtext>LCOM5</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mo>−</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><mi>p</mi><mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mi>a</mi></mfrac></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></div>
-      <p>p(a1) = 2, p(a2) = p(a3) = p(a4) = 1 → Σ = 5.</p>
-      <p><dfn data-g="g-lcom5">LCOM5</dfn> = (4 − 5/4) / (4 − 1) = 2.75 / 3 = <b>11/12</b></p>
+      <p class="ex">p(a1) = 2, p(a2) = p(a3) = p(a4) = 1 → Σ = 5.</p>
+      <p class="ex"><dfn data-g="g-lcom5">LCOM5</dfn> = (4 − 5/4) / (4 − 1) = 2.75 / 3 = <b>11/12</b></p>
     </div>
     <div class="f-card">
       <div class="name">Coh · Briand et al. 1998 <span class="dir up">↑ good</span></div>
       <div class="formula"><math display="block"><mtext>Coh</mtext><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><mi>p</mi><mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>m</mi><mo>·</mo><mi>a</mi></mrow></mfrac></math></div>
-      <p>Same Σ = 5 → <dfn data-g="g-coh">Coh</dfn> = 5 / (4 · 4) = <b>5/16</b></p>
+      <p class="ex">Same Σ = 5 → <dfn data-g="g-coh">Coh</dfn> = 5 / (4 · 4) = <b>5/16</b></p>
       <p class="view">Meaning: the fraction of the m × a method–attribute grid that is actually used.</p>
     </div>
   </div>
@@ -129,14 +129,14 @@
 <div class="f-card">
     <div class="name">TCC · Tight Class Cohesion (Bieman &amp; Kang 1995) <span class="dir up">↑ good</span></div>
     <div class="formula"><span class="fm-row"><math display="block"><mtext>TCC</mtext><mo>=</mo><mfrac><mtext>directly connected pairs</mtext><mtext>total pairs</mtext></mfrac></math><math display="block"><mtext>total pairs</mtext><mo>=</mo><mfrac><mrow><mi>m</mi><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mn>2</mn></mfrac></math></span></div>
-    <p>Two methods are <b>directly connected</b> if they are directly connected to the same attribute. A method is directly connected to an attribute when the attribute appears in its body <b>or</b> in the body of a method it invokes (directly or transitively).</p>
+    <p class="ex">Two methods are <b>directly connected</b> if they are directly connected to the same attribute. A method is directly connected to an attribute when the attribute appears in its body <b>or</b> in the body of a method it invokes (directly or transitively).</p>
     <p><b>Example above:</b> m2 calls m3, so m2 also “uses” a3. m4 calls m3, so m4 also uses a3. Expanded sets: m1{a1,a2}, m2{a1,a3}, m3{a3}, m4{a4,a3}.<br>Connected pairs: (m1,m2) a1 · (m2,m3) a3 · (m3,m4) a3 · (m2,m4) a3 → <dfn data-g="g-tcc">TCC</dfn> = <b>4/6</b>.</p>
   </div>
 
   <div class="f-card">
     <div class="name">LCC · Loose Class Cohesion (Bieman &amp; Kang 1995) <span class="dir up">↑ good</span></div>
     <div class="formula"><math display="block"><mtext>LCC</mtext><mo>=</mo><mfrac><mtext>directly + indirectly connected pairs</mtext><mtext>total pairs</mtext></mfrac></math></div>
-    <p>m (connected to attribute j) is <b>indirectly</b> connected to attribute i when some method X is connected to both i and j. In graph words: pairs in the same connected component of the TCC graph.</p>
+    <p class="ex">m (connected to attribute j) is <b>indirectly</b> connected to attribute i when some method X is connected to both i and j. In graph words: pairs in the same connected component of the TCC graph.</p>
   </div>
 
   <figure>
@@ -162,15 +162,15 @@
 <div class="f-card">
     <div class="name">CC · Class Cohesion (Bonja &amp; Kidanmariam 2006) <span class="dir up">↑ good</span></div>
     <div class="formula"><span class="fm-row"><math display="block"><mtext>Sim</mtext><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>,</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>I</mi><mi>j</mi></msub><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow><mrow><mrow><mo fence="true" form="prefix" lspace="0" rspace="0" stretchy="false">|</mo><msub><mi>I</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>I</mi><mi>j</mi></msub><mo fence="true" form="postfix" lspace="0" rspace="0" stretchy="false">|</mo></mrow></mrow></mfrac></math><math display="block"><mtext>CC</mtext><mo>=</mo><mfrac><mrow><mo>∑</mo><mtext>Sim (all pairs)</mtext></mrow><mtext>total pairs</mtext></mfrac></math></span></div>
-    <p>Use the <b>raw</b> attribute sets (no calls). Example: Sim(m1,m2) = |{a1}| / |{a1,a2}| = 1/2. Others: (m1,m3) 0/3, (m1,m4) 0/3, (m2,m3) 0/2, (m2,m4) 0/2, (m3,m4) 0/2.</p>
-    <p>CC = (1/2) / 6 = <b>1/12</b></p>
+    <p class="ex">Use the <b>raw</b> attribute sets (no calls). Example: Sim(m1,m2) = |{a1}| / |{a1,a2}| = 1/2. Others: (m1,m3) 0/3, (m1,m4) 0/3, (m2,m3) 0/2, (m2,m4) 0/2, (m3,m4) 0/2.</p>
+    <p class="ex">CC = (1/2) / 6 = <b>1/12</b></p>
   </div>
 
 
   <div class="tbl-wrap"><table><thead><tr><th>Example class</th><th class="c">LCOM2</th><th class="c">LCOM3</th><th class="c">LCOM4</th><th class="c">LCOM5</th><th class="c">Coh</th><th class="c">TCC</th><th class="c">CC</th></tr></thead><tbody>
     <tr><td>m1..m4 above</td><td class="c">4</td><td class="c">3</td><td class="c">1</td><td class="c">11/12</td><td class="c">5/16</td><td class="c">4/6</td><td class="c">1/12</td></tr>
   </tbody></table></div>
-</section><section class="blk reveal no-print" id="try-it-cohesion-calculator"><div class="sh"><span class="mono">07</span><h2>Try it: cohesion calculator</h2></div>
+</section><section class="blk reveal no-print deep" id="try-it-cohesion-calculator"><div class="sh"><span class="mono">07</span><h2>Try it: cohesion calculator</h2></div>
 <div class="lab" data-widget="cohesion"></div>
 </section><section class="blk reveal" id="cohesion-types-highest-best-first"><div class="sh"><span class="mono">08</span><h2>Cohesion types, highest (best) first</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Type</th><th>What is kept together</th></tr></thead><tbody>
@@ -185,12 +185,12 @@
 
   <p class="view">Memory line: <b>F</b>unny <b>L</b>ions <b>C</b>an <b>S</b>ing <b>P</b>op <b>T</b>unes <b>U</b>pside-down.</p>
 </section><section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">09</span><h2>Common mistakes</h2></div>
-<div class="mist"><div><p>LCOM2’s weakness: it is cut at 0, so many different classes all get <b>0</b>. m1{a,b}, m2{b,c}, m3{c,d}: P = 1, Q = 2 → 0. If m1 also uses c: P = 0, Q = 3 → 0. The two classes differ in cohesion, but LCOM2 cannot tell them apart.</p></div><div><p><b>Calls count only in <dfn data-g="g-lcom4">LCOM4</dfn>, TCC and LCC.</b> LCOM2, LCOM3, LCOM5, Coh and CC use raw attribute access.</p></div><div><p>Total pairs = <b>m(m−1)/2</b> for TCC/LCC/CC. <dfn data-g="g-package-cohesion">Package cohesion</dfn> uses <b>n(n−1)</b> (not divided by 2).</p></div><div><p>LCOM5 numerator: divide Σ by <b>a</b> first, then subtract from m.</p></div></div>
-</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">10</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="mist"><div><p class="ex">LCOM2’s weakness: it is cut at 0, so many different classes all get <b>0</b>. m1{a,b}, m2{b,c}, m3{c,d}: P = 1, Q = 2 → 0. If m1 also uses c: P = 0, Q = 3 → 0. The two classes differ in cohesion, but LCOM2 cannot tell them apart.</p></div><div><p><b>Calls count only in <dfn data-g="g-lcom4">LCOM4</dfn>, TCC and LCC.</b> LCOM2, LCOM3, LCOM5, Coh and CC use raw attribute access.</p></div><div><p class="ex">Total pairs = <b>m(m−1)/2</b> for TCC/LCC/CC. <dfn data-g="g-package-cohesion">Package cohesion</dfn> uses <b>n(n−1)</b> (not divided by 2).</p></div><div><p class="ex">LCOM5 numerator: divide Σ by <b>a</b> first, then subtract from m.</p></div></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">10</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q31</span><span class="tag">the full cohesion family</span>
-    <p>m1 uses {a1, a2}, m2 uses {a2, a3}, m3 uses {a4}, m4 uses {a4}, m5 uses {a5}. m3 calls m5.<br>Find LCOM1, LCOM2, LCOM3, LCOM4, LCOM5, Coh, TCC, LCC, CC.</p>
+    <p class="ex">m1 uses {a1, a2}, m2 uses {a2, a3}, m3 uses {a4}, m4 uses {a4}, m5 uses {a5}. m3 calls m5.<br>Find LCOM1, LCOM2, LCOM3, LCOM4, LCOM5, Coh, TCC, LCC, CC.</p>
     <details><summary>Answer</summary><div class="ans">
-      <p>m = 5, a = 5, total pairs = 5·4/2 = 10.</p>
+      <p class="ex">m = 5, a = 5, total pairs = 5·4/2 = 10.</p>
       <ul>
         <li>Sharing pairs Q = (m1,m2) via a2, (m3,m4) via a4 → |Q| = 2. |P| = 10 − 2 = 8. <b>LCOM1 = 8</b>, <b>LCOM2 = 8 − 2 = 6</b>.</li>
         <li>LCOM3 components: {m1,m2}, {m3,m4}, {m5} → <b>3</b>.</li>
@@ -200,27 +200,27 @@
         <li>LCC: m4 and m5 are linked through m3 → add (m4,m5) → <b>LCC = 4/10</b>.</li>
         <li>CC (raw sets): Sim(m1,m2) = 1/3, Sim(m3,m4) = 1/1, all others 0 → Σ = 4/3 → <b>CC = (4/3)/10 = 2/15 ≈ 0.133</b>.</li>
       </ul>
-      <p>Check with the calculator (“Practice Q31” button).</p>
+      <p class="ex">Check with the calculator (“Practice Q31” button).</p>
     </div></details>
   </div>
 <div class="q"><span class="qn">Q32</span><span class="tag">LCOM2 weakness</span>
-    <p>Class X: m1{a}, m2{a}, m3{b}. Class Y: m1{a,b}, m2{b,c}, m3{c,a}. Compute LCOM2 for both. What does this show?</p>
+    <p class="ex">Class X: m1{a}, m2{a}, m3{b}. Class Y: m1{a,b}, m2{b,c}, m3{c,a}. Compute LCOM2 for both. What does this show?</p>
     <details><summary>Answer</summary><div class="ans">
-      <p>X: Q = {(m1,m2)} = 1, P = 2 → LCOM2 = <b>1</b>.</p>
-      <p>Y: every pair shares something → Q = 3, P = 0 → max(0 − 3, 0) = <b>0</b>.</p>
-      <p>Change X to m1{a}, m2{a,b}, m3{b}: Q = 2, P = 1 → max(−1, 0) = <b>0</b> as well. So classes with different cohesion all get 0. LCOM2 does not discriminate well.</p>
+      <p class="ex">X: Q = {(m1,m2)} = 1, P = 2 → LCOM2 = <b>1</b>.</p>
+      <p class="ex">Y: every pair shares something → Q = 3, P = 0 → max(0 − 3, 0) = <b>0</b>.</p>
+      <p class="ex">Change X to m1{a}, m2{a,b}, m3{b}: Q = 2, P = 1 → max(−1, 0) = <b>0</b> as well. So classes with different cohesion all get 0. LCOM2 does not discriminate well.</p>
     </div></details>
   </div>
 <div class="q"><span class="qn">Q33</span><span class="tag">match the metric</span>
-    <p>Name the metric: (a) counts all descendants · (b) graph components with call edges · (c) classes used as attribute types · (d) number of different messages sent out · (e) Σ similarity ÷ pairs · (f) immediate subclasses · (g) classes using this class’s attributes or methods, excluding inherited.</p>
-    <details><summary>Answer</summary><div class="ans"><p>(a) NDC · (b) LCOM4 · (c) CTA / DAC · (d) CTM / MPC · (e) CC · (f) NOC · (g) <dfn data-g="g-cbo-iub">CBO_IUB</dfn></p></div></details>
+    <p class="ex">Name the metric: (a) counts all descendants · (b) graph components with call edges · (c) classes used as attribute types · (d) number of different messages sent out · (e) Σ similarity ÷ pairs · (f) immediate subclasses · (g) classes using this class’s attributes or methods, excluding inherited.</p>
+    <details><summary>Answer</summary><div class="ans"><p class="ex">(a) NDC · (b) LCOM4 · (c) CTA / DAC · (d) CTM / MPC · (e) CC · (f) NOC · (g) <dfn data-g="g-cbo-iub">CBO_IUB</dfn></p></div></details>
   </div>
-</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">11</span><h2>Check yourself</h2><span class="score"></span></div>
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">11</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q": "Which cohesion metrics use method calls?", "o": ["LCOM2, LCOM3, Coh", "LCOM4, TCC, LCC", "LCOM5, CC, Coh"], "a": 1, "w": "Only LCOM4, TCC and LCC follow calls."}, {"q": "For the example class (m = 4, Σp = 5, a = 4), Coh = ?", "o": ["5/16", "11/12", "4/6"], "a": 0, "w": "Coh = Σp(Aᵢ) / (m · a) = 5/16."}, {"q": "Which is always true?", "o": ["TCC ≥ LCC", "LCC ≥ TCC", "LCOM3 ≥ LCOM2"], "a": 1, "w": "LCC counts direct and indirect pairs, so it can only be equal or larger."}]'></div>
 </section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">12</span><h2>Sources</h2></div>
 <ul><li>S. Chidamber and C. Kemerer, IEEE TSE, 1994.</li><li>W. Li and S. Henry, 1993 · M. Hitz and B. Montazeri, 1995.</li><li>B. Henderson-Sellers, <i>Object-Oriented Metrics</i>, 1996 · L. Briand et al., 1998.</li><li>J. Bieman and B. Kang, “Cohesion and reuse in an object-oriented system”, 1995.</li><li>C. Bonja and E. Kidanmariam, 2006 · J. Al Dallal, comparison of cohesion metrics.</li></ul>
 </section><nav class="pager" aria-label="Previous and next topic"><a href="coupling.html"><span class="mono">← Previous</span><b>Coupling metrics</b></a><a class="nx" href="package-metrics.html"><span class="mono">Next →</span><b>Package metrics</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
-  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#the-example-class">The example class</a><a href="#lcom-family-lack-of-cohesion">LCOM family: lack of cohesion</a><a href="#lcom5-and-coh">LCOM5 and Coh</a><a href="#tcc-and-lcc">TCC and LCC</a><a href="#cc-class-cohesion">CC: class cohesion</a><a href="#try-it-cohesion-calculator">Try it: cohesion calculator</a><a href="#cohesion-types-highest-best-first">Cohesion types, highest (best) first</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#the-example-class">The example class</a><a href="#lcom-family-lack-of-cohesion">LCOM family: lack of cohesion</a><a href="#lcom5-and-coh">LCOM5 and Coh</a><a href="#tcc-and-lcc">TCC and LCC</a><a href="#cc-class-cohesion">CC: class cohesion</a><a href="#try-it-cohesion-calculator" class=deep>Try it: cohesion calculator</a><a href="#cohesion-types-highest-best-first">Cohesion types, highest (best) first</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
 </div>
 <script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
 <script src="assets/data.en.js?v=1"></script>

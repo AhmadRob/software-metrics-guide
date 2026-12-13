@@ -41,7 +41,7 @@
 <div class="scrim" id="scrim"></div>
 <div class="shell has-toc">
   <nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF) ↓</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations</h4><ul><li><a href="what-is-measurement.html">What measurement is</a></li><li><a href="measurement-theory.html">Representation and models</a></li><li><a href="scales.html">Scales and meaningfulness</a></li><li><a href="gqm.html">Classifying measures and GQM</a></li><li><a href="empirical-studies.html">Empirical studies</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Measuring code and design</h4><ul><li><a href="size.html">Size and lines of code</a></li><li><a href="function-points.html">Function points</a></li><li><a href="structure.html">Structure</a></li><li><a href="cyclomatic-complexity.html">Cyclomatic complexity</a></li><li><a href="halstead-information-flow.html">Halstead, information flow and MI</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Object-oriented metrics</h4><ul><li><a href="wmc-inheritance.html">WMC and inheritance metrics</a></li><li><a href="coupling.html">Coupling metrics</a></li><li><a href="cohesion.html">Cohesion metrics</a></li><li><a href="package-metrics.html">Package metrics</a></li><li><a href="class-stability.html">Class stability</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Quality</h4><ul><li><a href="quality-models.html">Quality models and ISO 25010</a></li><li><a href="defects-usability-maintainability.html">Defects, usability and maintainability</a></li><li><a href="test-metrics.html">Test metrics</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Using metrics</h4><ul><li><a href="code-smells.html">Code smells and refactoring</a></li><li><a href="refactorings.html" aria-current="page">Refactoring catalogue</a></li><li><a href="detecting-smells.html">Detecting smells with metrics</a></li><li><a href="validating-metrics.html">Validating a metric</a></li><li><a href="proposing-a-metric.html">Proposing a metric</a></li><li><a href="data-collection.html">Data collection</a></li><li><a href="metrics-and-llms.html">Metrics and LLMs</a></li></ul></div><p class="note">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav>
-  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">→</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Using metrics</span></div><h1>Refactoring catalogue</h1><p class="lede">The catalogue: clone types, the core refactorings shown <b>before → after</b>, and which smell inside or between classes calls for which refactoring.</p><div class="meta"><span class="mono">≈ 10 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Fowler</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+  <main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">→</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Using metrics</span></div><h1>Refactoring catalogue</h1><p class="lede">The catalogue: clone types, the core refactorings shown <b>before → after</b>, and which smell inside or between classes calls for which refactoring.</p><div class="meta"><span class="mono">≈ 10 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Fowler</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div><section class="blk reveal why-blk deep" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
 <ul class="why"><li><span>Duplicated code is believed to be the worst smell; knowing clone types helps find it.</span></li><li><span>Each smell has standard refactorings, so you rarely need to invent one.</span></li><li><span>Small, tested steps keep behaviour the same while the design improves.</span></li></ul>
 </section><section class="blk reveal" id="typical-refactorings"><div class="sh"><span class="mono">02</span><h2>Typical refactorings</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Class</th><th>Method</th><th>Attribute</th></tr></thead><tbody>
@@ -68,7 +68,7 @@
 </section><section class="blk reveal" id="the-core-refactorings-before-after"><div class="sh"><span class="mono">04</span><h2>The core refactorings, before → after</h2></div>
 <h4>Extract Method <span class="view">(one of the most common)</span></h4>
 
-  <p>A fragment can be grouped → make it a method whose <b>name explains its purpose</b>.</p>
+  <p class="ex">A fragment can be grouped → make it a method whose <b>name explains its purpose</b>.</p>
 
   <div class="ba">
     <div><div class="lab">Before</div><pre><span class="k">void</span> printOwing(<span class="k">double</span> amount) {
@@ -94,7 +94,7 @@
 
   <h4>Inline Method <span class="view">(opposite of Extract Method)</span></h4>
 
-  <p>The body is as clear as the name → put the body into the callers and remove the method.</p>
+  <p class="ex">The body is as clear as the name → put the body into the callers and remove the method.</p>
 
   <div class="ba">
     <div><div class="lab">Before</div><pre><span class="k">int</span> getRating() {
@@ -111,7 +111,7 @@
 
   <h4>Replace Temp with Query</h4>
 
-  <p>A temp variable holds the result of an expression → extract the expression into a method, replace every use of the temp with the call. Other methods can now reuse it.</p>
+  <p class="ex">A temp variable holds the result of an expression → extract the expression into a method, replace every use of the temp with the call. Other methods can now reuse it.</p>
 
   <div class="ba">
     <div><div class="lab">Before</div><pre><span class="k">double</span> calculateTotal() {
@@ -132,7 +132,7 @@
   <div class="two">
     <div>
       <h4>Move Method</h4>
-      <p>A method uses (or is used by) more features of <b>another</b> class than its own → create it in the class it uses most; turn the old one into a simple delegation or remove it.</p>
+      <p class="ex">A method uses (or is used by) more features of <b>another</b> class than its own → create it in the class it uses most; turn the old one into a simple delegation or remove it.</p>
       <figure><svg viewBox="0 0 300 100" role="img" aria-label="Move method from Class1 to Class2">
         <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)"><rect x="20" y="15" width="90" height="70"/><rect x="190" y="15" width="90" height="70"/><path d="M20 35h90M20 55h90M190 35h90M190 55h90" fill="none"/></g>
         <g font-size="14" text-anchor="middle"><text x="65" y="30">Class1</text><text x="235" y="30">Class2</text></g>
@@ -142,7 +142,7 @@
     </div>
     <div>
       <h4>Extract Class</h4>
-      <p>One class does the work of two → create a new class and move the related fields and methods into it.</p>
+      <p class="ex">One class does the work of two → create a new class and move the related fields and methods into it.</p>
       <figure><svg viewBox="0 0 520 150" role="img" aria-label="Extract class: Person and TelephoneNumber">
         <g stroke="var(--ink)" stroke-width="2" fill="var(--sheet)">
           <rect x="5" y="15" width="160" height="120"/><path d="M5 37h160M5 105h160" fill="none"/>
@@ -198,7 +198,7 @@
     </div>
     <div>
       <h4>Model refactoring</h4>
-      <p>Refactoring at a higher abstraction level (UML), integrated into model-driven development.</p>
+      <p class="ex">Refactoring at a higher abstraction level (UML), integrated into model-driven development.</p>
       <p><b>Advantages:</b> eases <b>visualization</b> (easier smell detection) · higher <b>efficiency</b> (coarser granularity) · <b>language independence</b> · <b>reduces complexity</b> (code generation hides accidental complexity).</p>
       <p><b>Class diagrams:</b> over 60% of Fowler’s refactorings are shown with them. Kinds: addition, removal, move, generalization, specialization (e.g. Lecture + Seminar → pull <code>title</code> into Course).</p>
       <p><b>State machine diagrams:</b> group states, fold/unfold outgoing transitions, move state into/out of composite.</p>
@@ -207,16 +207,16 @@
   </div>
 
   <p class="view"><b>Tools:</b> IntelliJ IDEA, Eclipse, NetBeans, JRefactory, jFactor, RefactorIT, Xrefactory. <b>Research:</b> refactoring detection, correction, prioritization.</p>
-</section><section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+</section><section class="blk reveal deep" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q50</span><span class="tag">clone types</span>
-    <p>Original: <code>int sum=0; for(int i=0;i&lt;n;i++){ sum+=a[i]; }</code>. Classify each copy:</p>
+    <p class="ex">Original: <code>int sum=0; for(int i=0;i&lt;n;i++){ sum+=a[i]; }</code>. Classify each copy:</p>
     <ol type="a">
       <li><code>int sum = 0;  // total<br>for (int i = 0; i &lt; n; i++) { sum += a[i]; }</code></li>
       <li><code>int total=0; for(int k=0;k&lt;m;k++){ total+=b[k]; }</code></li>
       <li><code>int total=0; for(int k=0;k&lt;m;k++){ if(b[k]&gt;0) total+=b[k]; }</code></li>
       <li><code>int sum=0, i=0; while(i&lt;n){ sum+=a[i]; i++; }</code></li>
     </ol>
-    <details><summary>Answer</summary><div class="ans"><p>(a) <b>Type I</b> (spaces, comment) · (b) <b>Type II</b> (renamed identifiers) · (c) <b>Type III</b> (added statement) · (d) <b>Type IV</b> (same computation, different syntax: while instead of for)</p></div></details>
+    <details><summary>Answer</summary><div class="ans"><p class="ex">(a) <b>Type I</b> (spaces, comment) · (b) <b>Type II</b> (renamed identifiers) · (c) <b>Type III</b> (added statement) · (d) <b>Type IV</b> (same computation, different syntax: while instead of for)</p></div></details>
   </div>
 <div class="q"><span class="qn">Q51</span><span class="tag">name the refactoring</span>
     <div class="ba">
@@ -230,19 +230,19 @@
 <span class="c">// →</span>
 <span class="k">if</span> (age &gt;= <span class="n">18</span>) ...</pre></div>
     </div>
-    <p>(c) Person had street, city, zip and formatAddress(); now Person has an Address field and Address holds those fields and the method.</p>
-    <details><summary>Answer</summary><div class="ans"><p>(a) Replace Temp with Query · (b) Inline Method · (c) Extract Class</p></div></details>
+    <p class="ex">(c) Person had street, city, zip and formatAddress(); now Person has an Address field and Address holds those fields and the method.</p>
+    <details><summary>Answer</summary><div class="ans"><p class="ex">(a) Replace Temp with Query · (b) Inline Method · (c) Extract Class</p></div></details>
   </div>
 <div class="q"><span class="qn">Q52</span><span class="tag">steps &amp; rules</span>
-    <p>(a) Put Extract Method steps in order: replace fragment with call · copy the code · compile and test · create a method named after its intention · handle local variables · compile. (b) Which hat: renaming a method / writing new test cases / adding a discount feature? (c) Give the three “do not refactor” situations.</p>
-    <details><summary>Answer</summary><div class="ans"><p>(a) create method → copy code → handle locals (parameter, return value, declare inside) → compile → replace fragment with call → compile and test.<br>(b) refactoring / testing / coding.<br>(c) close deadlines · prematurely published interfaces · unstable, rubbish code.</p></div></details>
+    <p class="ex">(a) Put Extract Method steps in order: replace fragment with call · copy the code · compile and test · create a method named after its intention · handle local variables · compile. (b) Which hat: renaming a method / writing new test cases / adding a discount feature? (c) Give the three “do not refactor” situations.</p>
+    <details><summary>Answer</summary><div class="ans"><p class="ex">(a) create method → copy code → handle locals (parameter, return value, declare inside) → compile → replace fragment with call → compile and test.<br>(b) refactoring / testing / coding.<br>(c) close deadlines · prematurely published interfaces · unstable, rubbish code.</p></div></details>
   </div>
-</section><section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+</section><section class="blk reveal deep" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q": "Two copies differ only in variable names and literals. Clone type?", "o": ["Type I", "Type II", "Type III"], "a": 1, "w": "Type II: identifiers, literals and types may differ."}, {"q": "Duplicated code sits in two sibling subclasses. Fix?", "o": ["Extract Method + Pull Up Method", "Move to a utility class", "Inline Class"], "a": 0, "w": "Extract it, then pull it up into the shared superclass."}, {"q": "One class keeps changing for many different reasons. Smell?", "o": ["Shotgun surgery", "Divergent change", "Lazy class"], "a": 1, "w": "Divergent change: one class, many reasons. Fix with Extract Class."}]'></div>
 </section><section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
 <ul><li>M. Fowler, <i>Refactoring</i>, 1999 and 2018.</li><li>refactoring.guru · clone-detection tools listed above.</li></ul>
 </section><nav class="pager" aria-label="Previous and next topic"><a href="code-smells.html"><span class="mono">← Previous</span><b>Code smells and refactoring</b></a><a class="nx" href="detecting-smells.html"><span class="mono">Next →</span><b>Detecting smells with metrics</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>SWE 539 Software Metrics</b> taught by <b>Dr. Mohammad Alshayeb</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Metrics.guide</a><a href="glossary.html">Glossary</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a><a href="An-Introduction-to-Software-Metrics.pdf">Book (PDF)</a><a href="Software-Metrics-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main>
-  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#typical-refactorings">Typical refactorings</a><a href="#clone-types-and-duplicated-code">Clone types and duplicated code</a><a href="#the-core-refactorings-before-after">The core refactorings, before → after</a><a href="#smells-within-classes">Smells within classes</a><a href="#smells-between-classes">Smells between classes</a><a href="#obstacles-and-model-refactoring" class=deep>Obstacles and model refactoring</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
+  <aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#typical-refactorings">Typical refactorings</a><a href="#clone-types-and-duplicated-code">Clone types and duplicated code</a><a href="#the-core-refactorings-before-after">The core refactorings, before → after</a><a href="#smells-within-classes">Smells within classes</a><a href="#smells-between-classes">Smells between classes</a><a href="#obstacles-and-model-refactoring" class=deep>Obstacles and model refactoring</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside>
 </div>
 <script>window.MG={base:"",lang:"en",t:{"more": "More", "right": "Correct.", "wrong": "Not quite.", "noHits": "No match for “%s”.", "k_topic": "TOPIC", "k_section": "SECTION", "k_term": "TERM", "k_page": "PAGE"}}</script>
 <script src="assets/data.en.js?v=1"></script>

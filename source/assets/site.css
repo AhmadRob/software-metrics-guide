@@ -551,3 +551,8 @@ footer.foot .links a:hover{color:var(--red)}
 details.more>summary span{white-space:nowrap}
 .tree-side .readout{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mk{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mk.ok{stroke:var(--ok)}.mk.no{stroke:var(--red)}
+
+/* Quick revision: keep rules, pseudocode, tables, theorems and mistakes; hide explanations */
+body.quick .blk:has(> :not(.sh,p.ex)) > p.ex,body.quick details.story{display:none}
+@media print{body.quick .blk > p.ex,body.quick details.story{display:block!important}}
+body.quick .blk > .sh > span.mono:first-child{display:none}

@@ -184,7 +184,12 @@ def topic_order():
 def render_sections(secs, numbered=True):
     out, toc, n = [], [], 0
     for s in secs:
-        cls = "blk reveal" + (" " + s["class"] if s.get("class") else "")
+        c0 = s.get("class", "")
+        if s.get("data-kind") in ("practice", "quiz") or "no-print" in c0 or "why-blk" in c0:
+            c0 = (c0 + " deep").strip()          # hidden in Quick revision
+        s = dict(s, **{"class": c0})
+        s["body"] = re.sub(r"<p>(?!\s*<(?:b|strong)>)", '<p class="ex">', s["body"])  # explanation paragraphs
+        cls = "blk reveal" + (" " + c0 if c0 else "")
         title = s.get("data-title", "")
         n += 1
         num = f'<span class="mono">{n:02d}</span>' if numbered else ""
