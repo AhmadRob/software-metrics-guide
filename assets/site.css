@@ -556,3 +556,17 @@ details.more>summary span{white-space:nowrap}
 body.quick .blk:has(> :not(.sh,p.ex)) > p.ex,body.quick details.story{display:none}
 @media print{body.quick .blk > p.ex,body.quick details.story{display:block!important}}
 body.quick .blk > .sh > span.mono:first-child{display:none}
+
+/* ---------- hide the topics sidebar on desktop ---------- */
+@media(min-width:1080px){
+  .menu-btn{display:inline-grid}
+  .side-hidden .side{display:none}
+  .side-hidden .shell,.side-hidden .shell.has-toc{grid-template-columns:minmax(0,1fr)}
+  .side-hidden main{width:100%;max-width:1040px;margin-inline:auto}
+  .side-hidden main .col{margin-inline:auto}
+}
+@media(min-width:1400px){
+  .side-hidden .shell.has-toc{grid-template-columns:210px minmax(0,1fr) 210px}
+  .side-hidden .shell.has-toc main{grid-column:2}
+}
+@media print{.side-hidden main{max-width:none}}
